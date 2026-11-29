@@ -529,7 +529,7 @@
 }
 
 .character-stat-controls {
-    max-inline-size: 24rem;
+    inline-size: 100%;
     margin-block: 1rem;
 }
 .character-stat-control { min-inline-size: 0; }

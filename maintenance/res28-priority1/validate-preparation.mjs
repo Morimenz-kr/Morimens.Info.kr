@@ -9,16 +9,18 @@ const root=path.resolve(import.meta.dirname,'../..');
 const read=relative=>JSON.parse(fs.readFileSync(path.join(root,relative),'utf8'));
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const plan=read('maintenance/res28-priority1/plan.json');
-assert.equal(plan.phase,'preparation');
+assert.ok(['preparation','local-preview'].includes(plan.phase));
 assert.equal(plan.resourceVersion,28);
-assert.equal(plan.runtimeIntegrated,false);
+assert.equal(plan.runtimeIntegrated,plan.phase==='local-preview');
 assert.equal(plan.scope.length,6);
 assert.equal(execFileSync('git',['branch','--show-current'],{cwd:root,encoding:'utf8'}).trim(),plan.branch);
 assert.equal(execFileSync('git',['merge-base','HEAD',plan.baseCommit],{cwd:root,encoding:'utf8'}).trim(),plan.baseCommit);
 for(const [action,allowed] of Object.entries(plan.restrictions))assert.equal(allowed,false,action);
 const baseline=read(plan.baselineFile);
 assert.equal(baseline.baseCommit,plan.baseCommit);
-for(const [file,expected]of Object.entries(baseline.files))assert.equal(hash(path.join(root,file)),expected,`준비 단계에서 런타임 파일이 변경됨: ${file}`);
+const previewFiles=new Set(plan.localPreviewFiles || []);
+assert.deepEqual([...previewFiles].sort(),['data/character_manifest.json','data/character_effects.json','data/character_growth.json','data/growth_resources.json','data/gachatype.json'].sort());
+for(const [file,expected]of Object.entries(baseline.files))if(!previewFiles.has(file))assert.equal(hash(path.join(root,file)),expected,`로컬 캐릭터 미리보기 범위 밖의 런타임 파일이 변경됨: ${file}`);
 for(const scope of plan.scope){
  assert.ok(scope.acceptance.length>0,scope.id);
  assert.ok(fs.existsSync(path.join(root,plan.localCandidateRoot,scope.candidate)),scope.candidate);
@@ -85,4 +87,4 @@ for(const asset of assets.assets){
 }
 const localFiles=[plan.baselineFile,plan.assetManifest,...plan.scope.map(s=>path.posix.join(plan.localCandidateRoot,s.candidate))];
 for(const file of localFiles)execFileSync('git',['check-ignore','-q',file],{cwd:root});
-console.log(JSON.stringify({status:'준비물 검사 통과',branch:plan.branch,baseCommit:plan.baseCommit,scopes:plan.scope.length,characterSkillSlots:slots.size,newWheels:wheels.length,covenants:covenants.length,dailyBanners:schedule.daily.length,assets:assets.assets.length,runtimeFilesUnchanged:Object.keys(baseline.files).length,semanticIntegrationComplete:false,uiIntegrationComplete:false,remotePushPerformed:false},null,2));
+console.log(JSON.stringify({status:'준비물 검사 통과',branch:plan.branch,baseCommit:plan.baseCommit,scopes:plan.scope.length,characterSkillSlots:slots.size,newWheels:wheels.length,covenants:covenants.length,dailyBanners:schedule.daily.length,assets:assets.assets.length,runtimeFilesUnchanged:Object.keys(baseline.files).length-previewFiles.size,localCharacterPreview:plan.runtimeIntegrated,semanticIntegrationComplete:false,remotePushPerformed:false},null,2));

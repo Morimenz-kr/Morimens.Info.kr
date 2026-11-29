@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "phase": "preparation",
+  "phase": "local-preview",
   "resourceVersion": 28,
   "branch": "codex/res28-priority1",
   "baseRef": "origin/main",
@@ -12,7 +12,7 @@
     "deployment": false,
     "firebaseImport": false
   },
-  "runtimeIntegrated": false,
+  "runtimeIntegrated": true,
   "localCandidateRoot": ".generated/res28-priority1/candidates",
   "baselineFile": ".generated/res28-priority1/baseline.json",
   "sourceIdentity": {
@@ -37,7 +37,7 @@
         "js/summon-classification.js",
         "js/character-growth-ui.js"
       ],
-      "status": "검토 초안 준비",
+      "status": "로컬 목록·상세·성장 연결 완료 / 보유·장비 연동 검토 전",
       "acceptance": [
         "UR 표시와 기존 소환 천장 분류를 분리",
         "6슬롯의 1~6레벨·계령 0~3·초월 폭발·최종 법칙 검증",
@@ -152,5 +152,12 @@
     "효과 JSON의 단순 문자열 치환으로 준비 완료를 선언하지 않음",
     "이번 단계는 반영 준비이며 실제 사이트 반영 완료가 아님"
   ],
-  "assetManifest": ".generated/res28-priority1/asset-manifest.json"
+  "assetManifest": ".generated/res28-priority1/asset-manifest.json",
+  "localPreviewFiles": [
+    "data/character_manifest.json",
+    "data/character_effects.json",
+    "data/character_growth.json",
+    "data/growth_resources.json",
+    "data/gachatype.json"
+  ]
 }

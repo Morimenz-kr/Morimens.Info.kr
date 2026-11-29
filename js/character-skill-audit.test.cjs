@@ -15,7 +15,7 @@ const display = (row, stage = 0, level = 6) => {
 };
 
 test('전체 각성체의 기본·변환 스킬은 안정 ID를 가지며 초한 원본과 연결된다', () => {
-    assert.equal(Object.keys(data).length, 62);
+    assert.equal(Object.keys(data).length, 63);
     let count = 0;
     for (const [id, character] of Object.entries(data)) {
         const ids = character.skills.map(row => row.sourceId);
@@ -25,7 +25,7 @@ test('전체 각성체의 기본·변환 스킬은 안정 ID를 가지며 초한
         assert.equal(over(id).sourceId, burst.sourceId, id);
         count += ids.length;
     }
-    assert.equal(count, 376); // six roots each and four transformed commands
+    assert.equal(count, 382); // six roots each and four transformed commands
 });
 
 test('전체 스킬·초한·파생 카드의 돌파 0~15와 1~6레벨에 미치환 수치가 없다', () => {
@@ -51,6 +51,23 @@ test('레벨별 전문은 순서 기반 숫자 치환 없이 선택된 레벨을
         { level: 6, description: '공격력의 10%와 방어력의 20%.' }];
     assert.equal(api.interpolateEffect('기본 문장', levels, 1), levels[0].description);
     assert.equal(api.interpolateEffect('기본 문장', levels, 6), levels[1].description);
+});
+
+test('res28 신왕 툴루는 기존 툴루와 구별하고 강화·계령·최종 법칙을 반영한다', () => {
+    const kit = data.tulu_godking;
+    assert.deepEqual(kit.skills.map(skill => skill.sourceId), [153840, 153834, 153836, 153839, 153838, 153835]);
+    assert.match(display(root('tulu_godking', 153840), 0, 1), /공격력 10%.*광기 5점/);
+    assert.match(display(root('tulu_godking', 153834)), /방어력 20%.*광기 10점/);
+    assert.match(display(root('tulu_godking', 153836)), /방어력 80%.*에너지 200점/);
+    assert.match(display(root('tulu_godking', 153835), 3), /600%.*3배.*예비/);
+    assert.match(display(over('tulu_godking'), 3), /75%.*25%.*600%.*3배/);
+    assert.match(display(root('tulu_godking', 153838), 15), /100%.*기억 각인 1중첩/);
+    assert.match(kit.traits.find(trait => trait.sourceId === 157447).effect, /성상」 45장.*법칙」 7장/s);
+    const entry = require('../data/character_growth.json').characters.tulu_godking;
+    assert.deepEqual(entry.levels[59], {level:60, physique:148, attack:172, defense:96});
+    assert.equal(entry.sourceQuality, 'UR');
+    assert.ok(!entry.talentUpgrades.some(talent => talent.type === 3));
+    assert.equal(entry.potencySteps[0].resources[0].itemId, 153764);
 });
 
 test('확정 계수 수정은 중간 레벨과 최종 레벨에 함께 반영된다', () => {

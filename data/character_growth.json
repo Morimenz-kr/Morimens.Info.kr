@@ -15,6 +15,19 @@
       "AwakerSkillUpgrade": "c26989fb691d4d9e8e056cc159af6af00d79952000365a7fc0ddc4a1dfcdda6f",
       "Skill": "a73180ccedbf8407a4e00f59b72a81af535a2649c97df165d412504da9dba0e4",
       "AwakerTalent": "4ad98ff159f53194a83843f82b4664f56a6293351caf49ceadf8cfaff16217b1"
+    },
+    "res28Addition": {
+      "characterId": 153811,
+      "tables": {
+        "AwakerConfig": "7ca9b3cc6017fa40d65bec2f8d4e77a25c29ff70203bfd8550babc7c4d25b484",
+        "AwakerUpgrade": "4eef485e25027b62cc3e1407f925babbf66e000b1b26a3e8c7da363c770e44f8",
+        "AwakerBreakThrough": "0072e2fd126d5d2c6bab419119b6ebce26fa5b41fcf990bb61ac3a6b50a0137f",
+        "LevelLimitIncrease": "28e73f4d6d164fd7796f639f6785f48170f126756e1f433d7823eb527af3af6a",
+        "AwakerSkillUpgrade": "8a1951cd246912695e7451c393ee6fa2927b4e9b83a1dd29ec9851694ee6ed3c",
+        "AwakerTalent": "79e2cc1101ec1978d34f12f5162707a6b1ee90de072ab1d3b1239a8687813a47",
+        "AwakerPotency": "e48c7eb6cc49c185e22b58ec424268e5f58c9493217532e2e15f2c90a4df3b3f",
+        "BattleApi": "090617a5c0bc088a171018a14315a9353c44fe768a23f54b997092a28c47885a"
+      }
     }
   },
   "characters": {
@@ -132894,6 +132907,2124 @@
           "AwakerTalent": "1013b1fd48c78d154503fff0b63c053d8670cce0b8d01bf86f97f0d47edba6dc"
         }
       }
+    },
+    "tulu_godking": {
+      "id": "tulu_godking",
+      "sourceId": 153811,
+      "name": "신왕·툴루",
+      "grade": "ur",
+      "sourceQuality": "UR",
+      "experienceCurve": "EXP",
+      "baseMaxLevel": 60,
+      "maxLevel": 90,
+      "statBasis": {
+        "talentAttrLevel": 0,
+        "ascensionBonusesIncluded": false,
+        "potencyBonusesIncluded": false,
+        "equipmentIncluded": false
+      },
+      "configuredNonLevelAttributes": {
+        "occupation_master": 0,
+        "keeper_energy_eff_2": 15,
+        "crit": 5,
+        "crit_damage": 50
+      },
+      "levels": [
+        {
+          "level": 1,
+          "physique": 39,
+          "attack": 46,
+          "defense": 26
+        },
+        {
+          "level": 2,
+          "physique": 41,
+          "attack": 48,
+          "defense": 27
+        },
+        {
+          "level": 3,
+          "physique": 43,
+          "attack": 50,
+          "defense": 28
+        },
+        {
+          "level": 4,
+          "physique": 45,
+          "attack": 52,
+          "defense": 29
+        },
+        {
+          "level": 5,
+          "physique": 47,
+          "attack": 54,
+          "defense": 30
+        },
+        {
+          "level": 6,
+          "physique": 49,
+          "attack": 56,
+          "defense": 32
+        },
+        {
+          "level": 7,
+          "physique": 50,
+          "attack": 59,
+          "defense": 33
+        },
+        {
+          "level": 8,
+          "physique": 52,
+          "attack": 61,
+          "defense": 34
+        },
+        {
+          "level": 9,
+          "physique": 54,
+          "attack": 63,
+          "defense": 35
+        },
+        {
+          "level": 10,
+          "physique": 56,
+          "attack": 65,
+          "defense": 36
+        },
+        {
+          "level": 11,
+          "physique": 58,
+          "attack": 67,
+          "defense": 38
+        },
+        {
+          "level": 12,
+          "physique": 60,
+          "attack": 69,
+          "defense": 39
+        },
+        {
+          "level": 13,
+          "physique": 62,
+          "attack": 71,
+          "defense": 40
+        },
+        {
+          "level": 14,
+          "physique": 63,
+          "attack": 74,
+          "defense": 41
+        },
+        {
+          "level": 15,
+          "physique": 65,
+          "attack": 76,
+          "defense": 42
+        },
+        {
+          "level": 16,
+          "physique": 67,
+          "attack": 78,
+          "defense": 44
+        },
+        {
+          "level": 17,
+          "physique": 69,
+          "attack": 80,
+          "defense": 45
+        },
+        {
+          "level": 18,
+          "physique": 71,
+          "attack": 82,
+          "defense": 46
+        },
+        {
+          "level": 19,
+          "physique": 73,
+          "attack": 84,
+          "defense": 47
+        },
+        {
+          "level": 20,
+          "physique": 74,
+          "attack": 86,
+          "defense": 48
+        },
+        {
+          "level": 21,
+          "physique": 76,
+          "attack": 89,
+          "defense": 50
+        },
+        {
+          "level": 22,
+          "physique": 78,
+          "attack": 91,
+          "defense": 51
+        },
+        {
+          "level": 23,
+          "physique": 80,
+          "attack": 93,
+          "defense": 52
+        },
+        {
+          "level": 24,
+          "physique": 82,
+          "attack": 95,
+          "defense": 53
+        },
+        {
+          "level": 25,
+          "physique": 84,
+          "attack": 97,
+          "defense": 54
+        },
+        {
+          "level": 26,
+          "physique": 86,
+          "attack": 99,
+          "defense": 56
+        },
+        {
+          "level": 27,
+          "physique": 87,
+          "attack": 102,
+          "defense": 57
+        },
+        {
+          "level": 28,
+          "physique": 89,
+          "attack": 104,
+          "defense": 58
+        },
+        {
+          "level": 29,
+          "physique": 91,
+          "attack": 106,
+          "defense": 59
+        },
+        {
+          "level": 30,
+          "physique": 93,
+          "attack": 108,
+          "defense": 60
+        },
+        {
+          "level": 31,
+          "physique": 95,
+          "attack": 110,
+          "defense": 62
+        },
+        {
+          "level": 32,
+          "physique": 97,
+          "attack": 112,
+          "defense": 63
+        },
+        {
+          "level": 33,
+          "physique": 99,
+          "attack": 114,
+          "defense": 64
+        },
+        {
+          "level": 34,
+          "physique": 100,
+          "attack": 117,
+          "defense": 65
+        },
+        {
+          "level": 35,
+          "physique": 102,
+          "attack": 119,
+          "defense": 66
+        },
+        {
+          "level": 36,
+          "physique": 104,
+          "attack": 121,
+          "defense": 68
+        },
+        {
+          "level": 37,
+          "physique": 106,
+          "attack": 123,
+          "defense": 69
+        },
+        {
+          "level": 38,
+          "physique": 108,
+          "attack": 125,
+          "defense": 70
+        },
+        {
+          "level": 39,
+          "physique": 110,
+          "attack": 127,
+          "defense": 71
+        },
+        {
+          "level": 40,
+          "physique": 111,
+          "attack": 129,
+          "defense": 72
+        },
+        {
+          "level": 41,
+          "physique": 113,
+          "attack": 132,
+          "defense": 74
+        },
+        {
+          "level": 42,
+          "physique": 115,
+          "attack": 134,
+          "defense": 75
+        },
+        {
+          "level": 43,
+          "physique": 117,
+          "attack": 136,
+          "defense": 76
+        },
+        {
+          "level": 44,
+          "physique": 119,
+          "attack": 138,
+          "defense": 77
+        },
+        {
+          "level": 45,
+          "physique": 121,
+          "attack": 140,
+          "defense": 78
+        },
+        {
+          "level": 46,
+          "physique": 123,
+          "attack": 142,
+          "defense": 80
+        },
+        {
+          "level": 47,
+          "physique": 124,
+          "attack": 145,
+          "defense": 81
+        },
+        {
+          "level": 48,
+          "physique": 126,
+          "attack": 147,
+          "defense": 82
+        },
+        {
+          "level": 49,
+          "physique": 128,
+          "attack": 149,
+          "defense": 83
+        },
+        {
+          "level": 50,
+          "physique": 130,
+          "attack": 151,
+          "defense": 84
+        },
+        {
+          "level": 51,
+          "physique": 132,
+          "attack": 153,
+          "defense": 86
+        },
+        {
+          "level": 52,
+          "physique": 134,
+          "attack": 155,
+          "defense": 87
+        },
+        {
+          "level": 53,
+          "physique": 136,
+          "attack": 157,
+          "defense": 88
+        },
+        {
+          "level": 54,
+          "physique": 137,
+          "attack": 160,
+          "defense": 89
+        },
+        {
+          "level": 55,
+          "physique": 139,
+          "attack": 162,
+          "defense": 90
+        },
+        {
+          "level": 56,
+          "physique": 141,
+          "attack": 164,
+          "defense": 92
+        },
+        {
+          "level": 57,
+          "physique": 143,
+          "attack": 166,
+          "defense": 93
+        },
+        {
+          "level": 58,
+          "physique": 145,
+          "attack": 168,
+          "defense": 94
+        },
+        {
+          "level": 59,
+          "physique": 147,
+          "attack": 170,
+          "defense": 95
+        },
+        {
+          "level": 60,
+          "physique": 148,
+          "attack": 172,
+          "defense": 96
+        },
+        {
+          "level": 61,
+          "physique": 150,
+          "attack": 175,
+          "defense": 98
+        },
+        {
+          "level": 62,
+          "physique": 152,
+          "attack": 177,
+          "defense": 99
+        },
+        {
+          "level": 63,
+          "physique": 154,
+          "attack": 179,
+          "defense": 100
+        },
+        {
+          "level": 64,
+          "physique": 156,
+          "attack": 181,
+          "defense": 101
+        },
+        {
+          "level": 65,
+          "physique": 158,
+          "attack": 183,
+          "defense": 102
+        },
+        {
+          "level": 66,
+          "physique": 160,
+          "attack": 185,
+          "defense": 104
+        },
+        {
+          "level": 67,
+          "physique": 161,
+          "attack": 188,
+          "defense": 105
+        },
+        {
+          "level": 68,
+          "physique": 163,
+          "attack": 190,
+          "defense": 106
+        },
+        {
+          "level": 69,
+          "physique": 165,
+          "attack": 192,
+          "defense": 107
+        },
+        {
+          "level": 70,
+          "physique": 167,
+          "attack": 194,
+          "defense": 108
+        },
+        {
+          "level": 71,
+          "physique": 169,
+          "attack": 196,
+          "defense": 110
+        },
+        {
+          "level": 72,
+          "physique": 171,
+          "attack": 198,
+          "defense": 111
+        },
+        {
+          "level": 73,
+          "physique": 173,
+          "attack": 200,
+          "defense": 112
+        },
+        {
+          "level": 74,
+          "physique": 174,
+          "attack": 203,
+          "defense": 113
+        },
+        {
+          "level": 75,
+          "physique": 176,
+          "attack": 205,
+          "defense": 114
+        },
+        {
+          "level": 76,
+          "physique": 178,
+          "attack": 207,
+          "defense": 116
+        },
+        {
+          "level": 77,
+          "physique": 180,
+          "attack": 209,
+          "defense": 117
+        },
+        {
+          "level": 78,
+          "physique": 182,
+          "attack": 211,
+          "defense": 118
+        },
+        {
+          "level": 79,
+          "physique": 184,
+          "attack": 213,
+          "defense": 119
+        },
+        {
+          "level": 80,
+          "physique": 185,
+          "attack": 215,
+          "defense": 120
+        },
+        {
+          "level": 81,
+          "physique": 187,
+          "attack": 218,
+          "defense": 122
+        },
+        {
+          "level": 82,
+          "physique": 189,
+          "attack": 220,
+          "defense": 123
+        },
+        {
+          "level": 83,
+          "physique": 191,
+          "attack": 222,
+          "defense": 124
+        },
+        {
+          "level": 84,
+          "physique": 193,
+          "attack": 224,
+          "defense": 125
+        },
+        {
+          "level": 85,
+          "physique": 195,
+          "attack": 226,
+          "defense": 126
+        },
+        {
+          "level": 86,
+          "physique": 197,
+          "attack": 228,
+          "defense": 128
+        },
+        {
+          "level": 87,
+          "physique": 198,
+          "attack": 231,
+          "defense": 129
+        },
+        {
+          "level": 88,
+          "physique": 200,
+          "attack": 233,
+          "defense": 130
+        },
+        {
+          "level": 89,
+          "physique": 202,
+          "attack": 235,
+          "defense": 131
+        },
+        {
+          "level": 90,
+          "physique": 204,
+          "attack": 237,
+          "defense": 132
+        }
+      ],
+      "ascensions": [
+        {
+          "fromRank": 0,
+          "toRank": 1,
+          "fromMaxLevel": 10,
+          "toMaxLevel": 20,
+          "resources": [
+            {
+              "itemId": 10030,
+              "quantity": 9
+            },
+            {
+              "itemId": 10108,
+              "quantity": 1800
+            }
+          ],
+          "attributeBonuses": [
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            },
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            }
+          ]
+        },
+        {
+          "fromRank": 1,
+          "toRank": 2,
+          "fromMaxLevel": 20,
+          "toMaxLevel": 30,
+          "resources": [
+            {
+              "itemId": 9758,
+              "quantity": 9
+            },
+            {
+              "itemId": 10108,
+              "quantity": 8100
+            }
+          ],
+          "attributeBonuses": [
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            },
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            }
+          ]
+        },
+        {
+          "fromRank": 2,
+          "toRank": 3,
+          "fromMaxLevel": 30,
+          "toMaxLevel": 40,
+          "resources": [
+            {
+              "itemId": 9758,
+              "quantity": 18
+            },
+            {
+              "itemId": 10108,
+              "quantity": 21600
+            }
+          ],
+          "attributeBonuses": [
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            },
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            }
+          ]
+        },
+        {
+          "fromRank": 3,
+          "toRank": 4,
+          "fromMaxLevel": 40,
+          "toMaxLevel": 50,
+          "resources": [
+            {
+              "itemId": 9971,
+              "quantity": 15
+            },
+            {
+              "itemId": 10108,
+              "quantity": 67500
+            }
+          ],
+          "attributeBonuses": [
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            },
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            }
+          ]
+        },
+        {
+          "fromRank": 4,
+          "toRank": 5,
+          "fromMaxLevel": 50,
+          "toMaxLevel": 60,
+          "resources": [
+            {
+              "itemId": 9971,
+              "quantity": 24
+            },
+            {
+              "itemId": 10108,
+              "quantity": 129600
+            }
+          ],
+          "attributeBonuses": [
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            },
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            }
+          ]
+        }
+      ],
+      "limitIncreases": [
+        {
+          "step": 1,
+          "additionalMaxLevel": 2,
+          "resources": [
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 36
+            },
+            {
+              "itemId": 10108,
+              "quantity": 194400
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "additionalMaxLevel": 4,
+          "resources": [
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 42
+            },
+            {
+              "itemId": 10108,
+              "quantity": 226800
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "additionalMaxLevel": 6,
+          "resources": [
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 48
+            },
+            {
+              "itemId": 10108,
+              "quantity": 259200
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "additionalMaxLevel": 8,
+          "resources": [
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 54
+            },
+            {
+              "itemId": 10108,
+              "quantity": 291600
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "additionalMaxLevel": 10,
+          "resources": [
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 60
+            },
+            {
+              "itemId": 10108,
+              "quantity": 324000
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "additionalMaxLevel": 12,
+          "resources": [
+            {
+              "itemId": 69985,
+              "quantity": 1
+            },
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 108
+            },
+            {
+              "itemId": 10108,
+              "quantity": 583200
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "additionalMaxLevel": 14,
+          "resources": [
+            {
+              "itemId": 69985,
+              "quantity": 1
+            },
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 126
+            },
+            {
+              "itemId": 10108,
+              "quantity": 680400
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "additionalMaxLevel": 16,
+          "resources": [
+            {
+              "itemId": 69985,
+              "quantity": 1
+            },
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 144
+            },
+            {
+              "itemId": 10108,
+              "quantity": 777600
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "additionalMaxLevel": 18,
+          "resources": [
+            {
+              "itemId": 69985,
+              "quantity": 1
+            },
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 162
+            },
+            {
+              "itemId": 10108,
+              "quantity": 874800
+            }
+          ]
+        },
+        {
+          "step": 10,
+          "additionalMaxLevel": 20,
+          "resources": [
+            {
+              "itemId": 69985,
+              "quantity": 1
+            },
+            {
+              "itemId": 25218,
+              "quantity": 1
+            },
+            {
+              "itemId": 9971,
+              "quantity": 180
+            },
+            {
+              "itemId": 10108,
+              "quantity": 972000
+            }
+          ]
+        }
+      ],
+      "potencySteps": [
+        {
+          "step": 1,
+          "nodeId": 153816,
+          "attributeBonuses": [],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "nodeId": 153823,
+          "attributeBonuses": [],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "nodeId": 153815,
+          "attributeBonuses": [],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "nodeId": 153813,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "nodeId": 153814,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "nodeId": 153821,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "nodeId": 153812,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "nodeId": 153824,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "nodeId": 153817,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 10,
+          "nodeId": 153820,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 11,
+          "nodeId": 153822,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 5,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 12,
+          "nodeId": 153818,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 13,
+          "nodeId": 153825,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 14,
+          "nodeId": 153819,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 0,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "step": 15,
+          "nodeId": 153826,
+          "attributeBonuses": [
+            {
+              "attributeId": 22207,
+              "attribute": "ulti_energy_plus_3",
+              "quantity": 0.8
+            },
+            {
+              "attributeId": 18155,
+              "attribute": "blackcoin_upgrade_per",
+              "quantity": 0.6
+            }
+          ],
+          "additionalMaxLevel": 5,
+          "resources": [
+            {
+              "itemId": 153764,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "potencyLimits": [
+        {
+          "nodeId": 153822,
+          "step": 11,
+          "additionalMaxLevel": 5
+        },
+        {
+          "nodeId": 153826,
+          "step": 15,
+          "additionalMaxLevel": 5
+        }
+      ],
+      "skillUpgrades": [
+        {
+          "slot": "Slot_Strike",
+          "skillId": 153840,
+          "name": "타격",
+          "maxLevel": 6,
+          "steps": [
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 9771,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 3150
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 10117,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 12150
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 15
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 24750
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 2
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 44550
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 3
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 89100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "Slot_Defend",
+          "skillId": 153834,
+          "name": "방어",
+          "maxLevel": 6,
+          "steps": [
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 9771,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 3150
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 10117,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 12150
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 15
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 24750
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 2
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 44550
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 3
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 89100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "Slot_Skill1",
+          "skillId": 153836,
+          "name": "불멸의 비문",
+          "maxLevel": 6,
+          "steps": [
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 9771,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 3150
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 10117,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 12150
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 15
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 24750
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 2
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 44550
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 3
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 89100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "Slot_Skill2",
+          "skillId": 153839,
+          "name": "옛 신의 칙령",
+          "maxLevel": 6,
+          "steps": [
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 9771,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 3150
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 10117,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 12150
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 15
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 24750
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 2
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 44550
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 3
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 89100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "Slot_Awake",
+          "skillId": 153838,
+          "name": "옥좌에 군림하다",
+          "maxLevel": 6,
+          "steps": [
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 9771,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 3150
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 10117,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 12150
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 15
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 24750
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 2
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 9
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 44550
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 3
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 89100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "Slot_Super",
+          "skillId": 153835,
+          "name": "세상을 뒤덮는 광란의 파도",
+          "maxLevel": 6,
+          "steps": [
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9771,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 6300
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 2
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 24300
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 3
+                },
+                {
+                  "itemId": 10117,
+                  "quantity": 30
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 49500
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 4
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 18
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 89100
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 1
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 5
+                },
+                {
+                  "itemId": 9812,
+                  "quantity": 36
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 178200
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "talentUpgrades": [
+        {
+          "type": 1,
+          "talentId": 153828,
+          "name": "광기의 징조",
+          "maxLevel": 12,
+          "steps": [
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 9762,
+                  "quantity": 22
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 108000
+                }
+              ]
+            },
+            {
+              "fromLevel": 9,
+              "toLevel": 10,
+              "resources": [
+                {
+                  "itemId": 9971,
+                  "quantity": 48
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 216000
+                }
+              ]
+            },
+            {
+              "fromLevel": 14,
+              "toLevel": 15,
+              "resources": [
+                {
+                  "itemId": 9812,
+                  "quantity": 72
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 324000
+                }
+              ]
+            },
+            {
+              "fromLevel": 19,
+              "toLevel": 20,
+              "resources": [
+                {
+                  "itemId": 9762,
+                  "quantity": 87
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 432000
+                }
+              ]
+            },
+            {
+              "fromLevel": 24,
+              "toLevel": 25,
+              "resources": [
+                {
+                  "itemId": 9971,
+                  "quantity": 120
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 540000
+                }
+              ]
+            },
+            {
+              "fromLevel": 29,
+              "toLevel": 30,
+              "resources": [
+                {
+                  "itemId": 9812,
+                  "quantity": 144
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 648000
+                }
+              ]
+            },
+            {
+              "fromLevel": 34,
+              "toLevel": 35,
+              "resources": [
+                {
+                  "itemId": 9762,
+                  "quantity": 173
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 1036800
+                }
+              ]
+            },
+            {
+              "fromLevel": 39,
+              "toLevel": 40,
+              "resources": [
+                {
+                  "itemId": 9971,
+                  "quantity": 264
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 1663200
+                }
+              ]
+            },
+            {
+              "fromLevel": 44,
+              "toLevel": 45,
+              "resources": [
+                {
+                  "itemId": 9812,
+                  "quantity": 360
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 2754000
+                }
+              ]
+            },
+            {
+              "fromLevel": 49,
+              "toLevel": 50,
+              "resources": [
+                {
+                  "itemId": 9762,
+                  "quantity": 432
+                },
+                {
+                  "itemId": 10108,
+                  "quantity": 4320000
+                }
+              ]
+            },
+            {
+              "fromLevel": 54,
+              "toLevel": 55,
+              "resources": [
+                {
+                  "itemId": 9782,
+                  "quantity": 25
+                }
+              ]
+            },
+            {
+              "fromLevel": 59,
+              "toLevel": 60,
+              "resources": [
+                {
+                  "itemId": 9543,
+                  "quantity": 5
+                },
+                {
+                  "itemId": 9782,
+                  "quantity": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "talentId": 79788,
+          "name": "영혼 적성",
+          "maxLevel": 10,
+          "steps": [
+            {
+              "fromLevel": 0,
+              "toLevel": 1,
+              "resources": [
+                {
+                  "itemId": 74093,
+                  "quantity": 3
+                }
+              ]
+            },
+            {
+              "fromLevel": 1,
+              "toLevel": 2,
+              "resources": [
+                {
+                  "itemId": 74093,
+                  "quantity": 6
+                }
+              ]
+            },
+            {
+              "fromLevel": 2,
+              "toLevel": 3,
+              "resources": [
+                {
+                  "itemId": 74093,
+                  "quantity": 10
+                }
+              ]
+            },
+            {
+              "fromLevel": 3,
+              "toLevel": 4,
+              "resources": [
+                {
+                  "itemId": 74093,
+                  "quantity": 15
+                }
+              ]
+            },
+            {
+              "fromLevel": 4,
+              "toLevel": 5,
+              "resources": [
+                {
+                  "itemId": 74093,
+                  "quantity": 20
+                }
+              ]
+            },
+            {
+              "fromLevel": 5,
+              "toLevel": 6,
+              "resources": [
+                {
+                  "itemId": 74143,
+                  "quantity": 5
+                },
+                {
+                  "itemId": 74093,
+                  "quantity": 25
+                }
+              ]
+            },
+            {
+              "fromLevel": 6,
+              "toLevel": 7,
+              "resources": [
+                {
+                  "itemId": 74143,
+                  "quantity": 12
+                },
+                {
+                  "itemId": 74093,
+                  "quantity": 30
+                }
+              ]
+            },
+            {
+              "fromLevel": 7,
+              "toLevel": 8,
+              "resources": [
+                {
+                  "itemId": 74143,
+                  "quantity": 20
+                },
+                {
+                  "itemId": 74093,
+                  "quantity": 35
+                }
+              ]
+            },
+            {
+              "fromLevel": 8,
+              "toLevel": 9,
+              "resources": [
+                {
+                  "itemId": 74143,
+                  "quantity": 30
+                },
+                {
+                  "itemId": 74093,
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "fromLevel": 9,
+              "toLevel": 10,
+              "resources": [
+                {
+                  "itemId": 74143,
+                  "quantity": 45
+                },
+                {
+                  "itemId": 74093,
+                  "quantity": 45
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }
