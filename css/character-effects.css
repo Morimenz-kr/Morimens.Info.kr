@@ -527,3 +527,23 @@
         font-size: 0.84rem;
     }
 }
+
+.character-stat-controls {
+    margin-block: 1rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid #45454d;
+    border-radius: 0.4rem;
+}
+.character-stat-control { display: grid; gap: 0.25rem; min-inline-size: 0; }
+.character-stat-heading { display: flex; justify-content: space-between; gap: 1rem; }
+.character-stat-selected-level { font-variant-numeric: tabular-nums; }
+.character-stat-level {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    margin: 0;
+    accent-color: #ffc107;
+}
+.character-stat-level:focus-visible { outline: 2px solid #ffc107; outline-offset: 2px; }
+.character-stat-amount { color: #d8bd7d; font-variant-numeric: tabular-nums; }

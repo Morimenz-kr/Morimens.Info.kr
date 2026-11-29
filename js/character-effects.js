@@ -1,5 +1,6 @@
 (function () {
     let tooltipDictionary = {};
+    const statContexts = new WeakMap();
     const keywordIconBasePath = 'images/keyword-icons/reference/';
     const keywordIcons = {
         '장벽': ['barrier.png', '#628da5'],
@@ -296,6 +297,68 @@
                 levels: mergedLevels
             };
         }, effect);
+    }
+
+    function statScaledParts(text, stats) {
+        const attributes = { '공격력': 'attack', '방어력': 'defense', '체력': 'physique' };
+        const parts = [];
+        const pattern = /(공격력|방어력|체력)(?:의)?\s*(\d[\d,]*(?:\.\d+)?(?:\s*%?\s*[~～/]\s*\d[\d,]*(?:\.\d+)?)*)\s*%(?:\s*의(?=\s*(?:피해|방어막|실드|힘|중독|반격|HP)))?/g;
+        for (const match of String(text).matchAll(pattern)) {
+            const prefix = text.slice(0, match.index).split(/[.。!;\n]/).at(-1);
+            // These values belong to a different combat entity, not this character.
+            if (/(?:적|대상|상대|파티|팀|아군|동료|다른 각성체|선택한 각성체)(?:의|이 보유한|가 보유한)?\s*(?:(?:기본|최대|전체|총합)\s*)?$/.test(prefix)) continue;
+            const attribute = attributes[match[1]], base = stats?.[attribute];
+            if (!Number.isFinite(base)) continue;
+            const values = match[2].match(/\d[\d,]*(?:\.\d+)?/g);
+            const scale = value => Math.round(base * Number(value.replaceAll(',', '')) / 100);
+            const display = match[2].replaceAll('%', '').replace(/\d[\d,]*(?:\.\d+)?/g, value => scale(value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }));
+            parts.push({ start: match.index, index: match.index + match[0].length, attribute,
+                amount: scale(values[0]), display });
+        }
+        return parts;
+    }
+
+    function updateStatScaling(container, context = statContexts.get(container)) {
+        if (!context?.entry) return;
+        container.querySelectorAll('.character-stat-amount').forEach(node => node.replaceWith(document.createTextNode(node.dataset.statFormula)));
+        container.normalize();
+        const stats = context.entry.levels.find(row => row.level === context.level);
+        if (!stats) return;
+        const output = container.querySelector('.character-stat-selected-level');
+        if (output) output.value = context.level;
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (!node.parentElement.closest('.character-effect-description, .character-effect-rich-text, .character-effect-tooltip-body, .character-effect-tooltip-list, .character-effect-tooltip-box p')) continue;
+            if (node.parentElement.closest('.tooltip-trigger, .character-stat-amount')) continue;
+            nodes.push(node);
+        }
+        for (const node of nodes) {
+            const text = node.textContent, parts = statScaledParts(text, stats);
+            if (!parts.length) continue;
+            const fragment = document.createDocumentFragment();
+            let last = 0;
+            for (const part of parts) {
+                fragment.append(document.createTextNode(text.slice(last, part.start)));
+                const amount = document.createElement('span');
+                amount.className = 'character-stat-amount';
+                amount.dataset.statFormula = text.slice(part.start, part.index);
+                amount.textContent = part.display;
+                fragment.append(amount);
+                last = part.index;
+            }
+            fragment.append(document.createTextNode(text.slice(last)));
+            node.replaceWith(fragment);
+        }
+    }
+
+    function renderStatControls(entry) {
+        if (!entry?.levels?.length) return '';
+        return `<div class="character-stat-controls">
+            <label class="character-stat-control"><span class="character-stat-heading">각성체 레벨 <output class="character-stat-selected-level">${Math.min(60, entry.maxLevel)}</output></span>
+            <input class="character-stat-level" type="range" min="1" max="${entry.maxLevel}" step="1" value="${Math.min(60, entry.maxLevel)}" aria-label="스킬 수치 계산용 각성체 레벨"></label>
+        </div>`;
     }
 
     function renderLevelSelect(levels, selectedLevel = getDefaultLevel(levels), label = '스킬 레벨 선택') {
@@ -620,6 +683,7 @@
                     tooltipBox.appendChild(paragraphElement);
                 });
             }
+            updateStatScaling(tooltipBox, statContexts.get(container));
             tooltipBox.classList.add('visible');
 
             const margin = 10;
@@ -775,6 +839,7 @@
                         plainKeywords: displayedEffect.plainKeywords || effect.plainKeywords
                     });
                 }
+                updateStatScaling(container);
                 return;
             }
 
@@ -791,6 +856,13 @@
             });
         });
 
+        container.addEventListener('input', event => {
+            if (!event.target.matches('.character-stat-level') || !event.target.validity.valid) return;
+            const context = statContexts.get(container);
+            if (!context) return;
+            context.level = Number(event.target.value);
+            updateStatScaling(container);
+        });
         container.addEventListener('change', event => {
             if (!event.target.matches('.character-effect-level-select')) return;
             const scope = event.target.closest('.character-effect-variant, .character-effect-card, .character-trait-card');
@@ -807,6 +879,7 @@
                 ), {
                     plainKeywords: effect.plainKeywords
                 });
+                updateStatScaling(container);
             }
         });
 
@@ -839,7 +912,7 @@
         return { skills, enlighten, enlightenSkills };
     }
 
-    function render(container, character, characterName, tooltips = {}) {
+    function render(container, character, characterName, tooltips = {}, options = {}) {
         if (!container) return;
         tooltipDictionary = tooltips;
         if (!character) {
@@ -847,6 +920,8 @@
             return;
         }
 
+        const entry = options.growth;
+        statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60) });
         const { skills, enlighten, enlightenSkills } = classifyCharacterEffects(character);
         const traits = character.traits || [];
 
@@ -858,6 +933,7 @@
                 <button type="button" data-effect-panel="dimensional-image" role="tab" aria-selected="false">차원영상</button>
             </div>
             <div class="character-effect-panel active" data-effect-content="skills" role="tabpanel">
+                ${renderStatControls(entry)}
                 ${skills.length ? `
                     <div class="character-effect-list">
                         ${skills.map((skill, index) => renderSkill(skill, index)).join('')}
@@ -883,6 +959,7 @@
             </div>
         `;
 
+        updateStatScaling(container);
         bindEvents(container);
         setupTooltips(container);
     }
@@ -900,6 +977,7 @@
         classifyCharacterEffects,
         getBreakthroughVariant,
         interpolateEffect,
+        statScaledParts,
         sanitizeDisplayedEffect,
         renderBreakthroughBadges,
         renderEffectBody,
