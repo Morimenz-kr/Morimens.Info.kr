@@ -1548,5 +1548,29 @@
       ]
     },
     "effectFormula": "HP를 [Heal:PlayerGrowth*0.06]pt 회복하고, 각성체 1명을 선택하여 광기를 20*chaostype2_ks_def_perpt 획득시킨다. 비비안이 파티에 편성될 경우, 「가마술」의 카운트다운이 1 감소한다."
+  },
+  {
+    "english_name": "key_tulu_godking",
+    "korean_name": "무너지지 않은 왕좌",
+    "description": "손패에서 비파생 명령 카드 1장을 선택해 행동력 소비를 -1하고, 다음 사용 전까지 <RetainIconKeywords:보존> 및 <PrepareKeypvewords:예비1>를 얻는다. 「신왕·툴루」: 전장에 있을 때: 신왕·툴루가 <Energy:15>점의 광기를 얻고, 이번 턴 신왕·툴루의 다음 1회 <ResonanceKeywords:공명> 효과가 두 배가 된다. 퇴장 시: 다음 「별의 물결이 솟구치다」 피해 횟수 +3.",
+    "clientItemId": 152378,
+    "clientSkillId": 158554,
+    "clientCmdId": 156779,
+    "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_60.png",
+    "owner_character_ids": [
+      "tulu_godking"
+    ],
+    "related_character_ids": [
+      "tulu_godking"
+    ],
+    "image_path": "images/client_art/key/key_tulu_godking.webp",
+    "source": "스토리 - 성신편 7-27 클리어",
+    "tags": [
+      "보존",
+      "예비",
+      "공명"
+    ],
+    "sourceItemGetsId": 158585,
+    "sourceStageId": 156448
   }
 ]

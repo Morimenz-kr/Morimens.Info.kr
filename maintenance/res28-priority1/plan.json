@@ -37,7 +37,7 @@
         "js/summon-classification.js",
         "js/character-growth-ui.js"
       ],
-      "status": "로컬 목록·상세·성장 연결 완료 / 보유·장비 연동 검토 전",
+      "status": "로컬 목록·상세·성장·전용 장비 연결 및 res28 대조 완료",
       "acceptance": [
         "UR 표시와 기존 소환 천장 분류를 분리",
         "6슬롯의 1~6레벨·계령 0~3·초월 폭발·최종 법칙 검증",
@@ -55,7 +55,7 @@
         "data/character_settings.json",
         "data/party_builder_rules.json"
       ],
-      "status": "검토 초안 준비",
+      "status": "신왕 전용 SSR·SR 로컬 연결 완료 / 미답의 땅 검토 초안",
       "acceptance": [
         "제련 4단계의 실제 State/Cmd 계수·최대 산출력 중복 제한 검증",
         "기본 주옵과 최대 강화 주옵을 구분",
@@ -72,7 +72,7 @@
         "data/character_effects.json",
         "data/db_tooltips.json"
       ],
-      "status": "검토 초안 준비",
+      "status": "신왕 전용 은열쇠·차원영상 로컬 연결 및 원본 대조 완료",
       "acceptance": [
         "획득 조건·스킬/상태 대상·분기 확인",
         "신왕 전장/현신 퇴장 상태를 구분",
@@ -158,6 +158,9 @@
     "data/character_effects.json",
     "data/character_growth.json",
     "data/growth_resources.json",
-    "data/gachatype.json"
+    "data/gachatype.json",
+    "data/wheel_list.json",
+    "data/silverkey_list.json",
+    "data/db_tooltips.json"
   ]
 }

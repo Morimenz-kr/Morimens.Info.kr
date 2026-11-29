@@ -57,18 +57,34 @@ test('res28 신왕 툴루는 기존 툴루와 구별하고 강화·계령·최�
     const kit = data.tulu_godking;
     assert.deepEqual(kit.skills.map(skill => skill.type), ['명령', '명령', '명령', '명령', '영지 각성', '광기 폭발']);
     assert.deepEqual(kit.skills.map(skill => skill.sourceId), [153840, 153834, 153836, 153839, 153838, 153835]);
-    assert.match(display(root('tulu_godking', 153840), 0, 1), /공격력 10%.*광기 5점/);
-    assert.match(display(root('tulu_godking', 153834)), /방어력 20%.*광기 10점/);
-    assert.match(display(root('tulu_godking', 153836)), /방어력 80%.*에너지 200점/);
+    assert.match(display(root('tulu_godking', 153840), 0, 1), /공격력의 10%.*Energy:5>점의 광기/);
+    assert.match(display(root('tulu_godking', 153834)), /방어력의 20%.*Energy:10>점의 광기/);
+    assert.match(display(root('tulu_godking', 153836)), /방어력의 80%.*에너지 200점/);
     assert.match(display(root('tulu_godking', 153835), 3), /600%.*3배.*예비/);
     assert.match(display(over('tulu_godking'), 3), /75%.*25%.*600%.*3배/);
-    assert.match(display(root('tulu_godking', 153838), 15), /100%.*기억 각인 1중첩/);
+    assert.match(display(root('tulu_godking', 153838), 15), /광기 <Energy:150>점.*기억 각인> 1중첩/);
     assert.match(kit.traits.find(trait => trait.sourceId === 157447).effect, /성상」 45장.*법칙」 7장/s);
     const entry = require('../data/character_growth.json').characters.tulu_godking;
     assert.deepEqual(entry.levels[59], {level:60, physique:148, attack:172, defense:96});
     assert.equal(entry.sourceQuality, 'UR');
     assert.ok(!entry.talentUpgrades.some(talent => talent.type === 3));
     assert.equal(entry.potencySteps[0].resources[0].itemId, 153764);
+    const omen = entry.talentUpgrades.find(talent => talent.type === 1);
+    assert.deepEqual(omen.steps.map(step => [step.fromLevel,step.toLevel]), Array.from({length:12},(_,i)=>[i,i+1]));
+    assert.deepEqual(kit.traits.find(trait => trait.sourceId === 153828).levels.map(row => row.level), Array.from({length:12},(_,i)=>i+1));
+    assert.equal(kit.derivedLevelFromSkills, true);
+});
+
+test('기억 각인은 원본 태그·상태·아이콘과 한국어 문장을 함께 연결한다', () => {
+    const tooltip = require('../data/db_tooltips.json').InscriptionKeywords;
+    assert.equal(tooltip.clientTag, 'InscriptionKeywords');
+    assert.equal(tooltip.stateId, 153930);
+    assert.equal(tooltip.icon, 'images/keyword-icons/inline/battle_card_buff_099.png');
+    assert.ok(fs.existsSync(path.join(__dirname, '..', tooltip.icon)));
+    assert.match(tooltip.description, /최대 50중첩까지 가능하며/);
+    assert.doesNotMatch(tooltip.description, /툴루\s*:\s*현신/);
+    assert.equal(data.tulu_godking.skills[2].levels[0].description,
+        '방어막 <Block:방어력의 40%>점을 획득하고, 은열쇠 에너지 100점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 100점을 획득한다.');
 });
 
 test('신왕 툴루의 성상·법칙·추격·퇴장 파생 카드를 누락하지 않는다', () => {
@@ -84,7 +100,8 @@ test('신왕 툴루의 성상·법칙·추격·퇴장 파생 카드를 누락하
     assert.match(display(star,0,6), /공격력의 720%.*방어력의 18%/s);
     const last = cards.find(card => card.sourceId === 154069);
     assert.match(display(last,3,6), /24000%.*기절/s);
-    assert.match(cards.find(card => card.sourceId === 156440).effect, /퇴장한 뒤 매 턴 시작/);
+    assert.match(cards.find(card => card.sourceId === 156440).effect, /3~9회 입힌다/);
+    assert.doesNotMatch(JSON.stringify(data.tulu_godking), /툴루\s*:\s*현신/);
 });
 
 test('확정 계수 수정은 중간 레벨과 최종 레벨에 함께 반영된다', () => {

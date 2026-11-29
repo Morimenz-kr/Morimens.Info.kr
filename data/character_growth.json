@@ -132927,7 +132927,8 @@
         "occupation_master": 0,
         "keeper_energy_eff_2": 15,
         "crit": 5,
-        "crit_damage": 50
+        "crit_damage": 50,
+        "ulti_energy_plus_3": 0.8
       },
       "levels": [
         {
@@ -134731,8 +134732,8 @@
           "maxLevel": 12,
           "steps": [
             {
-              "fromLevel": 4,
-              "toLevel": 5,
+              "fromLevel": 0,
+              "toLevel": 1,
               "resources": [
                 {
                   "itemId": 9762,
@@ -134745,8 +134746,8 @@
               ]
             },
             {
-              "fromLevel": 9,
-              "toLevel": 10,
+              "fromLevel": 1,
+              "toLevel": 2,
               "resources": [
                 {
                   "itemId": 9971,
@@ -134759,8 +134760,8 @@
               ]
             },
             {
-              "fromLevel": 14,
-              "toLevel": 15,
+              "fromLevel": 2,
+              "toLevel": 3,
               "resources": [
                 {
                   "itemId": 9812,
@@ -134773,8 +134774,8 @@
               ]
             },
             {
-              "fromLevel": 19,
-              "toLevel": 20,
+              "fromLevel": 3,
+              "toLevel": 4,
               "resources": [
                 {
                   "itemId": 9762,
@@ -134787,8 +134788,8 @@
               ]
             },
             {
-              "fromLevel": 24,
-              "toLevel": 25,
+              "fromLevel": 4,
+              "toLevel": 5,
               "resources": [
                 {
                   "itemId": 9971,
@@ -134801,8 +134802,8 @@
               ]
             },
             {
-              "fromLevel": 29,
-              "toLevel": 30,
+              "fromLevel": 5,
+              "toLevel": 6,
               "resources": [
                 {
                   "itemId": 9812,
@@ -134815,8 +134816,8 @@
               ]
             },
             {
-              "fromLevel": 34,
-              "toLevel": 35,
+              "fromLevel": 6,
+              "toLevel": 7,
               "resources": [
                 {
                   "itemId": 9762,
@@ -134829,8 +134830,8 @@
               ]
             },
             {
-              "fromLevel": 39,
-              "toLevel": 40,
+              "fromLevel": 7,
+              "toLevel": 8,
               "resources": [
                 {
                   "itemId": 9971,
@@ -134843,8 +134844,8 @@
               ]
             },
             {
-              "fromLevel": 44,
-              "toLevel": 45,
+              "fromLevel": 8,
+              "toLevel": 9,
               "resources": [
                 {
                   "itemId": 9812,
@@ -134857,8 +134858,8 @@
               ]
             },
             {
-              "fromLevel": 49,
-              "toLevel": 50,
+              "fromLevel": 9,
+              "toLevel": 10,
               "resources": [
                 {
                   "itemId": 9762,
@@ -134871,8 +134872,8 @@
               ]
             },
             {
-              "fromLevel": 54,
-              "toLevel": 55,
+              "fromLevel": 10,
+              "toLevel": 11,
               "resources": [
                 {
                   "itemId": 9782,
@@ -134881,8 +134882,8 @@
               ]
             },
             {
-              "fromLevel": 59,
-              "toLevel": 60,
+              "fromLevel": 11,
+              "toLevel": 12,
               "resources": [
                 {
                   "itemId": 9543,

@@ -23,7 +23,7 @@ test('힘 필터는 획득·감소·탈취 18개를 포함하고 세부 동작�
     assert.ok(criticalOnly.length > 0);
     // Strength details refine only the strength branch of an OR selection.
     for (const key of criticalOnly) assert.ok(matches(['힘', '크리티컬 확률 증가'], '탈취').includes(key));
-    assert.equal(matches([]).length, 56);
+    assert.equal(matches([]).length, 57);
 });
 
 test('임시·동의어 필터를 통합하되 다른 동작은 구분한다', () => {
@@ -394,11 +394,12 @@ const auditedTags = {
     "카운트다운 감소"
   ]
 };
-test('56개 은열쇠의 점검된 효과 태그를 빠짐없이 유지한다', () => {
-    assert.equal(keys.length, 56);
-    assert.deepEqual(keys.map(key => key.english_name).sort(), Object.keys(auditedTags).sort());
+test('57개 은열쇠의 점검된 효과 태그를 빠짐없이 유지한다', () => {
+    assert.equal(keys.length, 57);
+    const expectedTags = {...auditedTags, key_tulu_godking:['보존','예비','공명']};
+    assert.deepEqual(keys.map(key => key.english_name).sort(), Object.keys(expectedTags).sort());
     for (const key of keys) {
-        assert.deepEqual(key.tags, auditedTags[key.english_name], key.korean_name);
+        assert.deepEqual(key.tags, expectedTags[key.english_name], key.korean_name);
         assert.equal(new Set(key.tags).size, key.tags.length, key.korean_name);
         const filters = meta(key).effectFilters;
         assert.equal(new Set(filters).size, filters.length);

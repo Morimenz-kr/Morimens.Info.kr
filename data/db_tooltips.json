@@ -197,13 +197,12 @@
   },
   "ExaltIconKeywords": {
     "name": "영지 각성",
-    "category": "키워드",
     "description": "사용 후 이번 전투에서 해당 각성체가 특수한 능력 향상을 획득한다. 영지 각성을 반복해서 사용해도 중첩되지 않는다.",
-    "icon": "images/keyword-icons/inline/battle_card_buff_016.png",
-    "color": "#c48662",
     "clientTag": "ExaltIconKeywords",
     "stateId": 3607,
-    "sourceVersion": 15
+    "sourceVersion": 28,
+    "color": "#c48662",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png"
   },
   "TurnUniqueKeywords": {
     "name": "턴 유일",
@@ -299,5 +298,101 @@
     "sourceId": 152067,
     "sourceType": "state",
     "sourceVersion": 15
+  },
+  "기억 각인": {
+    "name": "기억 각인",
+    "description": "최대 50중첩까지 가능하며, 「신왕·툴루」를 강화하고 「법칙」을 발동하는 자원으로 사용할 수 있습니다. 「신왕·툴루」가 퇴장하면 제거됩니다.",
+    "stateId": 153930,
+    "sourceVersion": 28,
+    "color": "#71aa86",
+    "icon": "images/keyword-icons/inline/battle_card_buff_099.png"
+  },
+  "WeaknessIconKeywords": {
+    "name": "허약",
+    "description": "능동 및 촉수 피해 감소 25%, 턴 종료 시 1스택 제거.",
+    "clientTag": "WeaknessIconKeywords",
+    "stateId": 3212,
+    "sourceVersion": 28,
+    "color": "#af6bb0",
+    "icon": "images/keyword-icons/inline/battle_card_buff_005.png"
+  },
+  "TentacleInjurieIconKeywords": {
+    "name": "촉수 피해",
+    "description": "촉수가 주는 피해가 증가한다.",
+    "clientTag": "TentacleInjurieIconKeywords",
+    "stateId": 3592,
+    "sourceVersion": 28,
+    "color": "#c48662",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png"
+  },
+  "RippleKeywords": {
+    "name": "여파",
+    "description": "이 카드는 버려질 때 「여파」 효과가 발동된다.",
+    "clientTag": "RippleKeywords",
+    "stateId": 83808,
+    "sourceVersion": 28,
+    "color": "#c48662",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png"
+  },
+  "ResonanceKeywords": {
+    "name": "공진 X",
+    "description": "다른 각성체가 누적 X장의 명령 카드를 사용한 경우, 사용 후 후속 효과가 발동된다. 자신의 명령 카드를 사용하거나 턴 종료 후 자신의 공진 카운트가 초기화된다.",
+    "clientTag": "ResonanceKeywords",
+    "stateId": 126785,
+    "sourceVersion": 28,
+    "color": "#c48662",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png"
+  },
+  "InscriptionKeywords": {
+    "name": "기억 각인",
+    "description": "최대 50중첩까지 가능하며, 「신왕·툴루」를 강화하고 「법칙」을 발동하는 자원으로 사용할 수 있습니다. 「신왕·툴루」가 퇴장하면 제거됩니다.",
+    "clientTag": "InscriptionKeywords",
+    "stateId": 153930,
+    "sourceVersion": 28,
+    "color": "#71aa86",
+    "icon": "images/keyword-icons/inline/battle_card_buff_099.png"
+  },
+  "PrepareKeypvewords": {
+    "name": "예비1",
+    "description": "턴 종료 시 행동력 소모가 감소하며, 버려질 때에도 해당 효과가 발동된다.",
+    "clientTag": "PrepareKeypvewords",
+    "stateId": 66884,
+    "sourceVersion": 28,
+    "color": "#c48662"
+  },
+  "ExhaustionIconKeywords": {
+    "name": "힘 감소",
+    "description": "주는 능동 피해와 촉수 피해가 감소한다.",
+    "clientTag": "ExhaustionIconKeywords",
+    "stateId": 2549,
+    "sourceVersion": 28,
+    "color": "#af6bb0",
+    "icon": "images/keyword-icons/inline/battle_card_buff_037.png"
+  },
+  "VulnerabilityIconKeywords": {
+    "name": "취약",
+    "description": "받는 능동 피해 및 촉수 피해가 50% 증가하며, 턴 종료 시 1 스택을 제거한다.",
+    "clientTag": "VulnerabilityIconKeywords",
+    "stateId": 2432,
+    "sourceVersion": 28,
+    "color": "#bb646d",
+    "icon": "images/keyword-icons/inline/battle_card_buff_003.png"
+  },
+  "RealDamage": {
+    "name": "고정 피해",
+    "description": "크리티컬 불가, 기본 피해로 간주하지 않으며, 최종 피해 등의 보너스 영향을 받지 않음.",
+    "clientTag": "RealDamage",
+    "stateId": 149418,
+    "sourceVersion": 28,
+    "color": "#c48662"
+  },
+  "RetainIconKeywords": {
+    "name": "보존",
+    "description": "카드는 버리기 단계에서 버린 카드 더미로 들어가지 않고, 손에 남아 있으며 후속 효과를 발동한다.",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png",
+    "color": "#c48662",
+    "clientTag": "RetainIconKeywords",
+    "stateId": 20026,
+    "sourceVersion": 28
   }
 }

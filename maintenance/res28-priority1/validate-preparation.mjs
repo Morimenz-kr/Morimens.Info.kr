@@ -19,7 +19,7 @@ for(const [action,allowed] of Object.entries(plan.restrictions))assert.equal(all
 const baseline=read(plan.baselineFile);
 assert.equal(baseline.baseCommit,plan.baseCommit);
 const previewFiles=new Set(plan.localPreviewFiles || []);
-assert.deepEqual([...previewFiles].sort(),['data/character_manifest.json','data/character_effects.json','data/character_growth.json','data/growth_resources.json','data/gachatype.json'].sort());
+assert.deepEqual([...previewFiles].sort(),['data/character_manifest.json','data/character_effects.json','data/character_growth.json','data/growth_resources.json','data/gachatype.json','data/wheel_list.json','data/silverkey_list.json','data/db_tooltips.json'].sort());
 for(const [file,expected]of Object.entries(baseline.files))if(!previewFiles.has(file))assert.equal(hash(path.join(root,file)),expected,`로컬 캐릭터 미리보기 범위 밖의 런타임 파일이 변경됨: ${file}`);
 for(const scope of plan.scope){
  assert.ok(scope.acceptance.length>0,scope.id);

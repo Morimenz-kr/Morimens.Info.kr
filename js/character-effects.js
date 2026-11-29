@@ -299,14 +299,14 @@
         }, effect);
     }
 
-    function statScaledParts(text, stats) {
+    function statScaledParts(text, stats, explicitSelfParameters = false) {
         const attributes = { '공격력': 'attack', '방어력': 'defense', '체력': 'physique' };
         const parts = [];
         const pattern = /(공격력|방어력|체력)(?:의)?\s*(\d[\d,]*(?:\.\d+)?(?:\s*%?\s*[~～/]\s*\d[\d,]*(?:\.\d+)?)*)\s*%(?:\s*의(?=\s*(?:피해|방어막|실드|힘|중독|반격|HP)))?/g;
         for (const match of String(text).matchAll(pattern)) {
             const prefix = text.slice(0, match.index).split(/[.。!;\n]/).at(-1);
             // These values belong to a different combat entity, not this character.
-            if (/(?:적|대상|상대|파티|팀|아군|동료|다른 각성체|선택한 각성체)(?:의|이 보유한|가 보유한)?\s*(?:(?:기본|최대|전체|총합)\s*)?$/.test(prefix)) continue;
+            if (!explicitSelfParameters && /(?:적|대상|상대|파티|팀|아군|동료|다른 각성체|선택한 각성체)(?:의|이 보유한|가 보유한)?\s*(?:(?:기본|최대|전체|총합)\s*)?$/.test(prefix)) continue;
             const attribute = attributes[match[1]], base = stats?.[attribute];
             if (!Number.isFinite(base)) continue;
             const values = match[2].match(/\d[\d,]*(?:\.\d+)?/g);
@@ -328,6 +328,24 @@
         if (output) output.value = context.level;
         const slider = container.querySelector('.character-stat-level');
         if (slider) slider.style.setProperty('--range-fill', `${(context.level - 1) / Math.max(1, context.entry.maxLevel - 1) * 100}%`);
+        const potency = container.querySelector('.character-stat-potency');
+        const potencyOutput = container.querySelector('.character-stat-selected-potency');
+        if (potencyOutput) potencyOutput.value = context.potency || 0;
+        if (potency) potency.style.setProperty('--range-fill', `${(context.potency || 0) / 15 * 100}%`);
+        container.querySelectorAll('.character-trait-card[data-effect-definition]').forEach(scope => {
+            const effect = JSON.parse(scope.dataset.effectDefinition);
+            const growth = effect.talentAttributeGrowth;
+            if (!growth) return;
+            const selected = Number(scope.querySelector('select')?.value || effect.levels.at(-1).level);
+            const delta = growth.levelDeltas[selected];
+            let text = growth.template.replace('{levelDelta}', delta);
+            for (const [key, base] of Object.entries(growth.baseStats)) {
+                const from = Math.ceil(base * (1 + context.level / 20));
+                const to = Math.ceil(base * (1 + context.level / 20 + delta * 0.05));
+                text = text.replace(`[Talent_Attr_Lv_${key}]`, to - from);
+            }
+            scope.querySelector('.character-effect-description').innerHTML = renderRichText(text);
+        });
         const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) {
@@ -337,7 +355,18 @@
             nodes.push(node);
         }
         for (const node of nodes) {
-            const text = node.textContent, parts = statScaledParts(text, stats);
+            let displayStats = stats;
+            const scope = node.parentElement.closest('[data-effect-definition]');
+            const definition = scope ? JSON.parse(scope.dataset.effectDefinition || '{}') : {};
+            if (definition.potencyFixedDamage && context.potency >= 1) {
+                const rank = Math.min(5, Math.max(0, Math.ceil(context.level / 10) - 1));
+                let recharge = context.entry.configuredNonLevelAttributes?.ulti_energy_plus_3 || 0;
+                for (const step of [...(context.entry.ascensions || []).slice(0, rank), ...(context.entry.potencySteps || []).slice(0, context.potency)]) {
+                    for (const bonus of step.attributeBonuses || []) if (bonus.attribute === 'ulti_energy_plus_3') recharge += bonus.quantity;
+                }
+                displayStats = {...stats, attack: stats.attack * (1 + (30 + 2 * recharge) / 100)};
+            }
+            const text = node.textContent, parts = statScaledParts(text, displayStats, definition.sourceParameterStats === true);
             if (!parts.length) continue;
             const fragment = document.createDocumentFragment();
             let last = 0;
@@ -359,8 +388,72 @@
         if (!entry?.levels?.length) return '';
         return `<div class="character-stat-controls">
             <label class="character-stat-control growth-compact-choice"><span class="character-stat-heading growth-choice-heading"><span>각성체 레벨</span><output class="character-stat-selected-level">${Math.min(60, entry.maxLevel)}</output></span>
-            <input class="character-stat-level" type="range" min="1" max="${entry.maxLevel}" step="1" value="${Math.min(60, entry.maxLevel)}" aria-label="스킬 수치 계산용 각성체 레벨"></label>
+            <input class="character-stat-level character-stat-range" type="range" min="1" max="${entry.maxLevel}" step="1" value="${Math.min(60, entry.maxLevel)}" aria-label="스킬 수치 계산용 각성체 레벨"></label>
+            <label class="character-stat-control growth-compact-choice"><span class="character-stat-heading growth-choice-heading"><span>돌파</span><output class="character-stat-selected-potency">0</output></span>
+            <input class="character-stat-potency character-stat-range" type="range" min="0" max="15" step="1" value="0" aria-label="각성체 돌파 단계"></label>
         </div>`;
+    }
+
+    function setCharacterPotency(container, stage) {
+        const context = statContexts.get(container);
+        if (!context) return;
+        context.potency = Math.max(0, Math.min(15, Number(stage)));
+        const slider = container.querySelector('.character-stat-potency');
+        if (slider) slider.value = context.potency;
+        container.querySelectorAll('.character-effect-card, .character-effect-variant').forEach(scope => {
+            const effect = JSON.parse(scope.dataset.effectDefinition || '{}');
+            // Variant cards own their descriptions; preserve independently selected skill levels.
+            if (effect.variants?.length) return;
+            const displayed = getBreakthroughVariant(effect, context.potency);
+            const levels = displayed.levels || [];
+            const select = scope.querySelector('.character-effect-level-select');
+            const level = select?.value || getDefaultLevel(levels);
+            scope.dataset.selectedBreakthrough = String(context.potency);
+            scope.querySelectorAll('.character-effect-breakthrough-badge').forEach(button => {
+                const active = Number(button.dataset.breakthroughStage) <= context.potency;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', String(active));
+            });
+            const cost = scope.querySelector('.character-effect-cost');
+            if (cost && displayed.cost) cost.textContent = `${displayed.cost.type} ${displayed.cost.value}`;
+            if (select) {
+                select.innerHTML = levels.map(row => `<option value="${row.level}"${String(row.level) === String(level) ? ' selected' : ''}>Lv.${row.level}</option>`).join('');
+                select.dataset.levels = JSON.stringify(levels);
+            }
+            syncLevelButtons(scope);
+            const description = scope.querySelector('.character-effect-description');
+            if (description) {
+                description.dataset.effectTemplate = displayed.effect;
+                description.innerHTML = renderRichText(sanitizeDisplayedEffect(interpolateEffect(displayed.effect, levels, level)), {plainKeywords: displayed.plainKeywords || effect.plainKeywords});
+            }
+        });
+        updateStatScaling(container);
+    }
+
+    function syncDerivedLevels(container) {
+        const context = statContexts.get(container);
+        if (!context?.derivedLevelFromSkills) return;
+        const rootIds = context.entry?.skillUpgrades?.map(skill => skill.skillId) || [];
+        const roots = [...container.querySelectorAll('[data-effect-content="skills"] > .character-effect-list > .character-effect-card')]
+            .filter(scope => {
+                const effect = JSON.parse(scope.dataset.effectDefinition);
+                return rootIds.includes(effect.sourceId) && effect.type !== '초월 폭발';
+            });
+        if (roots.length !== 6) return;
+        const level = Math.floor(roots.reduce((sum, scope) => sum + Number(scope.querySelector('.character-effect-level-select')?.value || 6), 0) / 6);
+        container.querySelectorAll('.character-derived-section .character-effect-card').forEach(scope => {
+            const select = scope.querySelector('.character-effect-level-select');
+            if (!select) return;
+            select.value = level;
+            select.disabled = true;
+            select.title = '기본 스킬 6개의 강화 단계에 따라 결정됩니다.';
+            syncLevelButtons(scope);
+            const effect = getBreakthroughVariant(JSON.parse(scope.dataset.effectDefinition), context.potency);
+            const description = scope.querySelector('.character-effect-description');
+            description.dataset.effectTemplate = effect.effect;
+            description.innerHTML = renderRichText(sanitizeDisplayedEffect(interpolateEffect(effect.effect, effect.levels, level)), {plainKeywords: effect.plainKeywords});
+        });
+        updateStatScaling(container);
     }
 
     function renderLevelSelect(levels, selectedLevel = getDefaultLevel(levels), label = '스킬 레벨 선택') {
@@ -371,11 +464,31 @@
         `).join('');
         const levelsJson = escapeHtml(JSON.stringify(levels));
 
+        if (label === '스킬 레벨 선택') {
+            return `<span class="character-effect-level-control">
+                <select class="character-effect-level-select" data-levels="${levelsJson}" hidden tabindex="-1" aria-hidden="true">${options}</select>
+                <span class="character-effect-level-buttons" role="group" aria-label="스킬 레벨">
+                    ${levels.map(row => `<button type="button" class="character-effect-level-button${String(row.level) === String(selectedLevel) ? ' active' : ''}" data-skill-level="${row.level}" aria-label="스킬 레벨 ${row.level}" aria-pressed="${String(row.level) === String(selectedLevel)}">${row.level}</button>`).join('')}
+                </span></span>`;
+        }
+
         return `
             <select class="character-effect-level-select" aria-label="${escapeHtml(label)}" data-levels="${levelsJson}">
                 ${options}
             </select>
         `;
+    }
+
+    function syncLevelButtons(scope) {
+        const select = scope.querySelector('.character-effect-level-select');
+        if (!select) return;
+        scope.querySelectorAll('[data-skill-level]').forEach(button => {
+            const active = String(button.dataset.skillLevel) === select.value;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+            button.disabled = select.disabled;
+            button.title = select.title || '';
+        });
     }
 
     function splitCompoundValue(value) {
@@ -748,6 +861,20 @@
             }
         });
         container.addEventListener('click', event => {
+            const levelButton = event.target.closest('[data-skill-level]');
+            if (levelButton && container.contains(levelButton)) {
+                event.preventDefault();
+                event.stopPropagation();
+                if (levelButton.disabled) return;
+                const scope = levelButton.closest('.character-effect-variant, .character-effect-card');
+                const select = scope?.querySelector('.character-effect-level-select');
+                if (select) {
+                    select.value = levelButton.dataset.skillLevel;
+                    select.dispatchEvent(new Event('change', {bubbles:true}));
+                    syncLevelButtons(scope);
+                }
+                return;
+            }
             const trigger = event.target.closest('.tooltip-trigger');
             if (trigger && container.contains(trigger)) {
                 event.stopPropagation();
@@ -808,6 +935,10 @@
                 const effect = JSON.parse(scope.dataset.effectDefinition || '{}');
                 const currentStage = Number(scope.dataset.selectedBreakthrough || 0);
                 const nextStage = currentStage === clickedStage ? 0 : clickedStage;
+                if (statContexts.get(container)?.entry) {
+                    setCharacterPotency(container, nextStage);
+                    return;
+                }
                 const displayedEffect = getBreakthroughVariant(effect, nextStage);
                 const levels = displayedEffect.levels || effect.levels || [];
                 const levelSelect = scope.querySelector('.character-effect-level-select');
@@ -833,6 +964,7 @@
                     `).join('');
                     levelSelect.dataset.levels = JSON.stringify(levels);
                 }
+                syncLevelButtons(scope);
                 if (description) {
                     description.dataset.effectTemplate = displayedEffect.effect;
                     description.innerHTML = renderRichText(sanitizeDisplayedEffect(
@@ -859,6 +991,10 @@
         });
 
         container.addEventListener('input', event => {
+            if (event.target.matches('.character-stat-potency') && event.target.validity.valid) {
+                setCharacterPotency(container, event.target.value);
+                return;
+            }
             if (!event.target.matches('.character-stat-level') || !event.target.validity.valid) return;
             const context = statContexts.get(container);
             if (!context) return;
@@ -882,6 +1018,7 @@
                     plainKeywords: effect.plainKeywords
                 });
                 updateStatScaling(container);
+                syncDerivedLevels(container);
             }
         });
 
@@ -923,7 +1060,7 @@
         }
 
         const entry = options.growth;
-        statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60) });
+        statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60), potency: 0, derivedLevelFromSkills: character.derivedLevelFromSkills });
         const { skills, enlighten, enlightenSkills } = classifyCharacterEffects(character);
         const traits = character.traits || [];
 
@@ -934,8 +1071,8 @@
                 <button type="button" data-effect-panel="traits" role="tab" aria-selected="false">특성</button>
                 <button type="button" data-effect-panel="dimensional-image" role="tab" aria-selected="false">차원영상</button>
             </div>
+            ${renderStatControls(entry)}
             <div class="character-effect-panel active" data-effect-content="skills" role="tabpanel">
-                ${renderStatControls(entry)}
                 ${skills.length ? `
                     <div class="character-effect-list">
                         ${skills.map((skill, index) => renderSkill(skill, index)).join('')}
@@ -962,6 +1099,7 @@
         `;
 
         updateStatScaling(container);
+        syncDerivedLevels(container);
         bindEvents(container);
         setupTooltips(container);
     }
