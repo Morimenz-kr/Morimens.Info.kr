@@ -326,6 +326,8 @@
         if (!stats) return;
         const output = container.querySelector('.character-stat-selected-level');
         if (output) output.value = context.level;
+        const slider = container.querySelector('.character-stat-level');
+        if (slider) slider.style.setProperty('--range-fill', `${(context.level - 1) / Math.max(1, context.entry.maxLevel - 1) * 100}%`);
         const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) {
@@ -356,7 +358,7 @@
     function renderStatControls(entry) {
         if (!entry?.levels?.length) return '';
         return `<div class="character-stat-controls">
-            <label class="character-stat-control"><span class="character-stat-heading">각성체 레벨 <output class="character-stat-selected-level">${Math.min(60, entry.maxLevel)}</output></span>
+            <label class="character-stat-control growth-compact-choice"><span class="character-stat-heading growth-choice-heading"><span>각성체 레벨</span><output class="character-stat-selected-level">${Math.min(60, entry.maxLevel)}</output></span>
             <input class="character-stat-level" type="range" min="1" max="${entry.maxLevel}" step="1" value="${Math.min(60, entry.maxLevel)}" aria-label="스킬 수치 계산용 각성체 레벨"></label>
         </div>`;
     }
