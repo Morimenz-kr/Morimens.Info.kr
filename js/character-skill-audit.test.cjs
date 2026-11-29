@@ -71,6 +71,22 @@ test('res28 신왕 툴루는 기존 툴루와 구별하고 강화·계령·최�
     assert.equal(entry.potencySteps[0].resources[0].itemId, 153764);
 });
 
+test('신왕 툴루의 성상·법칙·추격·퇴장 파생 카드를 누락하지 않는다', () => {
+    const cards = data.tulu_godking.derivedCards;
+    assert.deepEqual(cards.map(card => card.sourceId), [156738,156739,156740,152991,152992,152990,152986,152988,152983,152985,154058,156440,154069]);
+    assert.deepEqual(cards.slice(0,3).map(card => card.type), ['성상','성상','성상']);
+    assert.deepEqual(cards.slice(-3).map(card => card.type), ['성상','명령','특수']);
+    assert.equal(cards.filter(card => card.type === '법칙').length, 7);
+    assert.ok(cards.every(card => Number.isInteger(card.sourceCmdId)));
+    for (const card of cards.filter(card => card.type === '법칙')) assert.deepEqual(card.cost, {type:'기억 각인',value:5});
+    const star = cards.find(card => card.sourceId === 156739);
+    assert.match(display(star,0,1), /공격력의 360%.*방어력의 9%/s);
+    assert.match(display(star,0,6), /공격력의 720%.*방어력의 18%/s);
+    const last = cards.find(card => card.sourceId === 154069);
+    assert.match(display(last,3,6), /24000%.*기절/s);
+    assert.match(cards.find(card => card.sourceId === 156440).effect, /퇴장한 뒤 매 턴 시작/);
+});
+
 test('확정 계수 수정은 중간 레벨과 최종 레벨에 함께 반영된다', () => {
     const cases = [['nymphaea', 4375, '중독 증가', '5%', '15%'],
         ['pandia', 4776, '반격', '40%', '80%'], ['pandia', 4384, '힘', '4%', '8%'],
