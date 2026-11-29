@@ -55,6 +55,7 @@ test('레벨별 전문은 순서 기반 숫자 치환 없이 선택된 레벨을
 
 test('res28 신왕 툴루는 기존 툴루와 구별하고 강화·계령·최종 법칙을 반영한다', () => {
     const kit = data.tulu_godking;
+    assert.deepEqual(kit.skills.map(skill => skill.type), ['명령', '명령', '명령', '명령', '영지 각성', '광기 폭발']);
     assert.deepEqual(kit.skills.map(skill => skill.sourceId), [153840, 153834, 153836, 153839, 153838, 153835]);
     assert.match(display(root('tulu_godking', 153840), 0, 1), /공격력 10%.*광기 5점/);
     assert.match(display(root('tulu_godking', 153834)), /방어력 20%.*광기 10점/);
