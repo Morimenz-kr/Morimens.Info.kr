@@ -31032,7 +31032,8 @@
           }
         ],
         "potencyFixedDamage": true,
-        "sourceParameterStats": true
+        "sourceParameterStats": true,
+        "triggerLabel": "성궤 완성"
       },
       {
         "sourceId": 156440,
@@ -31071,7 +31072,8 @@
           }
         ],
         "potencyFixedDamage": true,
-        "sourceParameterStats": true
+        "sourceParameterStats": true,
+        "triggerLabel": "퇴장 후 자동"
       },
       {
         "sourceId": 154069,
@@ -31145,6 +31147,20 @@
         "sourceParameterStats": true
       }
     ],
-    "derivedLevelFromSkills": true
+    "derivedLevelFromSkills": true,
+    "starChase": {
+      "coefficients": {
+        "damage": 4.8,
+        "weakness": 0.09,
+        "tentacleGain": 0.015,
+        "tentacleBonus": 150,
+        "shield": 0.09
+      },
+      "nativeDescription": "<Damage:[FixedDamage:Arg1]>점의 <RealDamage:고정 피해>를 [Arg2]회 입힌다.",
+      "sourceSkillId": 154058,
+      "sourceCmdId": 154059,
+      "postSkillId": 156440,
+      "postCmdId": 155271
+    }
   }
 }

@@ -150,7 +150,7 @@
     "chaseCountAffected": true
   },
   "validation": {
-    "unitTestsPassed": 606,
+    "unitTestsPassed": 611,
     "viewports": [
       320,
       390,
@@ -167,5 +167,18 @@
     "textZoomPercent": 200,
     "nativeMemoryIconLoaded": true,
     "horizontalOverflow": false
+  },
+  "chase": {
+    "activeSkillId": 154058,
+    "activeType": "Card_StarSign",
+    "activeCmdId": 154059,
+    "postSkillId": 156440,
+    "postType": "Card_Skill",
+    "postCmdId": 155271,
+    "postHits": 6,
+    "postDimensionHits": 12,
+    "testedCombinations": 3375,
+    "ui": "compact-inline-native-text",
+    "dependentSkillButtonsDisabled": true
   }
 }

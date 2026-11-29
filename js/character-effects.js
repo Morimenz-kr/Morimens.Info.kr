@@ -382,6 +382,7 @@
             fragment.append(document.createTextNode(text.slice(last)));
             node.replaceWith(fragment);
         }
+        window.TuluStarChase?.update(container, context);
     }
 
     function renderStatControls(entry) {
@@ -428,27 +429,35 @@
             }
         });
         updateStatScaling(container);
+        syncDerivedLevels(container);
     }
 
     function syncDerivedLevels(container) {
         const context = statContexts.get(container);
-        if (!context?.derivedLevelFromSkills) return;
+        if (!context?.entry) return;
         const rootIds = context.entry?.skillUpgrades?.map(skill => skill.skillId) || [];
         const roots = [...container.querySelectorAll('[data-effect-content="skills"] > .character-effect-list > .character-effect-card')]
             .filter(scope => {
                 const effect = JSON.parse(scope.dataset.effectDefinition);
                 return rootIds.includes(effect.sourceId) && effect.type !== '초월 폭발';
             });
-        if (roots.length !== 6) return;
-        const level = Math.floor(roots.reduce((sum, scope) => sum + Number(scope.querySelector('.character-effect-level-select')?.value || 6), 0) / 6);
-        container.querySelectorAll('.character-derived-section .character-effect-card').forEach(scope => {
+        const allRoots = [...container.querySelectorAll('[data-effect-content="skills"] > .character-effect-list > .character-effect-card')].filter(scope => JSON.parse(scope.dataset.effectDefinition).type !== '초월 폭발');
+        container.querySelectorAll('.character-effect-card, .character-effect-variant').forEach(scope => {
             const select = scope.querySelector('.character-effect-level-select');
             if (!select) return;
+            const definition = JSON.parse(scope.dataset.effectDefinition);
+            let parents = [];
+            if (context.derivedLevelFromSkills && scope.closest('.character-derived-section') && roots.length === 6) parents = roots;
+            else if (definition.levelSourceIds?.length) parents = allRoots.filter(root => definition.levelSourceIds.includes(JSON.parse(root.dataset.effectDefinition).sourceId));
+            else if (definition.level_source) parents = allRoots.filter(root => JSON.parse(root.dataset.effectDefinition).name === definition.level_source);
+            else if (definition.type === '초월 폭발') parents = allRoots.filter(root => JSON.parse(root.dataset.effectDefinition).sourceId === definition.sourceId);
+            if (!parents.length || parents.includes(scope)) return;
+            const level = Math.floor(parents.reduce((sum, parent) => sum + Number(parent.querySelector('.character-effect-level-select')?.value || 6), 0) / parents.length);
             select.value = level;
             select.disabled = true;
-            select.title = '기본 스킬 6개의 강화 단계에 따라 결정됩니다.';
+            select.title = parents.length === 6 ? '기본 스킬 6개의 강화 단계에 따라 결정됩니다.' : `${parents.map(parent => JSON.parse(parent.dataset.effectDefinition).name).join(', ')}의 레벨을 따릅니다.`;
             syncLevelButtons(scope);
-            const effect = getBreakthroughVariant(JSON.parse(scope.dataset.effectDefinition), context.potency);
+            const effect = getBreakthroughVariant(definition, context.potency);
             const description = scope.querySelector('.character-effect-description');
             description.dataset.effectTemplate = effect.effect;
             description.innerHTML = renderRichText(sanitizeDisplayedEffect(interpolateEffect(effect.effect, effect.levels, level)), {plainKeywords: effect.plainKeywords});
@@ -619,6 +628,7 @@
                 <summary>
                     <span class="character-effect-type">${escapeHtml(skill.type)}</span>
                     <strong>${escapeHtml(skill.name)}</strong>
+                    ${skill.triggerLabel ? `<span class="character-effect-trigger">${escapeHtml(skill.triggerLabel)}</span>` : ''}
                     ${renderHeaderControls(skill, selectedBreakthrough)}
                 </summary>
                 <div class="character-effect-body">${body}</div>
@@ -1053,6 +1063,7 @@
 
     function render(container, character, characterName, tooltips = {}, options = {}) {
         if (!container) return;
+        window.TuluStarChase?.reset(container);
         tooltipDictionary = tooltips;
         if (!character) {
             container.innerHTML = renderEmpty('등록된 캐릭터 정보가 없습니다.');
@@ -1102,6 +1113,7 @@
         syncDerivedLevels(container);
         bindEvents(container);
         setupTooltips(container);
+        if (character.starChase) window.TuluStarChase?.mount(container, statContexts.get(container), character.starChase, renderRichText);
     }
 
     window.CharacterEffects = {

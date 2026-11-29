@@ -233,6 +233,21 @@
 .character-effect-level-button:focus-visible { outline: 2px solid var(--color-accent, #ffc107); outline-offset: 2px; }
 .character-effect-level-button:disabled { cursor: default; }
 .character-effect-level-button:disabled:not(.active) { color: #777; border-color: #444; }
+.character-effect-level-control:has(select:disabled) { opacity: 0.5; }
+.character-effect-level-control:has(select:disabled) .character-effect-level-button { cursor: not-allowed; }
+.character-effect-trigger { color: var(--color-text-muted, #aaa); font-size: 0.75rem; }
+ .tulu-star-chase { display: grid; gap: 6px; margin-block-start: 12px; }
+.tulu-star-choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tulu-star-type,.tulu-post-choice { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; min-block-size: 32px; padding: 5px 22px 5px 8px; border: 1px solid #555; border-radius: 5px; background: #111; color: #ccc; font: inherit; font-size: 0.8rem; }
+.tulu-star-type { flex: 1 1 7.5rem; max-inline-size: 12rem; }
+.tulu-star-rank-buttons { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tulu-tentacle-value { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.8rem; color: #aaa; }
+.tulu-tentacle-value[hidden] { display: none; }
+.tulu-tentacle-value input { box-sizing: border-box; inline-size: 7rem; max-inline-size: 100%; min-block-size: 32px; padding: 5px 8px; background: #111; color: #ccc; border: 1px solid #555; border-radius: 5px; font: inherit; }
+.tulu-post-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block-start: 12px; }
+.tulu-post-controls label { display: inline-flex; align-items: center; gap: 5px; min-block-size: 32px; color: #aaa; font-size: 0.8rem; }
+.tulu-post-controls input[type=checkbox] { inline-size: 20px; block-size: 20px; }
+.tulu-star-type:focus-visible,.tulu-post-choice:focus-visible,.tulu-tentacle-value input:focus-visible { outline: 2px solid var(--color-accent, #ffc107); outline-offset: 2px; }
 
 .character-effect-variants {
     display: grid;
