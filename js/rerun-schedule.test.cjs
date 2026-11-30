@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const context = vm.createContext({ document: { getElementById: () => ({}) } });
 const source = fs.readFileSync(path.join(__dirname, 'rerun_schedule.js'), 'utf8');
 vm.runInContext(source.replace('    initialize();',
-    '    globalThis.collectLastAppearances = collectLastAppearances; globalThis.mergeScheduleHistory = mergeScheduleHistory;'), context);
+    '    Object.assign(globalThis, { collectLastAppearances, mergeScheduleHistory, getDailyRerun });'), context);
 const collect = context.collectLastAppearances;
 const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/rerun_schedule.json'), 'utf8'));
 const schedules = [...schedule.current_pickups, ...schedule.next_pickups];
@@ -109,4 +109,30 @@ test('신왕·툴루의 신규 픽업을 한국 시간 경계에 맞춰 출시 �
     assert.equal(lastAppearanceAt(beforeEnd)?.period, undefined);
     assert.equal(lastAppearanceAt(end).period, pickup);
     assert.equal(lastAppearanceAt(end).rerun, null);
+});
+
+test('35일 일일 복각은 한국 시간 오전 10시에 교체되고 마지막 툴루 픽업 뒤 종료된다', () => {
+    const rotation = schedule.daily_rerun;
+    const start = Date.parse('2026-11-30T01:00:00Z');
+    const end = Date.parse('2027-01-04T01:00:00Z');
+    const dayMs = 24 * 60 * 60 * 1000;
+    const catalog = new Set(require('../data/character_manifest.json').map(character => character.id));
+    const get = time => context.getDailyRerun(rotation, new Date(time));
+    assert.equal(get(start - 1).item, undefined);
+    assert.equal(get(start - 1).nextAt, start);
+    assert.equal(rotation.character_ids.length, 35);
+    assert.equal(new Set(rotation.character_ids).size, 34);
+    for (const [index, characterId] of rotation.character_ids.entries()) {
+        const startsAt = start + index * dayMs;
+        assert.ok(catalog.has(characterId), characterId);
+        assert.equal(get(startsAt).item.id, characterId);
+        assert.equal(get(startsAt + dayMs - 1).item.id, characterId);
+        assert.equal(get(startsAt).item.start_time, '10:00');
+        assert.equal(get(startsAt).nextAt, startsAt + dayMs);
+    }
+    assert.equal(get(start).item.id, 'tulu');
+    assert.equal(get(start + dayMs).item.id, 'dafoodil');
+    assert.equal(get(end - 1).item.id, 'tulu');
+    assert.equal(get(end).item, undefined);
+    assert.equal(get(end).nextAt, undefined);
 });

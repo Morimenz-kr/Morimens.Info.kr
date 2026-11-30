@@ -1,6 +1,17 @@
 {
   "updated_at": "2026-11-30",
   "source": "https://docs.google.com/spreadsheets/d/1gRDzdVHGfCC4qjt5aZYKuU9FWEfWdqREztNGeiczmRk/edit?gid=653016488#gid=653016488",
+  "daily_rerun": {
+    "starts_at": "2026-11-30T10:00:00+09:00",
+    "source_url": "https://steamcommunity.com/games/3052450/announcements/detail/699908403098552180",
+    "character_ids": [
+      "tulu", "dafoodil", "sorel", "lily", "murphy", "wanda", "salvador",
+      "24", "thais", "miryam", "horla", "ryker", "hameln", "helot_catena",
+      "tawil", "doll_inferno", "clementine", "coporsant", "castor", "doresain", "kathigu-ra",
+      "pickman", "pollux", "Murphy_Fauxborn", "mouchette", "xu", "vortice", "arachne",
+      "saya", "pontos", "lotan_cetarchon", "caraboo", "GOgier", "vivian", "tulu"
+    ]
+  },
   "verified_periods": {
     "ryker": {
       "start_date": "2025-09-22",

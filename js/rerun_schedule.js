@@ -1,8 +1,8 @@
 (function () {
     'use strict';
 
-    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1gRDzdVHGfCC4qjt5aZYKuU9FWEfWdqREztNGeiczmRk/edit?gid=653016488#gid=653016488';
     const FALLBACK_IMAGE = 'images/smile_Ramona.webp';
+    const DAY_MS = 24 * 60 * 60 * 1000;
     const DEFAULT_CURRENT_PICKUPS = [
         { id: 'saya', name: '사야', start_date: '2026-05-30', end_date: '2026-08-24', kind: 'release' },
         { id: 'lotan_cetarchon', name: '침식 · 로탄', start_date: '2026-07-27', end_date: '2026-08-24', kind: 'release' },
@@ -35,15 +35,7 @@
         return element;
     }
 
-    function createSourceLink() {
-        const link = createElement('a', '', '원본 출시·복각표 열기 ↗');
-        link.href = SHEET_URL;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        return link;
-    }
-
-    function createEmptyState(message, { retry = false, source = false } = {}) {
+    function createEmptyState(message, { retry = false } = {}) {
         const wrapper = createElement('div', 'info-empty');
         wrapper.append(createElement('strong', '', message));
         if (retry) {
@@ -52,7 +44,6 @@
             button.addEventListener('click', initialize, { once: true });
             wrapper.append(button);
         }
-        if (source) wrapper.append(createSourceLink());
         return wrapper;
     }
 
@@ -126,6 +117,20 @@
         };
     }
 
+    function getDailyRerun(rotation, now = new Date()) {
+        const start = Date.parse(rotation?.starts_at);
+        const ids = rotation?.character_ids;
+        if (!Number.isFinite(start) || !ids?.length) return {};
+        const day = Math.floor((now.getTime() - start) / DAY_MS);
+        if (day < 0) return { nextAt: start };
+        if (day >= ids.length) return {};
+
+        const nextAt = start + (day + 1) * DAY_MS;
+        const [start_date, start_time] = dateTimeKey(new Date(nextAt - DAY_MS)).split('T');
+        const [end_date, end_time] = dateTimeKey(new Date(nextAt)).split('T');
+        return { item: { id: ids[day], kind: 'daily-rerun', start_date, start_time, end_date, end_time }, nextAt };
+    }
+
     function formatSchedulePeriod(item) {
         if (!item?.start_date || !item?.end_date) return '기간 정보는 추후 업데이트됩니다.';
         return `${item.start_date} ~ ${item.end_date}`;
@@ -153,9 +158,9 @@
         return image;
     }
 
-    function renderPickupCards(items, characterMap, targetBox, emptyMessage, emptyOptions = { source: true }) {
+    function renderPickupCards(items, characterMap, targetBox, emptyMessage) {
         if (!items.length) {
-            targetBox.replaceChildren(createEmptyState(emptyMessage, emptyOptions));
+            targetBox.replaceChildren(createEmptyState(emptyMessage));
             return;
         }
 
@@ -165,7 +170,16 @@
             const card = createElement('article', 'character-rerun-card');
             const content = createElement('div');
             const name = createElement('h3', '', character.name);
-            const meta = createElement('p', '', formatSchedulePeriod(item));
+            const meta = createElement('p');
+            if (item.kind === 'daily-rerun') {
+                meta.append(
+                    createElement('span', 'rerun-date-time', `${item.start_date} ${item.start_time} ~`),
+                    ' ',
+                    createElement('span', 'rerun-date-time', `${item.end_date} ${item.end_time} (한국 시간)`)
+                );
+            } else {
+                meta.textContent = formatSchedulePeriod(item);
+            }
             content.append(name, meta);
             card.append(makePortrait(character), content);
             fragment.append(card);
@@ -262,7 +276,7 @@
             .sort((a, b) => b.sortDays - a.sortDays || String(a.entry.name).localeCompare(String(b.entry.name), 'ko'));
 
         if (!rows.length) {
-            gapBox.replaceChildren(createEmptyState('공백 정보를 표시할 수 없습니다.', { source: true }));
+            gapBox.replaceChildren(createEmptyState('공백 정보를 표시할 수 없습니다.'));
             return;
         }
 
@@ -297,7 +311,7 @@
 
     function renderHistory(history, characterMap) {
         if (!history.length) {
-            historyBox.replaceChildren(createEmptyState('등록된 배너 기록이 없습니다.', { source: true }));
+            historyBox.replaceChildren(createEmptyState('등록된 배너 기록이 없습니다.'));
             return;
         }
 
@@ -340,25 +354,33 @@
             const configuredNext = Array.isArray(data?.next_pickups)
                 ? data.next_pickups
                 : (Array.isArray(data?.next_reruns) ? data.next_reruns : DEFAULT_NEXT_PICKUPS);
-            const { current, next } = normalizeScheduleBuckets(configuredCurrent, configuredNext);
-            const currentReleases = current.filter(item => item?.kind === 'release');
-            const currentReruns = current.filter(item => item?.kind !== 'release');
             const verifiedPeriods = data?.verified_periods && typeof data.verified_periods === 'object'
                 ? data.verified_periods
                 : {};
-            const history = mergeScheduleHistory(
-                Array.isArray(data?.history) ? data.history : [],
-                [...configuredCurrent, ...configuredNext], verifiedPeriods
-            );
+            const schedules = [...configuredCurrent, ...configuredNext];
+            const recordedHistory = Array.isArray(data?.history) ? data.history : [];
 
-            renderPickupCards(currentReleases, characterMap, currentBox, '현재 픽업 데이터가 없습니다.');
-            renderPickupCards(currentReruns, characterMap, currentRerunBox, '현재 복각 데이터가 없습니다.');
-            renderPickupCards(next, characterMap, nextBox, '다음 픽업 데이터가 없습니다.', { source: false });
-            renderGapRanking(history, current, characterMap, verifiedPeriods, [...configuredCurrent, ...configuredNext]);
-            renderHistory(history, characterMap);
+            function renderSchedules() {
+                const now = new Date();
+                const { current, next } = normalizeScheduleBuckets(configuredCurrent, configuredNext, now);
+                const { item: daily, nextAt } = getDailyRerun(data.daily_rerun, now);
+                const currentReleases = current.filter(item => item.kind === 'release');
+                const currentReruns = current.filter(item => item.kind !== 'release' && item.id !== daily?.id);
+                if (daily) currentReruns.push(daily);
+                const history = mergeScheduleHistory(recordedHistory, schedules, verifiedPeriods, now);
+
+                renderPickupCards(currentReleases, characterMap, currentBox, '현재 픽업 데이터가 없습니다.');
+                renderPickupCards(currentReruns, characterMap, currentRerunBox, '현재 복각 데이터가 없습니다.');
+                renderPickupCards(next, characterMap, nextBox, '다음 픽업 데이터가 없습니다.');
+                renderGapRanking(history, current, characterMap, verifiedPeriods, schedules);
+                renderHistory(history, characterMap);
+                if (nextAt) setTimeout(renderSchedules, Math.min(DAY_MS, Math.max(0, nextAt - Date.now())));
+            }
+
+            renderSchedules();
         } catch (error) {
             console.error('픽업·복각 일정 로드 실패:', error);
-            currentBox.replaceChildren(createEmptyState('픽업 정보를 표시할 수 없습니다.', { retry: true, source: true }));
+            currentBox.replaceChildren(createEmptyState('픽업 정보를 표시할 수 없습니다.', { retry: true }));
             currentRerunBox.replaceChildren();
             nextBox.replaceChildren();
             gapBox.replaceChildren();
