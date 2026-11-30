@@ -5372,6 +5372,8 @@
       ]
     }
   ],
-  "sourceConfigSha256": "3d8194ccff69dc710e162a26cdd463aa636589c0aecc37b9e1a0ca02a3f7c5d1",
-  "capturedAt": 1794558654
+  "sourceConfigSha256": "a659e8133c470fd7807b0b0916eee1d73e760f06aba65f65374113c331ad233a",
+  "sourceVersion": 28,
+  "capturedAt": 1796030834,
+  "captureSource": "verified-client-static-json"
 }
