@@ -131,8 +131,11 @@ dialog#report-modal .form-title { padding-inline-end: 2rem; }
     gap: 12px; min-width: 0;
 }
 .code-details { flex: 1; min-width: 0; text-align: left; }
-.code-title { font-weight: bold; font-size: 1.2em; color: #fff; display: block; }
-.code-reward { font-size: 0.9em; color: #aaa; }
+.code-title { font-weight: bold; font-size: 1.2em; color: #fff; display: block; overflow-wrap: anywhere; }
+.code-reward { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.9em; color: #aaa; }
+.code-reward-item { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.code-reward-item > img { flex: 0 0 auto; object-fit: contain; }
+.code-reward-item > span { min-width: 0; overflow-wrap: anywhere; }
 .code-timer { font-size: 0.8em; color: #ff9f43; margin-top: 4px; font-weight: bold; }
 .code-copy-btn {
     background: #42b983; color: white; padding: 8px 16px;

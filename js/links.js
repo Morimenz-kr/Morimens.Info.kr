@@ -1600,6 +1600,17 @@ function getProxyImage(url) {
     return url;
 }
 
+const CODE_REWARD_ICONS = new Map([
+    ['은심', 'silver'],
+    ['무구의 은핵', 'pure-core'],
+    ['무구의 핵', 'pure-core'],
+    ['광휘의 은핵', 'luminous-core'],
+    ['공환의 은핵', 'ethereal-core'],
+    ['형체 없는 자의 증표', 'formless-invitation'],
+    ['특별 승인 약재', 'special-stamina'],
+    ['특별 승인 약제', 'special-stamina']
+]);
+
 function renderCodeLinks(items, container) {
     container.innerHTML = ''; // 초기화
 
@@ -1644,7 +1655,26 @@ function renderCodeLinks(items, container) {
 
         const reward = document.createElement('span');
         reward.className = 'code-reward';
-        reward.textContent = item.desc || '보상 정보 없음';
+        const rewards = (item.desc || '').split(/,(?!\d)/).map(label => label.trim()).filter(Boolean);
+        for (const label of rewards) {
+            const entry = document.createElement('span');
+            entry.className = 'code-reward-item';
+            const name = label.replace(/\s*(?:[×x]\s*)?\d[\d,]*\s*개?$/iu, '').trim();
+            const icon = CODE_REWARD_ICONS.get(name);
+            if (icon) {
+                const image = document.createElement('img');
+                image.src = `images/items/reward-${icon}.webp`;
+                image.alt = '';
+                image.width = 22;
+                image.height = 22;
+                entry.append(image);
+            }
+            const text = document.createElement('span');
+            text.textContent = label;
+            entry.append(text);
+            reward.append(entry);
+        }
+        if (!rewards.length) reward.textContent = '보상 정보 없음';
 
         details.append(title, reward);
         if (isTemp) {
