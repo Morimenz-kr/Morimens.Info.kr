@@ -13,6 +13,10 @@ export const digest = value => createHash('sha256').update(value).digest('hex');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const endpoint = 'https://carriepigeon.khj613401.workers.dev';
 
+export function verifyCheckpoint(audit, bytes) {
+    assert.equal(audit.checkpointSha256, digest(bytes), 'Checkpoint differs from audited collection');
+}
+
 export function verifyCollection(season, overview, audit, overviewBytes) {
     assert.equal(season.source, 'server-active-activity');
     assert.equal(overview.data.period, season.period);
@@ -130,8 +134,11 @@ async function main() {
     const overview = JSON.parse(overviewBytes), audit = await read(option('--audit'));
     verifyCollection(season, overview, audit, overviewBytes);
     if (overview.data.recordCount === 0) { console.log('No new-season records; retaining previous recommendations'); return; }
+    assert.ok(args.includes('--checkpoint') && option('--checkpoint'), 'Missing --checkpoint');
+    const checkpointBytes = await fs.readFile(option('--checkpoint'));
+    verifyCheckpoint(audit, checkpointBytes);
     run(process.execPath, ['tools/build-dzone-clear-snapshots.mjs', path.resolve(option('--archive')), path.resolve(option('--catalog')),
-        String(season.period), '0', path.resolve(option('--season'))]);
+        String(season.period), '0', path.resolve(option('--season')), path.resolve(option('--checkpoint')), path.resolve(option('--overview'))]);
     const [manifest, wheels, covenants] = await Promise.all(['character_manifest', 'wheel_list', 'covenant_list'].map(n => read(path.join(root, 'data', n + '.json'))));
     const output = path.join(root, '.generated', 'recommendations-publish', String(season.period));
     const plan = await preparePublication(path.join(root, '.generated/dzone-recommendations', String(season.period)), {

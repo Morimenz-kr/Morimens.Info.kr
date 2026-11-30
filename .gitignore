@@ -43,6 +43,7 @@ ui-debug.log
 !/tools/validate-character-identity.mjs
 !/tools/validate-character-usage.mjs
 !/tools/build-dzone-clear-snapshots.mjs
+!/tools/dzone-snapshot-input.mjs
 !/tools/publish-dzone-recommendations.mjs
 !/tools/publish-dzone-recommendations.test.cjs
 !/tools/workflow-config.test.cjs

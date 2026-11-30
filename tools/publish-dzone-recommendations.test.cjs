@@ -97,7 +97,11 @@ test('publishing an archive preserves a later available default season', async t
 });
 
 test('collection gate binds stage coverage, period, counts and audit digest', async () => {
-    const { verifyCollection, digest } = await import('./publish-dzone-recommendations.mjs');
+    const { verifyCollection, verifyCheckpoint, digest } = await import('./publish-dzone-recommendations.mjs');
+    const checkpoint = JSON.stringify({ period: 76, stages: {} });
+    verifyCheckpoint({ checkpointSha256: digest(checkpoint) }, checkpoint);
+    assert.throws(() => verifyCheckpoint({ checkpointSha256: digest(checkpoint) }, checkpoint + ' '), /Checkpoint differs/);
+    assert.throws(() => verifyCheckpoint({}, checkpoint), /Checkpoint differs/);
     const season = { source: 'server-active-activity', period: 76, usageSince: 1700000000,
         waves: Array.from({ length: 5 }, (_, w) => ({ alerts: Array.from({ length: 7 }, (_, a) => ({ stageId: w * 7 + a + 1 })) })) };
     const overview = { data: { period: 76, since: season.usageSince, recordCount: 35,

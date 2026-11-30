@@ -4,11 +4,14 @@ import { gunzipSync } from 'node:zlib';
 import { compactUsage, validateUsageCatalog, normalizeMember, teamKey } from '../js/character-usage-model.mjs';
 import { usageExtraWheels } from '../js/character-usage-equipment.mjs';
 import { normalizeClearIndex } from '../js/dzone-clear-model.mjs';
+import { wheelIdentities, selectedArchives } from './dzone-snapshot-input.mjs';
 
 const [archiveDirectory, catalogDirectory] = process.argv.slice(2);
 const period = Number(process.argv[4] || 73);
 const perStage = Number(process.argv[5] || 0);
 const seasonPath = process.argv[6]; // Server-confirmed metadata; no future combat archive required.
+const checkpointPath = process.argv[7], overviewPath = process.argv[8];
+if (Boolean(checkpointPath) !== Boolean(overviewPath)) throw new Error('Checkpoint and audited overview must be supplied together');
 if (!archiveDirectory || !catalogDirectory || !Number.isInteger(period) || period < 70 || period > 9999 || !Number.isSafeInteger(perStage) || perStage < 0) {
     throw new Error('node tools/build-dzone-clear-snapshots.mjs <review-archive-dir> <private-catalog-dir> [period] [sample-per-stage]');
 }
@@ -27,11 +30,12 @@ if (season.period !== period || !Number.isSafeInteger(season.usageSince) || [bui
 }
 const characterIds = new Map(manifest.map(c => [c.client_id, c.id]));
 const siteWheels = new Set([...wheels, ...usageExtraWheels].map(w => w.english_name));
-const wheelIds = new Map(wheelIndex.entries.filter(w => siteWheels.has(w.siteId)).map(w => [w.clientId, w.siteId]));
-for (const [siteId, clientId] of Object.entries(verifiedWheelMap)) {
-    if (!siteWheels.has(siteId) || !Number.isSafeInteger(clientId)) continue;
-    // The site runtime map links renamed entries by original item ID.
-    wheelIds.set(clientId, siteId);
+const wheelIds = wheelIdentities(wheels, usageExtraWheels, wheelIndex.entries, verifiedWheelMap, build.items);
+const checkpoint = checkpointPath ? await read(checkpointPath) : null;
+const overviewSnapshot = overviewPath ? await read(overviewPath) : null;
+const overview = overviewSnapshot?.data;
+if (checkpoint && (checkpoint.period !== period || overview.period !== period || overview.since !== season.usageSince)) {
+    throw new Error('Checkpoint/overview season mismatch');
 }
 for (const [clientId, siteId] of [[129628, 'wheel_ramona_n'], [73582, 'wheel_unsent_flower_n']]) {
     if (siteWheels.has(siteId) && build.items[clientId]?.SubType === 'Weapon') wheelIds.set(clientId, siteId);
@@ -93,7 +97,9 @@ for (const wave of season.waves) {
     for (const alert of wave.alerts) {
         const stagePath = path.join(archiveDirectory, String(alert.stageId));
         const files = (await fs.readdir(stagePath)).filter(name => /^[a-f0-9]{64}\.json\.gz$/.test(name)).sort();
-        const names = perStage ? files.slice(0, perStage) : files;
+        const selected = checkpoint ? selectedArchives(files, checkpoint.stages[String(alert.stageId)],
+            overview.stages.find(stage => stage.stageTid === alert.stageId)) : files;
+        const names = perStage ? selected.slice(0, perStage) : selected;
         const unique = new Set();
         for (let offset = 0; offset < names.length; offset += 32) {
             const batch = await Promise.all(names.slice(offset, offset + 32).map(async name => {
@@ -157,6 +163,8 @@ for (const wave of season.waves) {
 
 if (!diagnostics.fullGearClears) throw new Error('No season clears with full equipment passed validation');
 if (diagnostics.invalid) throw new Error('Invalid review records; retaining the previous published recommendations');
+if (overview && diagnostics.matchedClears !== overview.recordCount) throw new Error('Audited record count mismatch');
+if (overview) capturedAt = overviewSnapshot.fetchedAt;
 const meta = { period, collectedAt: capturedAt, coverage: 'sample', source: '융재금구 공개 클리어 상세 수집분' };
 const clearIndex = normalizeClearIndex({ ...meta, schemaVersion: 1, teams: [...teams.values()].map(t => ({ members: t.members, buckets: Object.values(t.buckets) })) }, new Set(characterIds.values()));
 const byCharacter = new Map();

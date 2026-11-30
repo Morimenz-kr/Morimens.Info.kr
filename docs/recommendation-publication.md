@@ -20,7 +20,7 @@
 ## 검증과 게시
 
 - 서버 기수, 시작 시각, 35개 스테이지, 합계 건수, 전체 감사의 SHA-256과 오류 0개를 확인한다.
-- 전체 상세 보관본으로 각성체별 장비·옵션과 파티 자료를 생성한다. 잘못된 원본은 게시를 중단한다.
+- 감사한 체크포인트의 기록 목록으로 각성체별 장비·옵션과 파티 자료를 생성한다. 보관 폴더에 남은 이전·추가 기록은 섞지 않는다. 체크포인트 SHA-256, 구간별 마감 시각·건수와 보관본 누락을 검사하고, 잘못된 원본은 게시를 중단한다.
 - 생성 완료 목록 `publication.json`만 읽는다. 이전 생성에서 남은 파일은 게시 대상에 섞지 않는다.
 - 각성체별 건수와 파티 구성원별 건수를 교차 대조하며, 누락된 상세 파일을 허용하지 않는다.
 - 전체 검증 후 운영 KV의 이전 수집 시각을 확인한다. 더 최신인 자료는 덮어쓰지 않는다.
@@ -37,7 +37,7 @@ GitHub Actions는 게임 원본과 로컬 카탈로그에 접근하지 않는다
 ## 수동 검증
 
 ```powershell
-node tools/publish-dzone-recommendations.mjs --archive <상세보관폴더> --catalog <검증된카탈로그폴더> --season <활성기수.json> --overview <집계.json> --audit <전체감사.json> --dry-run
+node tools/publish-dzone-recommendations.mjs --archive <상세보관폴더> --catalog <검증된카탈로그폴더> --season <활성기수.json> --overview <집계.json> --checkpoint <감사한체크포인트.json> --audit <전체감사.json> --dry-run
 node --test tools/publish-dzone-recommendations.test.cjs
 ```
 
