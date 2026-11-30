@@ -1205,7 +1205,6 @@
         const { skills, enlighten, enlightenSkills } = classifyCharacterEffects(character);
         const traits = character.traits || [];
         const derivedCards = (character.derivedCards || []).filter(card => !card.automatic);
-        const sharedLevelCard = derivedCards.find(card => sharedSkillUpgradeLevel?.targetIds.includes(card.sourceId));
 
         container.innerHTML = `
             <div class="character-effects-switch" role="tablist" aria-label="스킬, 계령, 특성, 차원영상">
@@ -1224,7 +1223,6 @@
                 ${derivedCards.length ? `
                     <section class="character-derived-section">
                         <h3>파생 카드</h3>
-                        ${sharedLevelCard ? `<p class="character-derived-level-note">${escapeHtml(sharedLevelCard.type)} 레벨은 기본 스킬을 합계 ${sharedSkillUpgradeLevel.upgradesPerLevel}회 강화할 때마다 1씩 오릅니다.</p>` : ''}
                         <div class="character-effect-list">
                             ${derivedCards.map((card, index) => renderSkill(card, index)).join('')}
                         </div>
