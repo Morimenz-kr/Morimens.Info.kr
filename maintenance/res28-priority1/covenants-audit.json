@@ -393,10 +393,11 @@
     },
     {
       "imagePath": "images/covenant_moonmaking.png",
-      "kind": "assembled-native-parts",
+      "kind": "native-client-render",
       "width": 500,
       "height": 400,
-      "sha256": "c1de42f0ee37ee2e54d8ff591c0affb2279db25bb96cef9cdc5cbc6b1eb64e94",
+      "sha256": "6cac7970621b82b23c690f8017a668443992b036fc628369b1da81d820a4391d",
+      "sourcePrefab": "UI_Collection_Panel_EquipDetail/Item_Trinket",
       "sourceParts": [
         156467,
         156464,
@@ -405,14 +406,53 @@
         156458,
         156478
       ],
-      "sourceEmblem": "images/covenant-set/156484.png"
+      "sourceEmblem": "images/covenant-set/156484.png",
+      "sourceSprites": [
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027.png",
+          "md5": "7d6fe2ed0b28d2bd4d4af32ded3f8c57",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027_Orange_5.png",
+          "md5": "7de6f3db5e362fb6846537c8f82ad323",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_5.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027_Orange_3.png",
+          "md5": "f4c4ab3f97a5a47bd3445fcce592ded6",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_3.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027_Orange_2.png",
+          "md5": "26c8c303a2fa1ccaf0cfebae7e41b8c2",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_2.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027_Orange_1.png",
+          "md5": "f2708b63b7256dc88097a2989ebd7c0d",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_1.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027_Orange_4.png",
+          "md5": "8a1d835ee04968dbdfee870d0a6668f9",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_4.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_027_Orange_6.png",
+          "md5": "f4916ec2ce152c31c8034741efb26aff",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_6.png"
+        }
+      ],
+      "rendererSha256": "b6c28d079fd397cd8d851f34cdc4fc96faf0cd09342ffa970c071113fb979b3a"
     },
     {
       "imagePath": "images/covenant_misfortune_reborn.png",
-      "kind": "assembled-native-parts",
+      "kind": "native-client-render",
       "width": 500,
       "height": 400,
-      "sha256": "8c490b3aae506441c28451f1767bc159ae656fb6aa02177f7ab8526b85f7a64f",
+      "sha256": "8afa40233b3782e76f689acf8b5da4f5c054ac7e385fe36164ca24df59a9aa41",
+      "sourcePrefab": "UI_Collection_Panel_EquipDetail/Item_Trinket",
       "sourceParts": [
         156460,
         156479,
@@ -421,14 +461,53 @@
         156465,
         156466
       ],
-      "sourceEmblem": "images/covenant-set/156485.png"
+      "sourceEmblem": "images/covenant-set/156485.png",
+      "sourceSprites": [
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028.png",
+          "md5": "7ae0689e02d59f871931cf2b3d32911a",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028_Orange_1.png",
+          "md5": "90f6e89ec73c17ffde59ca276932dd32",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_1.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028_Orange_5.png",
+          "md5": "c529ac8b88b01d596ce95ccef804c02c",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_5.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028_Orange_6.png",
+          "md5": "8bcb8a49548d10446484afe43c7fad17",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_6.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028_Orange_3.png",
+          "md5": "ad00f061d3a5d1578c4fe84577b79f5f",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_3.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028_Orange_4.png",
+          "md5": "abffd4e690f307da08a1fca49ec7a3db",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_4.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_028_Orange_2.png",
+          "md5": "1a166def15b0a58601cbc4abce7d9e08",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_2.png"
+        }
+      ],
+      "rendererSha256": "b6c28d079fd397cd8d851f34cdc4fc96faf0cd09342ffa970c071113fb979b3a"
     },
     {
       "imagePath": "images/covenant_living_will.png",
-      "kind": "assembled-native-parts",
+      "kind": "native-client-render",
       "width": 500,
       "height": 400,
-      "sha256": "1f66b41639ac593a1b54dec1a1b8cdd8337c7462b201cf92e4aeffeb54e350ed",
+      "sha256": "0ec2b8c75492f85219d9fe2fedb0970fe210b648319c1bc66868711b8b2b1aa0",
+      "sourcePrefab": "UI_Collection_Panel_EquipDetail/Item_Trinket",
       "sourceParts": [
         156471,
         156473,
@@ -437,7 +516,45 @@
         156480,
         156474
       ],
-      "sourceEmblem": "images/covenant-set/156486.png"
+      "sourceEmblem": "images/covenant-set/156486.png",
+      "sourceSprites": [
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024.png",
+          "md5": "d40cc3f8e8715c8464ead032195a6c2f",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024_Orange_4.png",
+          "md5": "d0a60f74b0245f702ad0b6f0c51d031c",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_4.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024_Orange_1.png",
+          "md5": "49d167aaf42854cfcc7147ce96376ba9",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_1.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024_Orange_2.png",
+          "md5": "5f51ca5740151c99b4c504863ef9584f",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_2.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024_Orange_6.png",
+          "md5": "b9b805bcb1c4afd069960a3eacbc385b",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_6.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024_Orange_3.png",
+          "md5": "9333f0fdc0087ef2166a0b1425c20f20",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_3.png"
+        },
+        {
+          "asset": "Assets/ArtRes/Icon/Trinket/Icon_Trinket_024_Orange_5.png",
+          "md5": "c3862215ad4c75b47478c49f0d8cd00b",
+          "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_5.png"
+        }
+      ],
+      "rendererSha256": "b6c28d079fd397cd8d851f34cdc4fc96faf0cd09342ffa970c071113fb979b3a"
     }
   ],
   "verifiedCommandIds": [
@@ -455,5 +572,242 @@
     157111,
     157112,
     157113
-  ]
+  ],
+  "fullImageExtraction": {
+    "method": "Native client UI clone; original Image.OnPopulateMesh geometry, transforms, sprite UVs and UI materials rendered by the running Unity engine. Only decorative Group_Bg excluded. No HTML layout or added Roman numeral artwork.",
+    "clientVersion": "2.7.0.1",
+    "nativePrefabGeometry": [
+      {
+        "name": "Item_Trinket",
+        "depth": 0,
+        "position": [
+          -204.47000122070312,
+          2,
+          0
+        ],
+        "scale": [
+          1.2000000476837158,
+          1.2000000476837158,
+          1
+        ],
+        "rect": [
+          -311,
+          -288,
+          622,
+          576
+        ]
+      },
+      {
+        "name": "Group_Bg",
+        "depth": 1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -311,
+          -288,
+          622,
+          576
+        ]
+      },
+      {
+        "name": "Image",
+        "depth": 2,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -340,
+          -357,
+          680,
+          714
+        ]
+      },
+      {
+        "name": "Group_Parts",
+        "depth": 1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -207.3367919921875,
+          -199.05567932128906,
+          414.673583984375,
+          398.1113586425781
+        ]
+      },
+      {
+        "name": "Image_Parts_5",
+        "depth": 2,
+        "position": [
+          -95.80000305175781,
+          4.099999904632568,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -106,
+          -106,
+          212,
+          212
+        ]
+      },
+      {
+        "name": "Image_Parts_6",
+        "depth": 2,
+        "position": [
+          -87.30000305175781,
+          108,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -106,
+          -106,
+          212,
+          212
+        ]
+      },
+      {
+        "name": "Image_Parts_1",
+        "depth": 2,
+        "position": [
+          89.30000305175781,
+          108,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -106,
+          -106,
+          212,
+          212
+        ]
+      },
+      {
+        "name": "Image_Parts_2",
+        "depth": 2,
+        "position": [
+          96.4000015258789,
+          1.600000023841858,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -106,
+          -106,
+          212,
+          212
+        ]
+      },
+      {
+        "name": "Image_Parts_3",
+        "depth": 2,
+        "position": [
+          88.9000015258789,
+          -104.5999984741211,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -106,
+          -106,
+          212,
+          212
+        ]
+      },
+      {
+        "name": "Image_Parts_4",
+        "depth": 2,
+        "position": [
+          -86.87699890136719,
+          -105.72000122070312,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -106,
+          -106,
+          212,
+          212
+        ]
+      },
+      {
+        "name": "Image_Finish",
+        "depth": 1,
+        "position": [
+          -1.159999966621399,
+          1.4600000381469727,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rect": [
+          -105,
+          -105,
+          210,
+          210
+        ]
+      }
+    ],
+    "renderSize": [
+      500,
+      400
+    ],
+    "orthographicBounds": [
+      -287.5,
+      287.5,
+      -230,
+      230
+    ],
+    "sourceScreenshotSha256": "a6ff389e5e960eca6f8799f709503ce1187dffbaa8daacd577ea014b0670b6c8"
+  }
 }

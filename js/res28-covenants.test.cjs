@@ -27,7 +27,14 @@ test('all three res28 contract identities, six native pieces and original Korean
 });
 
 test('new whole illustrations, native central emblems and 18 pieces have complete asset hashes', () => {
-    assert.equal(audit.assets.filter(a => a.kind === 'assembled-native-parts').length, 3);
+    const fullImages = audit.assets.filter(a => a.kind === 'native-client-render');
+    assert.equal(fullImages.length, 3);
+    assert.equal(audit.assets.some(a => a.kind === 'assembled-native-parts'), false);
+    for (const image of fullImages) {
+        assert.equal(image.sourcePrefab, 'UI_Collection_Panel_EquipDetail/Item_Trinket');
+        assert.equal(image.sourceSprites.length, 7);
+        assert.equal(new Set(image.sourceSprites.map(s => s.md5)).size, 7);
+    }
     for (const asset of audit.assets) {
         const bytes = fs.readFileSync(path.join(root, asset.imagePath));
         assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256, asset.imagePath);
