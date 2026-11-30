@@ -8,7 +8,7 @@ const classification = create(groups);
 
 test('#236 모든 각성체와 SSR 명륜의 전용 각성체를 안정 ID로 분류한다', () => {
     for (const character of characters) {
-        assert.ok(['상시 SSR', '한정 SSR', 'SR'].includes(classification.characterGrade(character)), character.id);
+        assert.ok(['상시 SSR', '한정 SSR', 'SR', 'UR'].includes(classification.characterGrade(character)), character.id);
     }
     for (const wheel of wheels.filter(item => item.grade === 'SSR')) {
         for (const id of wheel.owner_character_ids || []) {

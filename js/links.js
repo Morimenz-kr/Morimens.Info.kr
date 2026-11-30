@@ -1078,7 +1078,7 @@ const initializeLinksPage = async () => {
 
     try {
         const ts = new Date().getTime();
-        const [manifest, linksDB, wheelList, covList, settingsDB, keyList, characterEffectsDB, tooltipDB, wheelRecommendationsDB, gachaTypes] = await Promise.all([
+        const [manifest, linksDB, wheelList, covList, settingsDB, keyList, characterEffectsDB, tooltipDB, wheelRecommendationsDB, gachaTypes, characterGrowthDB] = await Promise.all([
             fetch(`data/character_manifest.json?t=${ts}`).then(res => res.json()),
             fetch(`data/resource_links.json?t=${ts}`).then(res => res.json()),
             fetch(`data/wheel_list.json?t=${ts}`).then(res => res.json()),
@@ -1088,7 +1088,10 @@ const initializeLinksPage = async () => {
             fetch(`data/character_effects.json?t=${ts}`).then(res => res.json()).catch(() => ({})),
             fetch(`data/db_tooltips.json?t=${ts}`).then(res => res.json()).catch(() => ({})),
             fetch(`data/latest_wheel_recommendations.json?t=${ts}`).then(res => res.json()).catch(() => ({ records: [] })),
-            fetch(`data/gachatype.json?t=${ts}`).then(res => res.json())
+            fetch(`data/gachatype.json?t=${ts}`).then(res => res.json()),
+            isCharacterPage
+                ? fetch(`data/character_growth.json?t=${ts}`).then(res => res.json()).catch(() => ({ characters: {} }))
+                : Promise.resolve({ characters: {} })
         ]);
 
         window.summonClassification = window.SummonClassification.create(gachaTypes);
@@ -1143,7 +1146,8 @@ const initializeLinksPage = async () => {
                     document.getElementById('character-effects-root'),
                     characterEffectsDB[charId],
                     charData.name,
-                    tooltipDB
+                    tooltipDB,
+                    { growth: characterGrowthDB.characters?.[charId] }
                 );
                 window.CharacterGrowthUI?.mount(document.getElementById('character-effects-root'), charId, {
                     pending: charData.pending_data?.includes('growth'),

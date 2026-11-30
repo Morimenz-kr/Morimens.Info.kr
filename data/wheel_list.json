@@ -1953,5 +1953,81 @@
     "optimized_for": [],
     "recommended_character_ids": [],
     "owner_character_ids": []
+  },
+  {
+    "english_name": "wheel_tulu_godking_ssr",
+    "korean_name": "잠들지 않는 소망",
+    "grade": "SSR",
+    "owner_character_ids": [
+      "tulu_godking"
+    ],
+    "clientItemId": 153747,
+    "clientStateId": 156943,
+    "sourceIcon": "Icon/Weapon_Full/Weapon_Full_O01EX.png",
+    "sourceThumb": "Icon/Weapon_Small/Weapon_Small_O01EX.png",
+    "refinements": [
+      {
+        "refinementIndex": 0,
+        "description": "파티 유일: 최대 산출력 +1, 동일한 효과는 중첩되지 않는다. 장착자가 발생시키는 고정 피해가 20% 증가하고, 촉수에 명령하는 효과가 20% 증가한다. 촉수의 자동 공격으로 인한 피해 배율이 20% 증가한다."
+      },
+      {
+        "refinementIndex": 1,
+        "description": "파티 유일: 최대 산출력 +1, 동일한 효과는 중첩되지 않는다. 장착자가 발생시키는 고정 피해가 30% 증가하고, 촉수에 명령하는 효과가 25% 증가한다. 촉수의 자동 공격으로 인한 피해 배율이 30% 증가한다."
+      },
+      {
+        "refinementIndex": 2,
+        "description": "파티 유일: 최대 산출력 +1, 동일한 효과는 중첩되지 않는다. 장착자가 발생시키는 고정 피해가 40% 증가하고, 촉수에 명령하는 효과가 30% 증가한다. 촉수의 자동 공격으로 인한 피해 배율이 40% 증가한다."
+      },
+      {
+        "refinementIndex": 3,
+        "description": "파티 유일: 최대 산출력 +1, 동일한 효과는 중첩되지 않는다. 장착자가 발생시키는 고정 피해가 50% 증가하고, 촉수에 명령하는 효과가 35% 증가한다. 촉수의 자동 공격으로 인한 피해 배율이 50% 증가한다."
+      }
+    ],
+    "main_stat": "광기 회복 7.2",
+    "description": "파티 유일: 최대 산출력 +1, 동일한 효과는 중첩되지 않는다. 장착자가 발생시키는 고정 피해가 20% 증가하고, 촉수에 명령하는 효과가 20% 증가한다. 촉수의 자동 공격으로 인한 피해 배율이 20% 증가한다.",
+    "image_path": "images/client_art/wheel/wheel_tulu_godking_ssr.webp",
+    "image_thumb": "images/client_art/wheel_thumb/wheel_tulu_godking_ssr.webp",
+    "optimized_for": [],
+    "recommended_character_ids": [
+      "tulu_godking"
+    ]
+  },
+  {
+    "english_name": "wheel_tulu_godking_sr",
+    "korean_name": "불멸의 꿈",
+    "grade": "SR",
+    "owner_character_ids": [
+      "tulu_godking"
+    ],
+    "clientItemId": 153745,
+    "clientStateId": 157448,
+    "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR38.png",
+    "sourceThumb": "Icon/Weapon_Small/Weapon_Small_SR38.png",
+    "refinements": [
+      {
+        "refinementIndex": 0,
+        "description": "장착자의 촉수 지휘 효과가 9% 증가한다. 촉수 자동 공격의 피해 배율이 13% 증가한다. 장착자가 「신왕·툴루」일 경우, 조사로 획득하는 동조율이 10% 증가한다. 「미완의 나라를 향해」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다."
+      },
+      {
+        "refinementIndex": 1,
+        "description": "장착자의 촉수 지휘 효과가 11% 증가한다. 촉수 자동 공격의 피해 배율이 17% 증가한다. 장착자가 「신왕·툴루」일 경우, 조사로 획득하는 동조율이 15% 증가한다. 「미완의 나라를 향해」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다."
+      },
+      {
+        "refinementIndex": 2,
+        "description": "장착자의 촉수 지휘 효과가 13% 증가한다. 촉수 자동 공격의 피해 배율이 21% 증가한다. 장착자가 「신왕·툴루」일 경우, 조사로 획득하는 동조율이 20% 증가한다. 「미완의 나라를 향해」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다."
+      },
+      {
+        "refinementIndex": 3,
+        "description": "장착자의 촉수 지휘 효과가 15% 증가한다. 촉수 자동 공격의 피해 배율이 25% 증가한다. 장착자가 「신왕·툴루」일 경우, 조사로 획득하는 동조율이 25% 증가한다. 「미완의 나라를 향해」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다."
+      }
+    ],
+    "main_stat": "광기 회복 3.6",
+    "description": "장착자의 촉수 지휘 효과가 9% 증가한다. 촉수 자동 공격의 피해 배율이 13% 증가한다. 장착자가 「신왕·툴루」일 경우, 조사로 획득하는 동조율이 10% 증가한다. 「미완의 나라를 향해」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
+    "image_path": "images/client_art/wheel/wheel_tulu_godking_sr.webp",
+    "image_thumb": "images/client_art/wheel_thumb/wheel_tulu_godking_sr.webp",
+    "optimized_for": [],
+    "recommended_character_ids": [
+      "tulu_godking"
+    ]
   }
 ]

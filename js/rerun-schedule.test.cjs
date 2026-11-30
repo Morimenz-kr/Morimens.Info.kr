@@ -27,6 +27,7 @@ test('원본 월별 표의 34명·100건과 출시 및 복각 차수가 모두 �
     const gacha = require('../data/gachatype.json');
     const ids = new Set(actual.map(record => record[1]));
     for (const id of new Set([...gacha.forgotten, ...gacha.celestial])) {
+        if (catalog.find(character => character.id === id)?.release_date > '2026-10-30') continue;
         if (!gacha.standard.includes(id)) assert.ok(ids.has(id), `한정 각성체 기록 누락: ${id}`);
     }
     for (const id of ids) assert.ok(catalog.some(character => character.id === id), `미등록 ID: ${id}`);

@@ -841,6 +841,14 @@
       "sortOrder": 307,
       "quality": "Orange",
       "groupOrder": 307
+    },
+    "153764": {
+      "id": 153764,
+      "name": "파편·신왕·툴루",
+      "icon": "images/growth/items/9538.png",
+      "sortOrder": 322,
+      "quality": "UR",
+      "groupOrder": 322
     }
   },
   "experienceItems": [

@@ -14,6 +14,7 @@ function renderTraits(traits) {
     const container = {
         dataset: { tooltipEventsBound: 'true' },
         innerHTML: '',
+        querySelectorAll() { return []; },
         addEventListener(name, handler) { (listeners[name] ||= []).push(handler); }
     };
     window.CharacterEffects.render(container, { traits }, '비비안', tooltips);
@@ -53,7 +54,7 @@ test('특성 레벨을 바꾸면 선택한 단계의 수치로 설명을 갱신�
     };
     for (const level of [1, 9, 10]) {
         const target = {
-            matches: () => true,
+            matches: selector => selector === '.character-effect-level-select',
             closest(selector) { return selector.includes('.character-trait-card') ? scope : null; },
             dataset: { levels: JSON.stringify(trait.levels) },
             value: String(level)

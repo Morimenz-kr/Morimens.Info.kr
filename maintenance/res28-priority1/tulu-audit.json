@@ -1,0 +1,184 @@
+{
+  "resourceVersion": 28,
+  "manifestSha256": "f451eb069e3490500f74467aaf9d94bcc3ec9673494ee8990cc85181e03496d5",
+  "sourceGroups": {
+    "root": [
+      153840,
+      153834,
+      153836,
+      153839,
+      153838,
+      153835
+    ],
+    "displayedDerived": [
+      156738,
+      156739,
+      156740,
+      152991,
+      152992,
+      152990,
+      152986,
+      152988,
+      152983,
+      152985,
+      154058,
+      156440,
+      154069
+    ],
+    "internalStar": [
+      158881,
+      158882,
+      158883,
+      158889,
+      158890,
+      158891,
+      158892,
+      158893,
+      158894
+    ],
+    "internalChase": [
+      158905,
+      158906,
+      158907,
+      158908,
+      158909,
+      158910,
+      158911,
+      159087,
+      159088,
+      159089
+    ],
+    "sameCommandCopy": [
+      157115,
+      157116
+    ],
+    "test": [
+      157016,
+      157017,
+      157018,
+      157019,
+      157020,
+      157021,
+      157029,
+      157030,
+      157031,
+      157032,
+      156997
+    ],
+    "unusedPrototype": [
+      152332,
+      152333,
+      152334
+    ],
+    "endTurn": [
+      152415
+    ]
+  },
+  "growth": {
+    "levels": 90,
+    "statValues": 270,
+    "ascensions": 5,
+    "limitIncreases": 10,
+    "potencySteps": 15,
+    "skillUpgradeSteps": 30,
+    "talentUpgradeSteps": 22
+  },
+  "equipment": {
+    "wheelItems": [
+      153747,
+      153745
+    ],
+    "keyItem": 152378,
+    "keySkill": 158554,
+    "keyCmd": 156779,
+    "keyStage": 156448,
+    "dimensionRelic": 153931
+  },
+  "sourceHashes": {
+    "AwakerConfig": "7ca9b3cc6017fa40d65bec2f8d4e77a25c29ff70203bfd8550babc7c4d25b484",
+    "AwakerUpgrade": "4eef485e25027b62cc3e1407f925babbf66e000b1b26a3e8c7da363c770e44f8",
+    "AwakerSkillUpgrade": "8a1951cd246912695e7451c393ee6fa2927b4e9b83a1dd29ec9851694ee6ed3c",
+    "AwakerBreakThrough": "0072e2fd126d5d2c6bab419119b6ebce26fa5b41fcf990bb61ac3a6b50a0137f",
+    "LevelLimitIncrease": "28e73f4d6d164fd7796f639f6785f48170f126756e1f433d7823eb527af3af6a",
+    "AwakerPotency": "e48c7eb6cc49c185e22b58ec424268e5f58c9493217532e2e15f2c90a4df3b3f",
+    "AwakerTalent": "79e2cc1101ec1978d34f12f5162707a6b1ee90de072ab1d3b1239a8687813a47",
+    "Skill": "702e0b153163f67cc330fa57a44538fd67a7729c95a971afbb9eac51d31ab4b0",
+    "State": "e53c839cf0a48c961a5a646e21b8db5883ffb325945d40332321cabf17ace351",
+    "Cmd": "b6e5e931bb150fb0703def80624a1c28cc54309bd1a622a024a167255945b3b3",
+    "WordsEffectConfig": "cb64744ca12526746acb8da743b215c615784645440dd494e4649379b0f658ef",
+    "BattleApi": "090617a5c0bc088a171018a14315a9353c44fe768a23f54b997092a28c47885a",
+    "Item": "e31fa68066efdfbe9ac2a1603a165f934c46b9c87bc0ebea1066687e09497c91",
+    "ItemGets": "7b9e02926a636d1c7a86ce1447a0459dcc728cc763f77348cc460d7e71a9d412"
+  },
+  "unclassifiedSourceSkills": [],
+  "nativeCopy": {
+    "character": "tulu_godking",
+    "resourceVersion": 28,
+    "nativeDescriptionRows": 119,
+    "nativeTagDefinitions": [
+      "Block",
+      "Damage",
+      "Energy",
+      "ExaltIconKeywords",
+      "ExhaustionIconKeywords",
+      "InscriptionKeywords",
+      "PrepareKeypvewords",
+      "RealDamage",
+      "ResonanceKeywords",
+      "RetainIconKeywords",
+      "RippleKeywords",
+      "TentacleInjurieIconKeywords",
+      "VulnerabilityIconKeywords",
+      "WeaknessIconKeywords"
+    ],
+    "removedNameAlias": true
+  },
+  "memoryIcon": {
+    "clientTag": "InscriptionKeywords",
+    "stateId": 153930,
+    "sprite": "Battle_Card_Buff_099",
+    "width": 35,
+    "height": 41,
+    "bundleMd5": "da13981a2b7bc915ae7e0f2a51638be7"
+  },
+  "glory": {
+    "stateId": 152921,
+    "property": "starsign_rank",
+    "sequenceCmdId": 153067,
+    "typeCmdId": 154060,
+    "directCardCoefficientAffected": false,
+    "chaseCountAffected": true
+  },
+  "validation": {
+    "unitTestsPassed": 611,
+    "viewports": [
+      320,
+      390,
+      767,
+      768,
+      769,
+      1024,
+      1280
+    ],
+    "landscape": [
+      844,
+      390
+    ],
+    "textZoomPercent": 200,
+    "nativeMemoryIconLoaded": true,
+    "horizontalOverflow": false
+  },
+  "chase": {
+    "activeSkillId": 154058,
+    "activeType": "Card_StarSign",
+    "activeCmdId": 154059,
+    "postSkillId": 156440,
+    "postType": "Card_Skill",
+    "postCmdId": 155271,
+    "postHits": 6,
+    "postDimensionHits": 12,
+    "testedCombinations": 3375,
+    "ui": "compact-inline-native-text",
+    "dependentSkillButtonsDisabled": true
+  }
+}
