@@ -154,6 +154,7 @@
 }
 
 .character-effect-cost {
+    column-gap: 0.28em;
     background: #303036;
     color: #bbb;
 }
