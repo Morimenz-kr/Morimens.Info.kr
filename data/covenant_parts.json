@@ -1294,5 +1294,149 @@
         "imagePath": "images/covenant-parts/99236/vi.webp"
       }
     ]
+  },
+  {
+    "suitId": 156484,
+    "name": "달을 만들다",
+    "parts": [
+      {
+        "slot": "I",
+        "clientItemId": 156467,
+        "name": "달을 만들다Ⅰ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_1.png",
+        "imagePath": "images/covenant-parts/156484/i.webp"
+      },
+      {
+        "slot": "II",
+        "clientItemId": 156464,
+        "name": "달을 만들다Ⅱ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_2.png",
+        "imagePath": "images/covenant-parts/156484/ii.webp"
+      },
+      {
+        "slot": "III",
+        "clientItemId": 156461,
+        "name": "달을 만들다Ⅲ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_3.png",
+        "imagePath": "images/covenant-parts/156484/iii.webp"
+      },
+      {
+        "slot": "IV",
+        "clientItemId": 156468,
+        "name": "달을 만들다Ⅳ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_4.png",
+        "imagePath": "images/covenant-parts/156484/iv.webp"
+      },
+      {
+        "slot": "V",
+        "clientItemId": 156458,
+        "name": "달을 만들다Ⅴ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_5.png",
+        "imagePath": "images/covenant-parts/156484/v.webp"
+      },
+      {
+        "slot": "VI",
+        "clientItemId": 156478,
+        "name": "달을 만들다Ⅵ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_6.png",
+        "imagePath": "images/covenant-parts/156484/vi.webp"
+      }
+    ]
+  },
+  {
+    "suitId": 156485,
+    "name": "불운의 재림",
+    "parts": [
+      {
+        "slot": "I",
+        "clientItemId": 156460,
+        "name": "불운의 재림Ⅰ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_1.png",
+        "imagePath": "images/covenant-parts/156485/i.webp"
+      },
+      {
+        "slot": "II",
+        "clientItemId": 156479,
+        "name": "불운의 재림Ⅱ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_2.png",
+        "imagePath": "images/covenant-parts/156485/ii.webp"
+      },
+      {
+        "slot": "III",
+        "clientItemId": 156469,
+        "name": "불운의 재림Ⅲ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_3.png",
+        "imagePath": "images/covenant-parts/156485/iii.webp"
+      },
+      {
+        "slot": "IV",
+        "clientItemId": 156470,
+        "name": "불운의 재림Ⅳ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_4.png",
+        "imagePath": "images/covenant-parts/156485/iv.webp"
+      },
+      {
+        "slot": "V",
+        "clientItemId": 156465,
+        "name": "불운의 재림Ⅴ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_5.png",
+        "imagePath": "images/covenant-parts/156485/v.webp"
+      },
+      {
+        "slot": "VI",
+        "clientItemId": 156466,
+        "name": "불운의 재림Ⅵ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_6.png",
+        "imagePath": "images/covenant-parts/156485/vi.webp"
+      }
+    ]
+  },
+  {
+    "suitId": 156486,
+    "name": "살아 있는 의지",
+    "parts": [
+      {
+        "slot": "I",
+        "clientItemId": 156471,
+        "name": "살아 있는 의지Ⅰ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_1.png",
+        "imagePath": "images/covenant-parts/156486/i.webp"
+      },
+      {
+        "slot": "II",
+        "clientItemId": 156473,
+        "name": "살아 있는 의지Ⅱ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_2.png",
+        "imagePath": "images/covenant-parts/156486/ii.webp"
+      },
+      {
+        "slot": "III",
+        "clientItemId": 156476,
+        "name": "살아 있는 의지Ⅲ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_3.png",
+        "imagePath": "images/covenant-parts/156486/iii.webp"
+      },
+      {
+        "slot": "IV",
+        "clientItemId": 156457,
+        "name": "살아 있는 의지Ⅳ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_4.png",
+        "imagePath": "images/covenant-parts/156486/iv.webp"
+      },
+      {
+        "slot": "V",
+        "clientItemId": 156480,
+        "name": "살아 있는 의지Ⅴ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_5.png",
+        "imagePath": "images/covenant-parts/156486/v.webp"
+      },
+      {
+        "slot": "VI",
+        "clientItemId": 156474,
+        "name": "살아 있는 의지Ⅵ",
+        "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_6.png",
+        "imagePath": "images/covenant-parts/156486/vi.webp"
+      }
+    ]
   }
 ]

@@ -1135,6 +1135,168 @@
       "sourceIcon": "Icon/Trinket/Icon_Trinket_022_Orange_6.png",
       "imagePath": "images/covenant-parts/99236/vi.webp",
       "sha256": "4c5d0bcce270b5f115386e760c9ef13915b69f4f9113a666c6f2c838fb37a791"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156467,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_1.png",
+      "imagePath": "images/covenant-parts/156484/i.webp",
+      "sha256": "d188090d42e5414db603e0f663becfd11ba4cb41a58c47e4f35bdc5f6b76d1bc",
+      "resourceVersion": 28,
+      "bundleMd5": "f2708b63b7256dc88097a2989ebd7c0d"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156464,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_2.png",
+      "imagePath": "images/covenant-parts/156484/ii.webp",
+      "sha256": "333cc8e4f75adfa7d2a1ed3b2eb818bfb1d2d4e2d03aa8c9f83191e918213f83",
+      "resourceVersion": 28,
+      "bundleMd5": "26c8c303a2fa1ccaf0cfebae7e41b8c2"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156461,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_3.png",
+      "imagePath": "images/covenant-parts/156484/iii.webp",
+      "sha256": "ac2058f54ad7b14ddf6666deddbc9ae3963dcbb88b88372b393858f9faaf60cf",
+      "resourceVersion": 28,
+      "bundleMd5": "f4c4ab3f97a5a47bd3445fcce592ded6"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156468,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_4.png",
+      "imagePath": "images/covenant-parts/156484/iv.webp",
+      "sha256": "9eb71c3a52ca9a83e0241d3bfe0061c938ac82500e549c4f15821868c9722092",
+      "resourceVersion": 28,
+      "bundleMd5": "8a1d835ee04968dbdfee870d0a6668f9"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156458,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_5.png",
+      "imagePath": "images/covenant-parts/156484/v.webp",
+      "sha256": "b3e99aaf474336bb640cc6dbb010e038607c2d33528b97db7e771e408210a2b1",
+      "resourceVersion": 28,
+      "bundleMd5": "7de6f3db5e362fb6846537c8f82ad323"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156478,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_6.png",
+      "imagePath": "images/covenant-parts/156484/vi.webp",
+      "sha256": "66293b4943fa38241042a65fd579a193eadd33d48f9d56e0633d3b32f46f6c28",
+      "resourceVersion": 28,
+      "bundleMd5": "f4916ec2ce152c31c8034741efb26aff"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156460,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_1.png",
+      "imagePath": "images/covenant-parts/156485/i.webp",
+      "sha256": "9c9d590fe98cdf7dc7534c2e4f48aa1c6a22e4a006aa5540c3a3f83e38ea833d",
+      "resourceVersion": 28,
+      "bundleMd5": "90f6e89ec73c17ffde59ca276932dd32"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156479,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_2.png",
+      "imagePath": "images/covenant-parts/156485/ii.webp",
+      "sha256": "18ddc02a376ca50242b1be51856020177a3f8343268592b3fe1caae9cab28a0e",
+      "resourceVersion": 28,
+      "bundleMd5": "1a166def15b0a58601cbc4abce7d9e08"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156469,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_3.png",
+      "imagePath": "images/covenant-parts/156485/iii.webp",
+      "sha256": "bada3de23b5720dfe7ed3ea20e801dd30081e7f359901df00a40a7a062c1469f",
+      "resourceVersion": 28,
+      "bundleMd5": "ad00f061d3a5d1578c4fe84577b79f5f"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156470,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_4.png",
+      "imagePath": "images/covenant-parts/156485/iv.webp",
+      "sha256": "8f0ff5d3ebda25a152d89f9512df679448d5426a029a2a8143dabedeef076666",
+      "resourceVersion": 28,
+      "bundleMd5": "abffd4e690f307da08a1fca49ec7a3db"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156465,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_5.png",
+      "imagePath": "images/covenant-parts/156485/v.webp",
+      "sha256": "b121e6e34888fb7ca13de46afa4399611f290a9d642898e38f2001015d6d691c",
+      "resourceVersion": 28,
+      "bundleMd5": "c529ac8b88b01d596ce95ccef804c02c"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156466,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_6.png",
+      "imagePath": "images/covenant-parts/156485/vi.webp",
+      "sha256": "46bd235ff4efc2c577de6d33ae7219228de2f97ce2114acfaf7c54e9d8ab3e6b",
+      "resourceVersion": 28,
+      "bundleMd5": "8bcb8a49548d10446484afe43c7fad17"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156471,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_1.png",
+      "imagePath": "images/covenant-parts/156486/i.webp",
+      "sha256": "056a65e8d95b3b093250a957b21987b8594e7e3fbfb386883093bebdef475347",
+      "resourceVersion": 28,
+      "bundleMd5": "49d167aaf42854cfcc7147ce96376ba9"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156473,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_2.png",
+      "imagePath": "images/covenant-parts/156486/ii.webp",
+      "sha256": "a28228710dbaef993c5693af73cf5350a615a5516123b60c3b4af45daa673e7d",
+      "resourceVersion": 28,
+      "bundleMd5": "5f51ca5740151c99b4c504863ef9584f"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156476,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_3.png",
+      "imagePath": "images/covenant-parts/156486/iii.webp",
+      "sha256": "8e899d76e9f606549fae097bb80aa25ee6cb9519fad220cb0f3acdb9baac0f78",
+      "resourceVersion": 28,
+      "bundleMd5": "9333f0fdc0087ef2166a0b1425c20f20"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156457,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_4.png",
+      "imagePath": "images/covenant-parts/156486/iv.webp",
+      "sha256": "25c1091e878b768cbb09bec2d0b4488eb98dfa02c258c638ead48ca31342100a",
+      "resourceVersion": 28,
+      "bundleMd5": "d0a60f74b0245f702ad0b6f0c51d031c"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156480,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_5.png",
+      "imagePath": "images/covenant-parts/156486/v.webp",
+      "sha256": "3a2aeb696db9930ea8a113f12066fa5d67b458c7a4bcc4149fcaf01028547e66",
+      "resourceVersion": 28,
+      "bundleMd5": "c3862215ad4c75b47478c49f0d8cd00b"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156474,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_6.png",
+      "imagePath": "images/covenant-parts/156486/vi.webp",
+      "sha256": "b038b3ce17bc61c7f0b9091c560fc71fbc0e4a4d7f6a5678b4d1ff69e19dead8",
+      "resourceVersion": 28,
+      "bundleMd5": "b9b805bcb1c4afd069960a3eacbc385b"
     }
   ]
 }

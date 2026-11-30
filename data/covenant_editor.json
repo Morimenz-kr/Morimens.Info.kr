@@ -1270,6 +1270,147 @@
           "image": "gear-contract-99236-6.webp"
         }
       ]
+    },
+    {
+      "effects": [
+        {
+          "num": 3,
+          "type": "CommonAttr",
+          "params": [
+            22207,
+            2.4
+          ]
+        },
+        {
+          "num": 6,
+          "type": "Add_State",
+          "params": [
+            157111
+          ]
+        }
+      ],
+      "id": 156484,
+      "name": "달을 만들다",
+      "parts": [
+        {
+          "name": "달을 만들다Ⅰ",
+          "image": "images/covenant-parts/156484/i.webp"
+        },
+        {
+          "name": "달을 만들다Ⅱ",
+          "image": "images/covenant-parts/156484/ii.webp"
+        },
+        {
+          "name": "달을 만들다Ⅲ",
+          "image": "images/covenant-parts/156484/iii.webp"
+        },
+        {
+          "name": "달을 만들다Ⅳ",
+          "image": "images/covenant-parts/156484/iv.webp"
+        },
+        {
+          "name": "달을 만들다Ⅴ",
+          "image": "images/covenant-parts/156484/v.webp"
+        },
+        {
+          "name": "달을 만들다Ⅵ",
+          "image": "images/covenant-parts/156484/vi.webp"
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "num": 3,
+          "type": "CommonAttr",
+          "params": [
+            18151,
+            16.8
+          ]
+        },
+        {
+          "num": 6,
+          "type": "Add_State",
+          "params": [
+            157113
+          ]
+        }
+      ],
+      "id": 156485,
+      "name": "불운의 재림",
+      "parts": [
+        {
+          "name": "불운의 재림Ⅰ",
+          "image": "images/covenant-parts/156485/i.webp"
+        },
+        {
+          "name": "불운의 재림Ⅱ",
+          "image": "images/covenant-parts/156485/ii.webp"
+        },
+        {
+          "name": "불운의 재림Ⅲ",
+          "image": "images/covenant-parts/156485/iii.webp"
+        },
+        {
+          "name": "불운의 재림Ⅳ",
+          "image": "images/covenant-parts/156485/iv.webp"
+        },
+        {
+          "name": "불운의 재림Ⅴ",
+          "image": "images/covenant-parts/156485/v.webp"
+        },
+        {
+          "name": "불운의 재림Ⅵ",
+          "image": "images/covenant-parts/156485/vi.webp"
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "num": 3,
+          "type": "CommonAttr",
+          "params": [
+            18159,
+            4.8
+          ]
+        },
+        {
+          "num": 6,
+          "type": "Add_State",
+          "params": [
+            157112
+          ]
+        }
+      ],
+      "id": 156486,
+      "name": "살아 있는 의지",
+      "parts": [
+        {
+          "name": "살아 있는 의지Ⅰ",
+          "image": "images/covenant-parts/156486/i.webp"
+        },
+        {
+          "name": "살아 있는 의지Ⅱ",
+          "image": "images/covenant-parts/156486/ii.webp"
+        },
+        {
+          "name": "살아 있는 의지Ⅲ",
+          "image": "images/covenant-parts/156486/iii.webp"
+        },
+        {
+          "name": "살아 있는 의지Ⅳ",
+          "image": "images/covenant-parts/156486/iv.webp"
+        },
+        {
+          "name": "살아 있는 의지Ⅴ",
+          "image": "images/covenant-parts/156486/v.webp"
+        },
+        {
+          "name": "살아 있는 의지Ⅵ",
+          "image": "images/covenant-parts/156486/vi.webp"
+        }
+      ]
     }
   ],
   "metadata": {
@@ -1447,6 +1588,9 @@
     "covenant_snail": 18349,
     "covenant_grave": 18360,
     "covenant_revelation": 18355,
-    "covenant_ocean": 18337
+    "covenant_ocean": 18337,
+    "covenant_moonmaking": 156484,
+    "covenant_misfortune_reborn": 156485,
+    "covenant_living_will": 156486
   }
 }

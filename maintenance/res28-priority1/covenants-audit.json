@@ -1,0 +1,459 @@
+{
+  "resourceVersion": 28,
+  "sourceFiles": {
+    "Config.TrinketSuitEffect": "cc2b9dc642b62d60d6ec504e31a9bbfce57b9fa3c860340a4965b3cb691d1d17",
+    "Config.Item": "e31fa68066efdfbe9ac2a1603a165f934c46b9c87bc0ebea1066687e09497c91",
+    "Config.State": "e53c839cf0a48c961a5a646e21b8db5883ffb325945d40332321cabf17ace351",
+    "Config.Cmd": "b6e5e931bb150fb0703def80624a1c28cc54309bd1a622a024a167255945b3b3",
+    "Config.ItemGets": "7b9e02926a636d1c7a86ce1447a0459dcc728cc763f77348cc460d7e71a9d412",
+    "Text_KR.Text_TrinketSuitEffect": "4ea6018331cfb3b945eb50d62d8e67c16aadba403333aa538df70aa0d0c6fa12",
+    "Text_KR.Text_Item": "bcb5ee02ceb9f14c0e7e92d89e0bef656882feecfa057de951e8b3463e41a334",
+    "Text_KR.Text_ItemGets": "b2e0bc7251e0b641910f011aabf3debe67f145db2776467f3acbbd38222e22da"
+  },
+  "contracts": [
+    {
+      "siteId": "covenant_moonmaking",
+      "suitId": 156484,
+      "name": "달을 만들다",
+      "stateId": 157111,
+      "effects": [
+        {
+          "num": 3,
+          "type": "CommonAttr",
+          "params": [
+            22207,
+            2.4
+          ]
+        },
+        {
+          "num": 6,
+          "type": "Add_State",
+          "params": [
+            157111
+          ]
+        }
+      ],
+      "nativeText": {
+        "raw_set_effect_3": "광기 충전 레벨 +2.4",
+        "raw_set_effect_6": "<TeamUnique: 파티 유일>.<TurnUniqueKeywords:턴당 유일>: 장착자가 「공명」을 발동한 후 다른 각성체가 광기 5점을 획득한다."
+      },
+      "boxItemId": 156459,
+      "sourceGetIds": [
+        17899
+      ],
+      "parts": [
+        {
+          "id": 156467,
+          "slot": "I"
+        },
+        {
+          "id": 156464,
+          "slot": "II"
+        },
+        {
+          "id": 156461,
+          "slot": "III"
+        },
+        {
+          "id": 156468,
+          "slot": "IV"
+        },
+        {
+          "id": 156458,
+          "slot": "V"
+        },
+        {
+          "id": 156478,
+          "slot": "VI"
+        }
+      ]
+    },
+    {
+      "siteId": "covenant_misfortune_reborn",
+      "suitId": 156485,
+      "name": "불운의 재림",
+      "stateId": 157113,
+      "effects": [
+        {
+          "num": 3,
+          "type": "CommonAttr",
+          "params": [
+            18151,
+            16.8
+          ]
+        },
+        {
+          "num": 6,
+          "type": "Add_State",
+          "params": [
+            157113
+          ]
+        }
+      ],
+      "nativeText": {
+        "raw_set_effect_3": "죽음 저항 +16.8%",
+        "raw_set_effect_6": "<TeamUnique: 파티 유일>. 장착자의 추격 기본 피해가 25% 증가한다. 장착자가 추격할 때마다 임시 피해 증폭이 +10% 증가하며, 최대 5회 중첩된다."
+      },
+      "boxItemId": 156475,
+      "sourceGetIds": [
+        20788
+      ],
+      "parts": [
+        {
+          "id": 156460,
+          "slot": "I"
+        },
+        {
+          "id": 156479,
+          "slot": "II"
+        },
+        {
+          "id": 156469,
+          "slot": "III"
+        },
+        {
+          "id": 156470,
+          "slot": "IV"
+        },
+        {
+          "id": 156465,
+          "slot": "V"
+        },
+        {
+          "id": 156466,
+          "slot": "VI"
+        }
+      ]
+    },
+    {
+      "siteId": "covenant_living_will",
+      "suitId": 156486,
+      "name": "살아 있는 의지",
+      "stateId": 157112,
+      "effects": [
+        {
+          "num": 3,
+          "type": "CommonAttr",
+          "params": [
+            18159,
+            4.8
+          ]
+        },
+        {
+          "num": 6,
+          "type": "Add_State",
+          "params": [
+            157112
+          ]
+        }
+      ],
+      "nativeText": {
+        "raw_set_effect_3": "크리티컬 확률 +4.8%",
+        "raw_set_effect_6": "<TeamUnique:파티 유일>. 장착자가 가하는 고정 침식이 25% 증가한다.<TurnUniqueKeywords:턴당 유일>: 장착자가 침식을 부여한 후 모든 적에게 장착자 방어력의 12%만큼 임시 힘 감소 효과를 부여한다."
+      },
+      "boxItemId": 156477,
+      "sourceGetIds": [
+        17879
+      ],
+      "parts": [
+        {
+          "id": 156471,
+          "slot": "I"
+        },
+        {
+          "id": 156473,
+          "slot": "II"
+        },
+        {
+          "id": 156476,
+          "slot": "III"
+        },
+        {
+          "id": 156457,
+          "slot": "IV"
+        },
+        {
+          "id": 156480,
+          "slot": "V"
+        },
+        {
+          "id": 156474,
+          "slot": "VI"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "suitId": 156484,
+      "clientItemId": 156467,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_1.png",
+      "imagePath": "images/covenant-parts/156484/i.webp",
+      "sha256": "d188090d42e5414db603e0f663becfd11ba4cb41a58c47e4f35bdc5f6b76d1bc",
+      "resourceVersion": 28,
+      "bundleMd5": "f2708b63b7256dc88097a2989ebd7c0d"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156464,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_2.png",
+      "imagePath": "images/covenant-parts/156484/ii.webp",
+      "sha256": "333cc8e4f75adfa7d2a1ed3b2eb818bfb1d2d4e2d03aa8c9f83191e918213f83",
+      "resourceVersion": 28,
+      "bundleMd5": "26c8c303a2fa1ccaf0cfebae7e41b8c2"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156461,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_3.png",
+      "imagePath": "images/covenant-parts/156484/iii.webp",
+      "sha256": "ac2058f54ad7b14ddf6666deddbc9ae3963dcbb88b88372b393858f9faaf60cf",
+      "resourceVersion": 28,
+      "bundleMd5": "f4c4ab3f97a5a47bd3445fcce592ded6"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156468,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_4.png",
+      "imagePath": "images/covenant-parts/156484/iv.webp",
+      "sha256": "9eb71c3a52ca9a83e0241d3bfe0061c938ac82500e549c4f15821868c9722092",
+      "resourceVersion": 28,
+      "bundleMd5": "8a1d835ee04968dbdfee870d0a6668f9"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156458,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_5.png",
+      "imagePath": "images/covenant-parts/156484/v.webp",
+      "sha256": "b3e99aaf474336bb640cc6dbb010e038607c2d33528b97db7e771e408210a2b1",
+      "resourceVersion": 28,
+      "bundleMd5": "7de6f3db5e362fb6846537c8f82ad323"
+    },
+    {
+      "suitId": 156484,
+      "clientItemId": 156478,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027_Orange_6.png",
+      "imagePath": "images/covenant-parts/156484/vi.webp",
+      "sha256": "66293b4943fa38241042a65fd579a193eadd33d48f9d56e0633d3b32f46f6c28",
+      "resourceVersion": 28,
+      "bundleMd5": "f4916ec2ce152c31c8034741efb26aff"
+    },
+    {
+      "imagePath": "images/covenant-set/156484.png",
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027.png",
+      "bundle": "artres/icon/trinket/icon_trinket_027.png.ab",
+      "bundleMd5": "7d6fe2ed0b28d2bd4d4af32ded3f8c57",
+      "sha256": "2cc245136360b7854e7bc91c48392bd39dc187795c570d00cf2e47d012124afb",
+      "width": 253,
+      "height": 240
+    },
+    {
+      "imagePath": "images/client_art/covenant/156484.webp",
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_027.png",
+      "sha256": "16e129a3428f30a98bb245639fee8b23cd426c3cf09a5e27685af16d89febe9e",
+      "bundleMd5": "7d6fe2ed0b28d2bd4d4af32ded3f8c57"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156460,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_1.png",
+      "imagePath": "images/covenant-parts/156485/i.webp",
+      "sha256": "9c9d590fe98cdf7dc7534c2e4f48aa1c6a22e4a006aa5540c3a3f83e38ea833d",
+      "resourceVersion": 28,
+      "bundleMd5": "90f6e89ec73c17ffde59ca276932dd32"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156479,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_2.png",
+      "imagePath": "images/covenant-parts/156485/ii.webp",
+      "sha256": "18ddc02a376ca50242b1be51856020177a3f8343268592b3fe1caae9cab28a0e",
+      "resourceVersion": 28,
+      "bundleMd5": "1a166def15b0a58601cbc4abce7d9e08"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156469,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_3.png",
+      "imagePath": "images/covenant-parts/156485/iii.webp",
+      "sha256": "bada3de23b5720dfe7ed3ea20e801dd30081e7f359901df00a40a7a062c1469f",
+      "resourceVersion": 28,
+      "bundleMd5": "ad00f061d3a5d1578c4fe84577b79f5f"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156470,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_4.png",
+      "imagePath": "images/covenant-parts/156485/iv.webp",
+      "sha256": "8f0ff5d3ebda25a152d89f9512df679448d5426a029a2a8143dabedeef076666",
+      "resourceVersion": 28,
+      "bundleMd5": "abffd4e690f307da08a1fca49ec7a3db"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156465,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_5.png",
+      "imagePath": "images/covenant-parts/156485/v.webp",
+      "sha256": "b121e6e34888fb7ca13de46afa4399611f290a9d642898e38f2001015d6d691c",
+      "resourceVersion": 28,
+      "bundleMd5": "c529ac8b88b01d596ce95ccef804c02c"
+    },
+    {
+      "suitId": 156485,
+      "clientItemId": 156466,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028_Orange_6.png",
+      "imagePath": "images/covenant-parts/156485/vi.webp",
+      "sha256": "46bd235ff4efc2c577de6d33ae7219228de2f97ce2114acfaf7c54e9d8ab3e6b",
+      "resourceVersion": 28,
+      "bundleMd5": "8bcb8a49548d10446484afe43c7fad17"
+    },
+    {
+      "imagePath": "images/covenant-set/156485.png",
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028.png",
+      "bundle": "artres/icon/trinket/icon_trinket_028.png.ab",
+      "bundleMd5": "7ae0689e02d59f871931cf2b3d32911a",
+      "sha256": "56e88872b0ca7930185955f300790098f66e34b37b0f11c2a5144fe920f339e5",
+      "width": 194,
+      "height": 214
+    },
+    {
+      "imagePath": "images/client_art/covenant/156485.webp",
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_028.png",
+      "sha256": "b66905df73ad20eb53ef89653540741baea5567ed21b9b9223e294f74890df48",
+      "bundleMd5": "7ae0689e02d59f871931cf2b3d32911a"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156471,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_1.png",
+      "imagePath": "images/covenant-parts/156486/i.webp",
+      "sha256": "056a65e8d95b3b093250a957b21987b8594e7e3fbfb386883093bebdef475347",
+      "resourceVersion": 28,
+      "bundleMd5": "49d167aaf42854cfcc7147ce96376ba9"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156473,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_2.png",
+      "imagePath": "images/covenant-parts/156486/ii.webp",
+      "sha256": "a28228710dbaef993c5693af73cf5350a615a5516123b60c3b4af45daa673e7d",
+      "resourceVersion": 28,
+      "bundleMd5": "5f51ca5740151c99b4c504863ef9584f"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156476,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_3.png",
+      "imagePath": "images/covenant-parts/156486/iii.webp",
+      "sha256": "8e899d76e9f606549fae097bb80aa25ee6cb9519fad220cb0f3acdb9baac0f78",
+      "resourceVersion": 28,
+      "bundleMd5": "9333f0fdc0087ef2166a0b1425c20f20"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156457,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_4.png",
+      "imagePath": "images/covenant-parts/156486/iv.webp",
+      "sha256": "25c1091e878b768cbb09bec2d0b4488eb98dfa02c258c638ead48ca31342100a",
+      "resourceVersion": 28,
+      "bundleMd5": "d0a60f74b0245f702ad0b6f0c51d031c"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156480,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_5.png",
+      "imagePath": "images/covenant-parts/156486/v.webp",
+      "sha256": "3a2aeb696db9930ea8a113f12066fa5d67b458c7a4bcc4149fcaf01028547e66",
+      "resourceVersion": 28,
+      "bundleMd5": "c3862215ad4c75b47478c49f0d8cd00b"
+    },
+    {
+      "suitId": 156486,
+      "clientItemId": 156474,
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024_Orange_6.png",
+      "imagePath": "images/covenant-parts/156486/vi.webp",
+      "sha256": "b038b3ce17bc61c7f0b9091c560fc71fbc0e4a4d7f6a5678b4d1ff69e19dead8",
+      "resourceVersion": 28,
+      "bundleMd5": "b9b805bcb1c4afd069960a3eacbc385b"
+    },
+    {
+      "imagePath": "images/covenant-set/156486.png",
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024.png",
+      "bundle": "artres/icon/trinket/icon_trinket_024.png.ab",
+      "bundleMd5": "d40cc3f8e8715c8464ead032195a6c2f",
+      "sha256": "acf095cab3a24b6ba0655230f15ac9d1d68bd51abcdfa2c341d0bc764f7fe2fd",
+      "width": 192,
+      "height": 204
+    },
+    {
+      "imagePath": "images/client_art/covenant/156486.webp",
+      "sourceIcon": "Icon/Trinket/Icon_Trinket_024.png",
+      "sha256": "399030d8a2cbde4201d4091010460ea96c5da6c0428952192e038ce833d836af",
+      "bundleMd5": "d40cc3f8e8715c8464ead032195a6c2f"
+    },
+    {
+      "imagePath": "images/covenant_moonmaking.png",
+      "kind": "assembled-native-parts",
+      "width": 500,
+      "height": 400,
+      "sha256": "c1de42f0ee37ee2e54d8ff591c0affb2279db25bb96cef9cdc5cbc6b1eb64e94",
+      "sourceParts": [
+        156467,
+        156464,
+        156461,
+        156468,
+        156458,
+        156478
+      ],
+      "sourceEmblem": "images/covenant-set/156484.png"
+    },
+    {
+      "imagePath": "images/covenant_misfortune_reborn.png",
+      "kind": "assembled-native-parts",
+      "width": 500,
+      "height": 400,
+      "sha256": "8c490b3aae506441c28451f1767bc159ae656fb6aa02177f7ab8526b85f7a64f",
+      "sourceParts": [
+        156460,
+        156479,
+        156469,
+        156470,
+        156465,
+        156466
+      ],
+      "sourceEmblem": "images/covenant-set/156485.png"
+    },
+    {
+      "imagePath": "images/covenant_living_will.png",
+      "kind": "assembled-native-parts",
+      "width": 500,
+      "height": 400,
+      "sha256": "1f66b41639ac593a1b54dec1a1b8cdd8337c7462b201cf92e4aeffeb54e350ed",
+      "sourceParts": [
+        156471,
+        156473,
+        156476,
+        156457,
+        156480,
+        156474
+      ],
+      "sourceEmblem": "images/covenant-set/156486.png"
+    }
+  ],
+  "verifiedCommandIds": [
+    157105,
+    157106,
+    157107,
+    153915,
+    153917,
+    153922
+  ],
+  "verifiedStateIds": [
+    157108,
+    157109,
+    157110,
+    157111,
+    157112,
+    157113
+  ]
+}

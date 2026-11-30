@@ -181,9 +181,9 @@ function fitTooltipWidth() {
     tooltipEl.style.width = `${fittedWidth}px`;
 }
 
-function renderDictionaryRichText(value) {
+function renderDictionaryRichText(value, options = {}) {
     if (!window.CharacterEffects) return String(value || '');
-    return window.CharacterEffects.renderRichText(value);
+    return window.CharacterEffects.renderRichText(value, undefined, options);
 }
 
 let dictionaryDialogTrigger = null;
@@ -196,7 +196,7 @@ function appendDictionaryDialogSection(container, heading, value, options = {}) 
     title.textContent = heading;
     const body = document.createElement('div');
     body.className = `dictionary-dialog-copy${options.muted ? ' is-muted' : ''}`;
-    if (options.rich) body.innerHTML = renderDictionaryRichText(value);
+    if (options.rich) body.innerHTML = renderDictionaryRichText(value, options);
     else body.textContent = String(value);
     section.append(title, body);
     container.appendChild(section);
@@ -417,7 +417,7 @@ function openDictionaryDialog(item, category, trigger, mainStats = [], subStats 
     }
     else if (item.description) appendDictionaryDialogSection(content, '효과', item.description, { rich: true });
     if (item.set_effect_3) appendDictionaryDialogSection(content, '3세트 효과', item.set_effect_3, { rich: true });
-    if (item.set_effect_6) appendDictionaryDialogSection(content, trigger?.closest('.character-usage') ? '전체 부위 효과' : '6세트 효과', item.set_effect_6, { rich: true });
+    if (item.set_effect_6) appendDictionaryDialogSection(content, trigger?.closest('.character-usage') ? '전체 부위 효과' : '6세트 효과', item.set_effect_6, { rich: true, preservePointUnit: Boolean(item.raw_set_effect_6) });
     if (item.source) appendDictionaryDialogSection(content, '획득처', item.source, { muted: true });
     if (mainStats.length > 0) appendDictionaryDialogSection(content, '추천 주옵', mainStats.map((stat, index) => `${['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ'][index] || index + 1} ${stat}`).join('\n'), { muted: true });
     if (subStats.length > 0) appendDictionaryDialogSection(content, '추천 부옵', subStats.join(', '), { muted: true });

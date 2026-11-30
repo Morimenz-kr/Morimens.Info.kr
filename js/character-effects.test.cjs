@@ -15,6 +15,13 @@ const { classifyCharacterEffects } = characterEffects;
 const effectsData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'character_effects.json'), 'utf8'));
 const cardsData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'db_cards.json'), 'utf8'));
 
+test('클라이언트 원문 표시에서는 광기 점 단위를 보존한다', () => {
+    const text = '다른 각성체가 광기 5점을 획득한다.';
+    const original = characterEffects.renderRichText(text, undefined, { preservePointUnit: true });
+    assert.match(original, /5<\/span>점을 획득한다/);
+    assert.match(characterEffects.renderRichText(text), /5<\/span>pt를? 획득한다|5<\/span>pt을 획득한다/);
+});
+
 test('전투 수치는 원본 태그와 일반 설명에서 같은 종류로 강조한다', () => {
     const tooltips = require('../data/db_tooltips.json');
     const html = characterEffects.renderRichText(

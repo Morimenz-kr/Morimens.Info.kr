@@ -41,7 +41,7 @@ const data = {};
 for (const name of dataFiles) { data[name] = await json(`data/${name}.json`); }
 const wheelMap = await json('scarecrow/runtime/site-equipment-map.json');
 const keyMap = await json('scarecrow/runtime/site-key-map.json');
-const contractMap = await json('scarecrow/runtime/site-contract-map.json');
+const contractMap = {...data.covenant_editor.setIds, ...await json('scarecrow/runtime/site-contract-map.json')};
 for(const contract of data.covenant_list) {
  contract.clientSuitId = contractMap[contract.english_name];
  if(!contract.clientSuitId) throw new Error('Missing stable contract ID: '+contract.english_name);
@@ -76,7 +76,10 @@ for (const person of live.people) {
     }
 }
 for(const contract of data.covenant_list){const match=catalog.suits.find(s=>s.id===contract.clientSuitId);if(match)match.name=contract.korean_name;}
-const unsupported = { characters: [], wheels: [], keys: [] };
+const unsupported = { characters: [], wheels: [], keys: [], contracts: [] };
+for (const contract of data.covenant_list) {
+    if (!catalog.suits.some(suit => suit.id === contract.clientSuitId)) unsupported.contracts.push(contract.english_name);
+}
 for (const c of data.character_manifest) {
     const match = catalog.characters.find(v => v.manifestId === c.id);
     if (!match) unsupported.characters.push(c.id);
@@ -116,6 +119,7 @@ for (const suit of covenantParts) for (const part of suit.parts) {
     if (!/^images\/covenant-parts\/\d+\/[iv]+\.webp$/.test(relative)) throw new Error('Invalid covenant part image path');
     await stat(path.join(root, relative));
     art.add(relative);
+    art.add(`images/covenant-set/${suit.suitId}.png`);
 }
 for (const relative of art) {
     const full = path.resolve(root, relative);

@@ -1,4 +1,4 @@
-const [catalog,parts]=await Promise.all(['data/covenant_list.json','data/covenant_parts.json'].map(p=>fetch(p).then(r=>r.json()))),grid=document.getElementById('contract-grid');let selected=0,position=null;
+const [siteCatalog,parts,engineCatalog]=await Promise.all(['data/covenant_list.json','data/covenant_parts.json','catalog.json'].map(p=>fetch(p).then(r=>r.json()))),catalog=siteCatalog.filter(contract=>engineCatalog.suits.some(suit=>suit.id===contract.clientSuitId)),grid=document.getElementById('contract-grid');let selected=0,position=null;
 const send=suit=>parent.postMessage({type:'contract:select',suit},location.origin);
 // Size the shared picker to its contents, including wrapped effect descriptions.
 new ResizeObserver(()=>parent.postMessage({type:'contract:resize',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height)+2},location.origin)).observe(document.querySelector('main'));

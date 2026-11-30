@@ -5,9 +5,9 @@ const path = require('node:path');
 const contracts = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/covenant_list.json'), 'utf8'));
 const find = id => contracts.find(row => row.english_name === `covenant_${id}`);
 
-test('기존 비밀계약 21개의 안정 ID와 설명을 보존한다', () => {
-    assert.equal(contracts.length, 21);
-    assert.equal(new Set(contracts.map(row => row.english_name)).size, 21);
+test('기존 비밀계약 21개와 res28 신규 3개의 안정 ID와 설명을 보존한다', () => {
+    assert.equal(contracts.length, 24);
+    assert.equal(new Set(contracts.map(row => row.english_name)).size, 24);
     for (const row of contracts) {
         assert.ok(row.korean_name && row.set_effect_3 && row.set_effect_6, row.english_name);
     }

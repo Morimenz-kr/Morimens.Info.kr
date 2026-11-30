@@ -152,7 +152,7 @@
     }
 
     function renderRichText(value, options = {}) {
-        const text = String(value ?? '').replace(
+        const text = options.preservePointUnit ? String(value ?? '') : String(value ?? '').replace(
             /(<[A-Za-z][A-Za-z0-9_]*:[^<>]+>|[\d%])[^\S\r\n]*(?:포인트|점)(?=$|[^가-힣A-Za-z0-9]|의|을|이|가|은|과|과의|와|씩|당|마다|부터|까지|으로|로|에|만큼|보다|만)/g,
             '$1pt'
         );

@@ -257,5 +257,58 @@
       "촉수 집결"
     ],
     "source": "막간 훈련 : 폭풍 너머의 바다"
+  },
+  {
+    "korean_name": "달을 만들다",
+    "english_name": "covenant_moonmaking",
+    "image_path": "images/covenant_moonmaking.png",
+    "set_effect_3": "광기 충전 레벨 +2.4",
+    "set_effect_6": "파티 유일.턴당 유일: 장착자가 「공명」을 발동한 후 다른 각성체가 광기 5점을 획득한다.",
+    "tags": [
+      "광기 충전",
+      "공명"
+    ],
+    "source": "침전 교환",
+    "clientSuitEffectId": 156484,
+    "clientItemId": 156459,
+    "sourceIcon": "Icon/Trinket/Icon_Trinket_027.png",
+    "raw_set_effect_3": "광기 충전 레벨 +2.4",
+    "raw_set_effect_6": "<TeamUnique: 파티 유일>.<TurnUniqueKeywords:턴당 유일>: 장착자가 「공명」을 발동한 후 다른 각성체가 광기 5점을 획득한다."
+  },
+  {
+    "korean_name": "불운의 재림",
+    "english_name": "covenant_misfortune_reborn",
+    "image_path": "images/covenant_misfortune_reborn.png",
+    "set_effect_3": "죽음 저항 +16.8%",
+    "set_effect_6": "파티 유일. 장착자의 추격 기본 피해가 25% 증가한다. 장착자가 추격할 때마다 임시 피해 증폭이 +10% 증가하며, 최대 5회 중첩된다.",
+    "tags": [
+      "죽음 저항",
+      "추격",
+      "피해 증폭"
+    ],
+    "source": "무광 교환",
+    "clientSuitEffectId": 156485,
+    "clientItemId": 156475,
+    "sourceIcon": "Icon/Trinket/Icon_Trinket_028.png",
+    "raw_set_effect_3": "죽음 저항 +16.8%",
+    "raw_set_effect_6": "<TeamUnique: 파티 유일>. 장착자의 추격 기본 피해가 25% 증가한다. 장착자가 추격할 때마다 임시 피해 증폭이 +10% 증가하며, 최대 5회 중첩된다."
+  },
+  {
+    "korean_name": "살아 있는 의지",
+    "english_name": "covenant_living_will",
+    "image_path": "images/covenant_living_will.png",
+    "set_effect_3": "크리티컬 확률 +4.8%",
+    "set_effect_6": "파티 유일. 장착자가 가하는 고정 침식이 25% 증가한다.턴당 유일: 장착자가 침식을 부여한 후 모든 적에게 장착자 방어력의 12%만큼 임시 힘 감소 효과를 부여한다.",
+    "tags": [
+      "크리티컬 확률",
+      "고정 침식",
+      "힘 감소"
+    ],
+    "source": "융식 구슬",
+    "clientSuitEffectId": 156486,
+    "clientItemId": 156477,
+    "sourceIcon": "Icon/Trinket/Icon_Trinket_024.png",
+    "raw_set_effect_3": "크리티컬 확률 +4.8%",
+    "raw_set_effect_6": "<TeamUnique:파티 유일>. 장착자가 가하는 고정 침식이 25% 증가한다.<TurnUniqueKeywords:턴당 유일>: 장착자가 침식을 부여한 후 모든 적에게 장착자 방어력의 12%만큼 임시 힘 감소 효과를 부여한다."
   }
 ]
