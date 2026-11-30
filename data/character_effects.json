@@ -30562,6 +30562,10 @@
       {
         "type": "초월 폭발",
         "name": "신왕의 칙령",
+        "cost": {
+          "type": "광기",
+          "value": 300
+        },
         "effect": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다.",
         "levels": [
           {
@@ -30997,6 +31001,7 @@
       },
       {
         "sourceId": 154058,
+        "automatic": true,
         "sourceCmdId": 154059,
         "type": "성상",
         "name": "별의 물결이 솟구치다",
@@ -31037,6 +31042,7 @@
       },
       {
         "sourceId": 156440,
+        "automatic": true,
         "sourceCmdId": 156441,
         "type": "명령",
         "name": "별의 물결이 솟구치다",
@@ -31077,6 +31083,7 @@
       },
       {
         "sourceId": 154069,
+        "automatic": true,
         "sourceCmdId": 154070,
         "type": "특수",
         "name": "망각전야(Morimens)",
@@ -31147,7 +31154,11 @@
         "sourceParameterStats": true
       }
     ],
-    "derivedLevelFromSkills": true,
+    "sharedSkillUpgradeLevel": {
+      "sourceIds": [153840, 153834, 153836, 153839, 153838, 153835],
+      "targetIds": [156738, 156739, 156740],
+      "upgradesPerLevel": 6
+    },
     "starChase": {
       "coefficients": {
         "damage": 4.8,

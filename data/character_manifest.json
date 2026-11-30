@@ -1,24 +1,5 @@
 [
   {
-    "id": "tulu_godking",
-    "client_id": 153811,
-    "name": "신왕·툴루",
-    "name_en": "Tulu: Godking",
-    "grade": "ur",
-    "relems": "aequor",
-    "class": "assault",
-    "image_thumb": "images/client_art/thumb/tulu_godking.webp",
-    "image_tide": "images/client_art/tide/tulu_godking.webp",
-    "name_aliases": [
-      "신왕 툴루",
-      "신왕툴루"
-    ],
-    "release_date": "2026-11-30",
-    "pending_data": [
-      "settings"
-    ]
-  },
-  {
     "id": "24",
     "name": "「24」",
     "image_thumb": "images/client_art/thumb/24-9d74c83837.webp",
@@ -329,6 +310,25 @@
       "살레스트"
     ],
     "client_id": 15566
+  },
+  {
+    "id": "tulu_godking",
+    "client_id": 153811,
+    "name": "신왕·툴루",
+    "name_en": "Tulu: Godking",
+    "grade": "ur",
+    "relems": "aequor",
+    "class": "assault",
+    "image_thumb": "images/client_art/thumb/tulu_godking.webp",
+    "image_tide": "images/client_art/tide/tulu_godking.webp",
+    "name_aliases": [
+      "신왕 툴루",
+      "신왕툴루"
+    ],
+    "release_date": "2026-11-30",
+    "pending_data": [
+      "settings"
+    ]
   },
   {
     "id": "aurita",

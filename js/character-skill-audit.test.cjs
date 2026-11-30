@@ -72,7 +72,12 @@ test('res28 신왕 툴루는 기존 툴루와 구별하고 강화·계령·최�
     const omen = entry.talentUpgrades.find(talent => talent.type === 1);
     assert.deepEqual(omen.steps.map(step => [step.fromLevel,step.toLevel]), Array.from({length:12},(_,i)=>[i,i+1]));
     assert.deepEqual(kit.traits.find(trait => trait.sourceId === 153828).levels.map(row => row.level), Array.from({length:12},(_,i)=>i+1));
-    assert.equal(kit.derivedLevelFromSkills, true);
+    assert.deepEqual(over('tulu_godking').cost, { type: '광기', value: 300 });
+    assert.deepEqual(kit.sharedSkillUpgradeLevel, {
+        sourceIds: entry.skillUpgrades.map(skill => skill.skillId),
+        targetIds: kit.derivedCards.filter(card => card.type === '성상' && !card.automatic).map(card => card.sourceId),
+        upgradesPerLevel: 6
+    });
 });
 
 test('기억 각인은 원본 태그·상태·아이콘과 한국어 문장을 함께 연결한다', () => {
@@ -87,9 +92,10 @@ test('기억 각인은 원본 태그·상태·아이콘과 한국어 문장을 �
         '방어막 <Block:방어력의 40%>점을 획득하고, 은열쇠 에너지 100점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 100점을 획득한다.');
 });
 
-test('신왕 툴루의 성상·법칙·추격·퇴장 파생 카드를 누락하지 않는다', () => {
+test('신왕 툴루의 직접 사용 카드와 자동 발동 효과를 원본 ID로 분류한다', () => {
     const cards = data.tulu_godking.derivedCards;
-    assert.deepEqual(cards.map(card => card.sourceId), [156738,156739,156740,152991,152992,152990,152986,152988,152983,152985,154058,156440,154069]);
+    assert.deepEqual(cards.filter(card => !card.automatic).map(card => card.sourceId), [156738,156739,156740,152991,152992,152990,152986,152988,152983,152985]);
+    assert.deepEqual(cards.filter(card => card.automatic).map(card => card.sourceId), [154058,156440,154069]);
     assert.deepEqual(cards.slice(0,3).map(card => card.type), ['성상','성상','성상']);
     assert.deepEqual(cards.slice(-3).map(card => card.type), ['성상','명령','특수']);
     assert.equal(cards.filter(card => card.type === '법칙').length, 7);
