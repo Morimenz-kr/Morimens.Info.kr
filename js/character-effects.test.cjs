@@ -15,6 +15,27 @@ const { classifyCharacterEffects } = characterEffects;
 const effectsData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'character_effects.json'), 'utf8'));
 const cardsData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'db_cards.json'), 'utf8'));
 
+test('전투 수치는 원본 태그와 일반 설명에서 같은 종류로 강조한다', () => {
+    const tooltips = require('../data/db_tooltips.json');
+    const html = characterEffects.renderRichText(
+        '공격력의 40%에 해당하는 피해를 2회 입히고 방어력의 30% 방어막을 얻는다. 광기 5pt를 회복한다. HP를 체력 50% 회복한다. ' +
+        '<Damage:80%>점의 <RealDamage:고정 피해>를 준다. <Block:20>점의 방어막을 얻는다. <Energy:10>점의 광기를 얻고 HP를 <Heal:15%> 회복한다. ' +
+        '적의 방어력 30%의 피해를 입히고 10% 확률로 발동한다. 은열쇠 에너지 200pt와 5 광기를 얻고, ' +
+        '300 은열쇠 에너지를 소모한다. <Energy:400>점의 은열쇠 에너지를 얻는다.',
+        tooltips
+    );
+    assert.deepEqual(
+        [...html.matchAll(/character-combat-amount--([\w-]+)">([^<]*)<\/span>/g)].map(match => match.slice(1)),
+        [
+            ['damage', '공격력의 40%'], ['shield', '방어력의 30%'], ['madness', '5'], ['healing', '체력 50%'],
+            ['damage', '80%'], ['shield', '20'], ['madness', '10'], ['healing', '15%'], ['damage', '방어력 30%'],
+            ['key-energy', '200'], ['madness', '5'], ['key-energy', '300'], ['key-energy', '400']
+        ]
+    );
+    assert.match(html, /data-keyword="RealDamage"/);
+    assert.deepEqual(characterEffects.statScaledParts('방어력 30%', { defense: 100 }, false, '적의 '), []);
+});
+
 test('노틸라는 일반 3돌의 150%와 초한의 500%를 별도로 적용하고 면역을 보존한다', () => {
     const character = effectsData.nautila;
     const normal = character.skills.find(skill => skill.type === '광기 폭발');

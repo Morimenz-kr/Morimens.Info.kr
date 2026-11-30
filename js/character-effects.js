@@ -104,7 +104,51 @@
 
     function renderCost(cost) {
         if (!cost) return '';
-        return `<span class="character-effect-cost">${escapeHtml(cost.type)} ${escapeHtml(cost.value)}</span>`;
+        return `<span class="character-effect-cost">${renderCostText(cost)}</span>`;
+    }
+
+    function renderCostText(cost) {
+        const value = cost.type === '광기' ? renderCombatAmount(cost.value, 'madness') : escapeHtml(cost.value);
+        return `${escapeHtml(cost.type)} ${value}`;
+    }
+
+    const combatAmountKinds = { Damage: 'damage', Block: 'shield', Energy: 'madness', Heal: 'healing' };
+    const keyEnergyBeforeAmount = /은열쇠\s*에너지(?:를|가|의)?\s*$/;
+    const keyEnergyAfterAmount = /^은열쇠\s*에너지/;
+
+    function renderCombatAmount(value, kind) {
+        return `<span class="character-combat-amount character-combat-amount--${kind}">${escapeHtml(value)}</span>`;
+    }
+
+    function afterCombatAmount(text) {
+        return text.replace(/^(?:pt)?\s*(?:에 해당하는|만큼(?:의)?|에서의?|의|를|을|씩)?\s*/, '');
+    }
+
+    function renderCombatAmounts(segment, nextLabel = '') {
+        const amount = /(?<![\d.,A-Za-z])(?:(?:공격력|방어력|체력)(?:의)?[ \t]*)?[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:[ \t]*%?[ \t]*[~～/][ \t]*\d+(?:,\d{3})*(?:\.\d+)?)*(?:[ \t]*%)?/g;
+        const kinds = [
+            ['key-energy', keyEnergyAfterAmount, keyEnergyBeforeAmount],
+            ['damage', /^(?:(?:고정|보너스|추가|촉수|관통)\s*)?피해(?!량|율|\s*계수)/, /(?<!크리티컬 )피해(?:량)?(?:을|를|이|가)?\s*$/],
+            ['shield', /^(?:지연\s*)?(?:방어막|보호막|실드)/, /(?:방어막|보호막|실드)(?:량)?(?:을|를|이|가)?\s*$/],
+            ['madness', /^광기(?!\s*폭발)/, /광기(?:량)?(?:을|를|이|가)?\s*$/],
+            ['healing', /^(?:(?:최대\s*)?(?:HP|생명력)(?:을|를)?\s*)?(?:회복|치유)/, /(?:회복량|치유량)(?:을|를|이|가)?\s*$/]
+        ];
+        const parts = [];
+        let last = 0;
+        for (const match of segment.matchAll(amount)) {
+            const end = match.index + match[0].length;
+            const after = afterCombatAmount(segment.slice(end) + nextLabel);
+            if (/^(?:회(?!복)|턴|장|명|번|중첩|스택|배|확률)/.test(after)) continue;
+            const before = segment.slice(0, match.index);
+            const prefixKind = kinds.find(([, , prefix]) => prefix.test(before))?.[0];
+            const kind = prefixKind === 'madness' || prefixKind === 'key-energy' ? prefixKind
+                : kinds.find(([, suffix]) => suffix.test(after))?.[0] || prefixKind;
+            if (!kind) continue;
+            parts.push(escapeHtml(segment.slice(last, match.index)), renderCombatAmount(match[0], kind));
+            last = end;
+        }
+        parts.push(escapeHtml(segment.slice(last)));
+        return parts.join('');
     }
 
     function renderRichText(value, options = {}) {
@@ -174,8 +218,8 @@
             return /^\d/.test(followingText);
         }
 
-        function renderBareText(segment) {
-            if (!keywordPattern) return escapeHtml(segment);
+        function renderBareText(segment, nextLabel = '') {
+            if (!keywordPattern) return renderCombatAmounts(segment, nextLabel);
 
             const parts = [];
             let lastIndex = 0;
@@ -195,22 +239,30 @@
                 const suffix = numericSuffix(followingText);
                 const displayKeyword = `${prefixMatch ? `${prefixMatch[1]} ` : ''}${keyword}${suffix}`;
                 const plainTextEnd = prefixMatch ? precedingSegment.length - prefixMatch[0].length : precedingSegment.length;
-                parts.push(escapeHtml(precedingSegment.slice(0, plainTextEnd)));
+                parts.push(renderCombatAmounts(precedingSegment.slice(0, plainTextEnd), displayKeyword));
                 parts.push(renderKeywordTrigger(displayKeyword, contextualTooltipKeyword(keyword, followingText)));
                 lastIndex = offset + keyword.length + suffix.length;
                 return keyword;
             });
-            parts.push(escapeHtml(segment.slice(lastIndex)));
+            parts.push(renderCombatAmounts(segment.slice(lastIndex), nextLabel));
             return parts.join('');
         }
 
         const parts = [];
         let lastIndex = 0;
         text.replace(/<([A-Za-z][A-Za-z0-9_]*):([^<>]*)>|\[([^\]]+)\]/g, (match, clientTag, label, bracketKeyword, offset) => {
-            parts.push(renderBareText(text.slice(lastIndex, offset)));
+            parts.push(renderBareText(text.slice(lastIndex, offset), label || bracketKeyword));
             if (clientTag) {
                 const entry = tooltipDictionary[clientTag];
-                parts.push(entry?.clientTag
+                const isKeyEnergy = clientTag === 'Energy' && (
+                    keyEnergyBeforeAmount.test(text.slice(0, offset)) ||
+                    keyEnergyAfterAmount.test(afterCombatAmount(text.slice(offset + match.length)))
+                );
+                const amountKind = isKeyEnergy ? 'key-energy'
+                    : Object.hasOwn(combatAmountKinds, clientTag) && combatAmountKinds[clientTag];
+                parts.push(amountKind && /\d/.test(label)
+                    ? renderCombatAmount(label.trim(), amountKind)
+                    : entry?.clientTag
                     ? `${label.trim() ? '' : ' '}${renderKeywordTrigger(label.trim() || entry.name, clientTag)}${label.trim() ? '' : ' '}`
                     : escapeHtml(label));
                 lastIndex = offset + match.length;
@@ -302,12 +354,12 @@
         }, effect);
     }
 
-    function statScaledParts(text, stats, explicitSelfParameters = false) {
+    function statScaledParts(text, stats, explicitSelfParameters = false, precedingText = '') {
         const attributes = { '공격력': 'attack', '방어력': 'defense', '체력': 'physique' };
         const parts = [];
         const pattern = /(공격력|방어력|체력)(?:의)?\s*(\d[\d,]*(?:\.\d+)?(?:\s*%?\s*[~～/]\s*\d[\d,]*(?:\.\d+)?)*)\s*%(?:\s*의(?=\s*(?:피해|방어막|실드|힘|중독|반격|HP)))?/g;
         for (const match of String(text).matchAll(pattern)) {
-            const prefix = text.slice(0, match.index).split(/[.。!;\n]/).at(-1);
+            const prefix = (precedingText + text.slice(0, match.index)).split(/[.。!;\n]/).at(-1);
             // These values belong to a different combat entity, not this character.
             if (!explicitSelfParameters && /(?:적|대상|상대|파티|팀|아군|동료|다른 각성체|선택한 각성체)(?:의|이 보유한|가 보유한)?\s*(?:(?:기본|최대|전체|총합)\s*)?$/.test(prefix)) continue;
             const attribute = attributes[match[1]], base = stats?.[attribute];
@@ -365,7 +417,11 @@
                 }
                 displayStats = {...stats, attack: stats.attack * (1 + (30 + 2 * recharge) / 100)};
             }
-            const text = node.textContent, parts = statScaledParts(text, displayStats, definition.sourceParameterStats === true);
+            const precedingText = node.parentElement.matches('.character-combat-amount')
+                ? node.parentElement.previousSibling?.textContent || ''
+                : '';
+            const text = node.textContent;
+            const parts = statScaledParts(text, displayStats, definition.sourceParameterStats === true, precedingText);
             if (!parts.length) continue;
             const fragment = document.createDocumentFragment();
             let last = 0;
@@ -463,7 +519,7 @@
                 button.setAttribute('aria-pressed', String(active));
             });
             const cost = scope.querySelector('.character-effect-cost');
-            if (cost && displayed.cost) cost.textContent = `${displayed.cost.type} ${displayed.cost.value}`;
+            if (cost && displayed.cost) cost.innerHTML = renderCostText(displayed.cost);
             if (select) {
                 select.innerHTML = levels.map(row => `<option value="${row.level}"${String(row.level) === String(level) ? ' selected' : ''}>Lv.${row.level}</option>`).join('');
                 select.dataset.levels = JSON.stringify(levels);
@@ -1029,7 +1085,7 @@
                 scope.dataset.selectedBreakthrough = String(nextStage);
                 const cost = scope.querySelector('.character-effect-cost');
                 if (cost && displayedEffect.cost) {
-                    cost.textContent = `${displayedEffect.cost.type} ${displayedEffect.cost.value}`;
+                    cost.innerHTML = renderCostText(displayedEffect.cost);
                 }
                 scope.querySelectorAll('.character-effect-breakthrough-badge').forEach(button => {
                     const active = Number(button.dataset.breakthroughStage) <= nextStage;

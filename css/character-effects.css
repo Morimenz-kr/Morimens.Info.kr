@@ -749,3 +749,12 @@
 .character-stat-potency-stepper button:focus-visible,
 .character-stat-number:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .character-stat-amount { color: inherit; font-variant-numeric: tabular-nums; }
+.character-combat-amount {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.character-combat-amount--damage { color: #bb646d; }
+.character-combat-amount--shield { color: #76aac8; }
+.character-combat-amount--madness { color: #b6ad65; }
+.character-combat-amount--healing { color: #77c68e; }
+.character-combat-amount--key-energy { color: #fff; }
