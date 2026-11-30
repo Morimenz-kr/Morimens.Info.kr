@@ -159,7 +159,7 @@ test('11월 복각은 한국 시간 10시에 예정에서 현재로 전환되고
     assert.deepEqual(state('2026-11-02T00:59:59Z').next.map(row => row.id), ids);
     assert.deepEqual(state('2026-11-02T01:00:00Z').current.filter(row => ids.includes(row.id)).map(row => row.id), ids);
     assert.equal(state('2026-11-30T00:59:59Z').current.filter(row => ids.includes(row.id)).length, 3);
-    assert.equal(state('2026-11-30T01:00:00Z').current.length, 0);
+    assert.equal(state('2026-11-30T01:00:00Z').current.filter(row => ids.includes(row.id)).length, 0);
     // Preserve the client-verified release period already published on main.
     const vivian = [...data.current_pickups, ...data.next_pickups].find(row => row.id === 'vivian');
     assert.equal(vivian.start_date, '2026-10-19');

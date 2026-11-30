@@ -88,3 +88,25 @@ test('한국 시간 픽업 종료 시점부터 기록을 반영한다', () => {
     assert.equal(entry.release, '2026-10');
     assert.equal(entry.rerun, null);
 });
+
+test('신왕·툴루의 신규 픽업을 한국 시간 경계에 맞춰 출시 기록에 한 번만 반영한다', () => {
+    const id = 'tulu_godking';
+    const pickup = schedule.current_pickups.find(entry => entry.id === id);
+    const beforeStart = new Date('2026-11-30T00:59:59Z');
+    const start = new Date('2026-11-30T01:00:00Z');
+    const beforeEnd = new Date('2027-01-04T00:59:59Z');
+    const end = new Date('2027-01-04T01:00:00Z');
+    const historyAt = date => context.mergeScheduleHistory(schedule.history, schedules, schedule.verified_periods, date);
+    const appearancesAt = date => historyAt(date).flatMap(group => group.characters
+        .filter(character => character.id === id)
+        .map(character => [group.month, character.appearance]));
+    const lastAppearanceAt = date => collect(historyAt(date), schedule.verified_periods, schedules, date).get(id);
+
+    assert.equal(pickup.timezone, 'Asia/Seoul');
+    assert.deepEqual(Array.from(appearancesAt(beforeStart)), []);
+    assert.deepEqual(Array.from(appearancesAt(start), entry => Array.from(entry)), [['2026-11', 1]]);
+    assert.deepEqual(Array.from(appearancesAt(end), entry => Array.from(entry)), [['2026-11', 1]]);
+    assert.equal(lastAppearanceAt(beforeEnd)?.period, undefined);
+    assert.equal(lastAppearanceAt(end).period, pickup);
+    assert.equal(lastAppearanceAt(end).rerun, null);
+});
