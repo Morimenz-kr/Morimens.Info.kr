@@ -8,8 +8,28 @@ const root = path.resolve(__dirname, '..');
 const relicSource = fs.readFileSync(path.join(root, 'js/relic-info.js'), 'utf8');
 const relicCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/relic_catalog.json'), 'utf8'));
 
-test('공개 유물 카탈로그에는 보류한 세트 효과가 포함되지 않는다', () => {
-    assert.equal(relicCatalog.relics.flatMap(relic => relic.variants).some(variant => variant.setBonuses?.length), false);
+test('유물 세트의 단계와 변형별 점수가 끊김 없이 연결된다', () => {
+    const variants = relicCatalog.relics.flatMap(relic => relic.variants);
+    const sets = new Map(relicCatalog.sets.map(set => [set.id, set]));
+    assert.equal(sets.size, 16);
+    assert.equal(relicCatalog.relics.length, 207);
+    assert.equal(new Set(variants.map(variant => variant.id)).size, variants.length);
+    for (const set of sets.values()) {
+        assert.deepEqual(set.effects.map(effect => effect.points), [3, 6], set.name);
+        assert.ok(set.effects.every(effect => effect.stateId && effect.description), set.name);
+        assert.equal(variants.filter(variant => variant.setBonuses?.some(tag => tag.setId === set.id)).length, 13, set.name);
+    }
+    for (const variant of variants) {
+        for (const tag of variant.setBonuses || []) {
+            assert.ok(sets.has(tag.setId), String(variant.id));
+            assert.ok(tag.points === 1 || tag.points === 2, String(variant.id));
+        }
+    }
+    const melody = relicCatalog.relics.find(relic => relic.id === 156183);
+    assert.equal(melody.name, '고조되는 합창');
+    assert.equal(melody.variants[1].name, '고조되는 합창+');
+    assert.deepEqual(melody.variants.map(variant => [variant.id, variant.setBonuses[0].points]), [[156183, 1], [156192, 2]]);
+    assert.ok(fs.existsSync(path.join(root, melody.image)));
 });
 
 async function createRelicDescriptionContext() {
@@ -105,5 +125,16 @@ test('모든 유물 변형의 효과 수치는 Heal 표식을 포함해 미해�
         const variant = relicCatalog.relics.flatMap(relic => relic.variants).find(item => item.id === id);
         context.variant = variant;
         assert.doesNotMatch(vm.runInContext('resolvedDescription(variant, depth)', context), /Heal\s*:/);
+    }
+});
+
+test('처형 세트 효과는 현재 금기 학식 등급에 해당하는 힘을 표시한다', async () => {
+    const context = await createRelicDescriptionContext();
+    const execution = relicCatalog.sets.find(set => set.id === 157359);
+    for (const effect of execution.effects) {
+        context.effect = effect;
+        const description = vm.runInContext('resolvedDescription(effect, depth)', context);
+        const expected = Math.ceil(context.depth.material * (effect.points === 3 ? 0.03125 : 0.09375));
+        assert.match(description, new RegExp(`@@VALUE:${expected}@@점의 힘`));
     }
 });

@@ -83,6 +83,12 @@
               "kind": "fixed",
               "fixedValue": 3
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
+            }
           ]
         },
         {
@@ -304,6 +310,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 1
+            }
           ]
         },
         {
@@ -328,11 +340,17 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
+            }
           ]
         },
         {
           "id": 100404,
-          "name": "창구의 중잠금",
+          "name": "창구의 무거운 자물쇠",
           "description": "“광기 폭발”을 시전한 후, [Arg1] 임시 힘을 획득합니다.",
           "battleDescription": "“광기 폭발”을 시전한 후, [Arg1] 임시 힘을 획득합니다.",
           "story": "두꺼우면서도 견고한 자물쇠는, 만약 키가 없다면 아마도 열기 어려울 것입니다. 물론, 이것은 어떤 도둑에게는 별로 중요하지 않다.",
@@ -356,7 +374,7 @@
         },
         {
           "id": 100408,
-          "name": "창구의 중잠금+",
+          "name": "창구의 무거운 자물쇠+",
           "description": "“광기 폭발”을 시전한 후, [Arg1] 임시 힘을 획득합니다.",
           "battleDescription": "“광기 폭발”을 시전한 후, [Arg1] 임시 힘을 획득합니다.",
           "story": "두꺼우면서도 견고한 자물쇠는, 만약 키가 없다면 아마도 열기 어려울 것입니다. 물론, 이것은 어떤 도둑에게는 별로 중요하지 않다.",
@@ -442,6 +460,12 @@
               "kind": "fixed",
               "fixedValue": 20
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 1
+            }
           ]
         },
         {
@@ -465,6 +489,12 @@
               "expression": "40",
               "kind": "fixed",
               "fixedValue": 40
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
             }
           ]
         }
@@ -539,6 +569,12 @@
               "kind": "fixed",
               "fixedValue": 15
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 1
+            }
           ]
         },
         {
@@ -568,6 +604,12 @@
               "expression": "30",
               "kind": "fixed",
               "fixedValue": 30
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
             }
           ]
         },
@@ -701,6 +743,12 @@
               "kind": "max-hp",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 1
+            }
           ]
         },
         {
@@ -730,6 +778,12 @@
               "expression": "math.ceil(50+((PlayerRole.max_hp-PlayerRole.hp)/PlayerRole.max_hp)*50)",
               "kind": "max-hp",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         }
@@ -837,6 +891,12 @@
               "kind": "fixed",
               "fixedValue": 15
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 1
+            }
           ]
         },
         {
@@ -866,6 +926,12 @@
               "expression": "30",
               "kind": "fixed",
               "fixedValue": 30
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
             }
           ]
         },
@@ -991,6 +1057,12 @@
               "kind": "fixed",
               "fixedValue": 2
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
+            }
           ]
         }
       ]
@@ -1064,6 +1136,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 1
+            }
           ]
         },
         {
@@ -1088,11 +1166,17 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
+            }
           ]
         },
         {
           "id": 100412,
-          "name": "창구의 은혜의 피",
+          "name": "창구의 은총의 피",
           "description": "턴 종료 시 [Heal:Arg1] HP을 회복합니다.",
           "battleDescription": "턴 종료 시 [Heal:Arg1] HP을 회복합니다.",
           "story": "그것은 달콤하고 부드러운 맛이 나며, 장미꽃 향기를 발산합니다.",
@@ -1116,7 +1200,7 @@
         },
         {
           "id": 100400,
-          "name": "창구의 은혜의 피+",
+          "name": "창구의 은총의 피+",
           "description": "턴 종료 시 [Heal:Arg1] HP을 회복합니다.",
           "battleDescription": "턴 종료 시 [Heal:Arg1] HP을 회복합니다.",
           "story": "그것은 달콤하고 부드러운 맛이 나며, 장미꽃 향기를 발산합니다.",
@@ -1235,6 +1319,12 @@
               "kind": "fixed",
               "fixedValue": 30
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 1
+            }
           ]
         },
         {
@@ -1258,6 +1348,12 @@
               "expression": "60",
               "kind": "fixed",
               "fixedValue": 60
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         }
@@ -1318,6 +1414,12 @@
               "kind": "fixed",
               "fixedValue": 15
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 1
+            }
           ]
         },
         {
@@ -1341,6 +1443,12 @@
               "expression": "30",
               "kind": "fixed",
               "fixedValue": 30
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
             }
           ]
         }
@@ -1401,6 +1509,12 @@
               "kind": "fixed",
               "fixedValue": 3
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 1
+            }
           ]
         },
         {
@@ -1424,6 +1538,12 @@
               "expression": "6",
               "kind": "fixed",
               "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
             }
           ]
         }
@@ -1530,6 +1650,12 @@
               "kind": "fixed",
               "fixedValue": 10
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 1
+            }
           ]
         },
         {
@@ -1553,6 +1679,12 @@
               "expression": "20",
               "kind": "fixed",
               "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         }
@@ -1613,6 +1745,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 1
+            }
           ]
         },
         {
@@ -1636,6 +1774,12 @@
               "expression": "math.ceil(PlayerGrowth*0.075)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
             }
           ]
         }
@@ -1762,6 +1906,12 @@
               "kind": "fixed",
               "fixedValue": 10
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 1
+            }
           ]
         },
         {
@@ -1791,6 +1941,12 @@
               "expression": "20",
               "kind": "fixed",
               "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         },
@@ -2041,6 +2197,12 @@
               "kind": "fixed",
               "fixedValue": 10
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 1
+            }
           ]
         },
         {
@@ -2064,6 +2226,12 @@
               "expression": "20",
               "kind": "fixed",
               "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
             }
           ]
         },
@@ -2179,6 +2347,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 1
+            }
           ]
         },
         {
@@ -2202,6 +2376,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
             }
           ]
         }
@@ -2279,6 +2459,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
+            }
           ]
         }
       ]
@@ -2345,6 +2531,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 1
+            }
           ]
         },
         {
@@ -2368,6 +2560,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
             }
           ]
         }
@@ -2441,6 +2639,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 1
+            }
           ]
         },
         {
@@ -2470,6 +2674,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
             }
           ]
         }
@@ -2571,6 +2781,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 1
+            }
           ]
         },
         {
@@ -2595,11 +2811,17 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
+            }
           ]
         },
         {
           "id": 100407,
-          "name": "창구의 실올 마노",
+          "name": "창구의 줄마노",
           "description": "능동 피해를 줄 때마다 [Arg1]의 임시 힘을 획득하며, 턴마다 최대 15회 발동한다.",
           "battleDescription": "능동 피해를 줄 때마다 [Arg1]의 임시 힘을 획득하며, 턴마다 최대 15회 발동한다.",
           "story": "일반적인 마노의 무늬일 거예요. 아마도.",
@@ -2623,7 +2845,7 @@
         },
         {
           "id": 100410,
-          "name": "창구의 실올 마노+",
+          "name": "창구의 줄마노+",
           "description": "능동 피해를 줄 때마다 [Arg1]의 임시 힘을 획득하며, 턴마다 최대 15회 발동한다.",
           "battleDescription": "능동 피해를 줄 때마다 [Arg1]의 임시 힘을 획득하며, 턴마다 최대 15회 발동한다.",
           "story": "일반적인 마노의 무늬일 거예요. 아마도.",
@@ -2708,6 +2930,12 @@
               "kind": "fixed",
               "fixedValue": 5
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 1
+            }
           ]
         },
         {
@@ -2737,6 +2965,12 @@
               "expression": "10",
               "kind": "fixed",
               "fixedValue": 10
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         }
@@ -2797,6 +3031,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 1
+            }
           ]
         },
         {
@@ -2820,6 +3060,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
             }
           ]
         }
@@ -2880,6 +3126,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 1
+            }
           ]
         },
         {
@@ -2903,6 +3155,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
             }
           ]
         }
@@ -2976,6 +3234,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 1
+            }
           ]
         },
         {
@@ -2999,6 +3263,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         }
@@ -3093,6 +3363,12 @@
               "expression": "500",
               "kind": "fixed",
               "fixedValue": 500
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         },
@@ -3194,6 +3470,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 1
+            }
           ]
         },
         {
@@ -3217,6 +3499,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.8*(1+0.01*PlayerRole.GetStateLayer(71005)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         }
@@ -3324,6 +3612,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
+            }
           ]
         },
         {
@@ -3423,6 +3717,12 @@
               "kind": "fixed",
               "fixedValue": 25
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 1
+            }
           ]
         },
         {
@@ -3452,6 +3752,12 @@
               "expression": "50",
               "kind": "fixed",
               "fixedValue": 50
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
             }
           ]
         }
@@ -3836,6 +4142,12 @@
               "kind": "fixed",
               "fixedValue": 10
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 1
+            }
           ]
         },
         {
@@ -3865,6 +4177,12 @@
               "expression": "20",
               "kind": "fixed",
               "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
             }
           ]
         }
@@ -3944,6 +4262,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 1
+            }
           ]
         },
         {
@@ -3973,6 +4297,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.06*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
             }
           ]
         }
@@ -4062,6 +4392,12 @@
               "expression": "500",
               "kind": "fixed",
               "fixedValue": 500
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         }
@@ -4221,6 +4557,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 1
+            }
           ]
         },
         {
@@ -4244,6 +4586,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.35*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
             }
           ]
         }
@@ -4317,6 +4665,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 1
+            }
           ]
         },
         {
@@ -4346,6 +4700,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
             }
           ]
         }
@@ -4512,6 +4872,12 @@
               "kind": "fixed",
               "fixedValue": 200
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
+            }
           ]
         },
         {
@@ -4638,6 +5004,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 1
+            }
           ]
         },
         {
@@ -4661,6 +5033,12 @@
               "expression": "math.ceil(PlayerGrowth*0.22)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
             }
           ]
         }
@@ -4734,6 +5112,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 1
+            }
           ]
         },
         {
@@ -4763,6 +5147,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
             }
           ]
         }
@@ -4836,6 +5226,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 1
+            }
           ]
         },
         {
@@ -4865,6 +5261,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
             }
           ]
         }
@@ -4931,6 +5333,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 1
+            }
           ]
         },
         {
@@ -4960,6 +5368,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
             }
           ]
         }
@@ -5033,6 +5447,12 @@
               "kind": "fixed",
               "fixedValue": 15
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 1
+            }
           ]
         },
         {
@@ -5062,6 +5482,12 @@
               "expression": "30",
               "kind": "fixed",
               "fixedValue": 30
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         }
@@ -5135,6 +5561,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 1
+            }
           ]
         },
         {
@@ -5158,6 +5590,12 @@
               "expression": "math.ceil(PlayerGrowth*0.16)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
             }
           ]
         }
@@ -5218,6 +5656,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 1
+            }
           ]
         },
         {
@@ -5241,6 +5685,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
             }
           ]
         }
@@ -5328,7 +5778,7 @@
       "variants": [
         {
           "id": 131080,
-          "name": "알탄이 2세",
+          "name": "숯댕이 2세",
           "description": "앞의 3턴 시작 시 매 턴마다 1회 “해달의 난처함”이 발동합니다. 5턴 시작 시 모든 “해달의 난처함”의 부정 효과를 제거하고 “이세 충격!”을 획득합니다.",
           "battleDescription": "앞의 3턴 시작 시 매 턴마다 1회 “해달의 난처함”이 발동합니다. 5턴 시작 시 모든 “해달의 난처함”의 부정 효과를 제거하고 “이세 충격!”을 획득합니다.",
           "story": "모스크 여사가 단호하게 말했다. 이게 유물이다. “나쁜 놈, 물어!”",
@@ -5671,6 +6121,12 @@
               "kind": "fixed",
               "fixedValue": 3
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
+            }
           ]
         }
       ]
@@ -5730,6 +6186,12 @@
               "kind": "fixed",
               "fixedValue": 3
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 1
+            }
           ]
         },
         {
@@ -5753,6 +6215,12 @@
               "expression": "6",
               "kind": "fixed",
               "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
             }
           ]
         }
@@ -5813,6 +6281,12 @@
               "kind": "fixed",
               "fixedValue": 5
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 1
+            }
           ]
         },
         {
@@ -5836,6 +6310,12 @@
               "expression": "10",
               "kind": "fixed",
               "fixedValue": 10
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
             }
           ]
         }
@@ -5983,6 +6463,12 @@
               "kind": "fixed",
               "fixedValue": 15
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 1
+            }
           ]
         },
         {
@@ -6007,11 +6493,17 @@
               "kind": "fixed",
               "fixedValue": 30
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
+            }
           ]
         },
         {
           "id": 100539,
-          "name": "창구의 피 묻은 자갈",
+          "name": "창구의 핏빛 조약돌",
           "description": "매 턴 처음으로 직접 「배아」를 사용한 후, 해당 턴 내에서 능동 피해가 [Arg1]% 피해량의 출혈을 일으킵니다.",
           "battleDescription": "매 턴 처음으로 직접 「배아」를 사용한 후, 해당 턴 내에서 능동 피해가 [Arg1]% 피해량의 출혈을 일으킵니다.",
           "story": "일、이、삼、사、오.",
@@ -6035,7 +6527,7 @@
         },
         {
           "id": 100540,
-          "name": "창구의 피 묻은 자갈+",
+          "name": "창구의 핏빛 조약돌+",
           "description": "매 턴 처음으로 직접 「배아」를 사용한 후, 해당 턴 내에서 능동 피해가 [Arg1]% 피해량의 출혈을 일으킵니다.",
           "battleDescription": "매 턴 처음으로 직접 「배아」를 사용한 후, 해당 턴 내에서 능동 피해가 [Arg1]% 피해량의 출혈을 일으킵니다.",
           "story": "일、이、삼、사、오.",
@@ -6180,6 +6672,12 @@
               "kind": "fixed",
               "fixedValue": 15
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 1
+            }
           ]
         },
         {
@@ -6203,6 +6701,12 @@
               "expression": "30",
               "kind": "fixed",
               "fixedValue": 30
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
             }
           ]
         }
@@ -6335,10 +6839,12 @@
       "iconSource": "Icon/Relic/Icon_Creation_131.png",
       "image": "images/dzone/relic/icon_creation_131.webp",
       "chapters": [
-        "morimens"
+        "morimens",
+        "stars"
       ],
       "tiers": [
-        "silver"
+        "silver",
+        "gold"
       ],
       "variants": [
         {
@@ -6368,6 +6874,78 @@
               "expression": "math.ceil(PlayerGrowth*0.01)",
               "kind": "material",
               "fixedValue": null
+            }
+          ]
+        },
+        {
+          "id": 70739,
+          "name": "나비 표본",
+          "description": "은빛 열쇠를 각성 후 [Arg1] 방어막과 [Arg2] 은열쇠 에너지 획득.",
+          "battleDescription": "은빛 열쇠를 각성 후 [Arg1] 방어막과 [Arg2] 은열쇠 에너지 획득.",
+          "story": "지금까지 그는 누군가에게 깊이 사랑받고 있다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 203,
+          "iconSource": "Icon/Relic/Icon_Creation_131.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.15)",
+              "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "100",
+              "kind": "fixed",
+              "fixedValue": 100
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 70748,
+          "name": "나비 표본+",
+          "description": "은빛 열쇠를 각성 후 [Arg1] 방어막과 [Arg2] 은열쇠 에너지 획득.",
+          "battleDescription": "은빛 열쇠를 각성 후 [Arg1] 방어막과 [Arg2] 은열쇠 에너지 획득.",
+          "story": "지금까지 그는 누군가에게 깊이 사랑받고 있다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 203,
+          "iconSource": "Icon/Relic/Icon_Creation_131.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.30)",
+              "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "200",
+              "kind": "fixed",
+              "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
             }
           ]
         }
@@ -6513,6 +7091,12 @@
               "kind": "fixed",
               "fixedValue": 2
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 1
+            }
           ]
         },
         {
@@ -6548,6 +7132,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
             }
           ]
         }
@@ -7019,6 +7609,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 1
+            }
           ]
         },
         {
@@ -7048,6 +7644,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.8*(1+0.01*PlayerRole.GetStateLayer(71005)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         }
@@ -7114,6 +7716,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 1
+            }
           ]
         },
         {
@@ -7143,6 +7751,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         }
@@ -7203,6 +7817,12 @@
               "kind": "fixed",
               "fixedValue": 10
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 1
+            }
           ]
         },
         {
@@ -7226,6 +7846,12 @@
               "expression": "20",
               "kind": "fixed",
               "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157295,
+              "points": 2
             }
           ]
         }
@@ -7292,6 +7918,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 1
+            }
           ]
         },
         {
@@ -7321,6 +7953,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
             }
           ]
         }
@@ -7400,6 +8038,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 1
+            }
           ]
         },
         {
@@ -7429,6 +8073,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
             }
           ]
         }
@@ -7604,6 +8254,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 1
+            }
           ]
         },
         {
@@ -7634,6 +8290,12 @@
               "kind": "fixed",
               "fixedValue": 200
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
+            }
           ]
         }
       ]
@@ -7646,10 +8308,12 @@
       "iconSource": "Icon/Relic/Icon_Creation_103.png",
       "image": "images/dzone/relic/icon_creation_103.webp",
       "chapters": [
-        "morimens"
+        "morimens",
+        "stars"
       ],
       "tiers": [
-        "gold"
+        "gold",
+        "silver"
       ],
       "variants": [
         {
@@ -7685,6 +8349,78 @@
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_103.png",
           "parameters": []
+        },
+        {
+          "id": 98389,
+          "name": "해와 달의 암호",
+          "description": "전투 시작 시 [Arg1] <ProficientInRealmsIconKeywords:영역 숙련>을 얻습니다. 홀수 턴 시작 시 [Arg2] 장의 카드를 뽑고, 짝수 턴 시작 시 [Arg2] 점의 행동력을 얻습니다.",
+          "battleDescription": "전투 시작 시 [Arg1] <ProficientInRealmsIconKeywords:영역 숙련>을 얻습니다. 홀수 턴 시작 시 [Arg2] 장의 카드를 뽑고, 짝수 턴 시작 시 [Arg2] 점의 행동력을 얻습니다.",
+          "story": "추측해 보세요, 검은색이나 하얀색일까요?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 209,
+          "iconSource": "Icon/Relic/Icon_Creation_103.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 2,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 98382,
+          "name": "일월 루프+",
+          "description": "전투 시작 시 [Arg1] <ProficientInRealmsIconKeywords:영역 숙련>을 얻습니다. 홀수 턴 시작 시 [Arg2] 장의 카드를 뽑고, 짝수 턴 시작 시 [Arg2] 점의 행동력을 얻습니다.",
+          "battleDescription": "전투 시작 시 [Arg1] <ProficientInRealmsIconKeywords:영역 숙련>을 얻습니다. 홀수 턴 시작 시 [Arg2] 장의 카드를 뽑고, 짝수 턴 시작 시 [Arg2] 점의 행동력을 얻습니다.",
+          "story": "추측해 보세요, 검은색이나 하얀색일까요?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 209,
+          "iconSource": "Icon/Relic/Icon_Creation_103.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "100",
+              "kind": "fixed",
+              "fixedValue": 100
+            },
+            {
+              "index": 2,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
+            }
+          ]
         }
       ]
     },
@@ -8004,6 +8740,12 @@
               "kind": "fixed",
               "fixedValue": 500
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 1
+            }
           ]
         },
         {
@@ -8027,6 +8769,12 @@
               "expression": "1000",
               "kind": "fixed",
               "fixedValue": 1000
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
             }
           ]
         }
@@ -8106,6 +8854,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 1
+            }
           ]
         },
         {
@@ -8135,6 +8889,12 @@
               "expression": "math.ceil(PlayerGrowth*0.02)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
             }
           ]
         }
@@ -8214,6 +8974,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 1
+            }
           ]
         },
         {
@@ -8243,6 +9009,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
             }
           ]
         }
@@ -8388,6 +9160,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 1
+            }
           ]
         },
         {
@@ -8417,6 +9195,12 @@
               "expression": "math.ceil(PlayerGrowth*0.0125)*15",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
             }
           ]
         }
@@ -8690,6 +9474,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 1
+            }
           ]
         },
         {
@@ -8719,6 +9509,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         }
@@ -8779,6 +9575,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 1
+            }
           ]
         },
         {
@@ -8802,6 +9604,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157363,
+              "points": 2
             }
           ]
         }
@@ -8869,6 +9677,12 @@
               "expression": "5",
               "kind": "fixed",
               "fixedValue": 5
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         },
@@ -9048,6 +9862,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 1
+            }
           ]
         },
         {
@@ -9071,6 +9891,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
             }
           ]
         }
@@ -9300,6 +10126,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 1
+            }
           ]
         },
         {
@@ -9329,6 +10161,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.06*(1+0.01*PlayerRole.GetStateLayer(71005)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         }
@@ -9447,6 +10285,12 @@
               "kind": "fixed",
               "fixedValue": 30
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
+            }
           ]
         },
         {
@@ -9540,6 +10384,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 1
+            }
           ]
         },
         {
@@ -9563,6 +10413,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.24*(1+0.01*PlayerRole.GetStateLayer(71005)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157360,
+              "points": 2
             }
           ]
         }
@@ -9630,6 +10486,12 @@
               "expression": "1",
               "kind": "fixed",
               "fixedValue": 1
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
             }
           ]
         },
@@ -9731,6 +10593,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 1
+            }
           ]
         },
         {
@@ -9754,6 +10622,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.12*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
             }
           ]
         }
@@ -9820,6 +10694,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 1
+            }
           ]
         },
         {
@@ -9849,6 +10729,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.075*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         }
@@ -9909,6 +10795,12 @@
               "kind": "fixed",
               "fixedValue": 25
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 1
+            }
           ]
         },
         {
@@ -9932,6 +10824,12 @@
               "expression": "50",
               "kind": "fixed",
               "fixedValue": 50
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         }
@@ -9992,6 +10890,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 1
+            }
           ]
         },
         {
@@ -10015,6 +10919,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157366,
+              "points": 2
             }
           ]
         }
@@ -10081,6 +10991,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 1
+            }
           ]
         },
         {
@@ -10110,6 +11026,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
             }
           ]
         }
@@ -10176,6 +11098,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 1
+            }
           ]
         },
         {
@@ -10205,6 +11133,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157361,
+              "points": 2
             }
           ]
         }
@@ -10311,6 +11245,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 1
+            }
           ]
         },
         {
@@ -10340,6 +11280,12 @@
               "expression": "200",
               "kind": "fixed",
               "fixedValue": 200
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157369,
+              "points": 2
             }
           ]
         }
@@ -10424,6 +11370,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 1
+            }
           ]
         },
         {
@@ -10447,6 +11399,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         }
@@ -10514,6 +11472,12 @@
               "kind": "fixed",
               "fixedValue": 60
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 1
+            }
           ]
         },
         {
@@ -10537,6 +11501,12 @@
               "expression": "60",
               "kind": "fixed",
               "fixedValue": 60
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157359,
+              "points": 2
             }
           ]
         }
@@ -10657,6 +11627,12 @@
               "expression": "math.ceil(GetAccountStageGrow()*0.005)",
               "kind": "material-base",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         },
@@ -10876,6 +11852,12 @@
               "kind": "fixed",
               "fixedValue": 25
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 1
+            }
           ]
         },
         {
@@ -10911,6 +11893,12 @@
               "expression": "50",
               "kind": "fixed",
               "fixedValue": 50
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157368,
+              "points": 2
             }
           ]
         }
@@ -10984,6 +11972,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 1
+            }
           ]
         },
         {
@@ -11007,6 +12001,12 @@
               "expression": "math.ceil(PlayerGrowth*0.25)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157357,
+              "points": 2
             }
           ]
         }
@@ -11080,6 +12080,12 @@
               "kind": "spirit",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 1
+            }
           ]
         },
         {
@@ -11103,6 +12109,12 @@
               "expression": "math.ceil(InsightResearchDepth*0.4*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         }
@@ -11276,6 +12288,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 1
+            }
           ]
         },
         {
@@ -11299,6 +12317,12 @@
               "expression": "math.ceil(PlayerGrowth*0.10)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157362,
+              "points": 2
             }
           ]
         }
@@ -11367,6 +12391,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 1
+            }
           ]
         },
         {
@@ -11390,6 +12420,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         }
@@ -11450,6 +12486,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 1
+            }
           ]
         },
         {
@@ -11473,6 +12515,12 @@
               "expression": "math.ceil(PlayerGrowth*0.4)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         }
@@ -11546,6 +12594,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 1
+            }
           ]
         },
         {
@@ -11569,6 +12623,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         }
@@ -11629,6 +12689,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 1
+            }
           ]
         },
         {
@@ -11652,6 +12718,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         }
@@ -11712,6 +12784,12 @@
               "kind": "fixed",
               "fixedValue": 50
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 1
+            }
           ]
         },
         {
@@ -11735,6 +12813,12 @@
               "expression": "100",
               "kind": "fixed",
               "fixedValue": 100
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157356,
+              "points": 2
             }
           ]
         }
@@ -11794,6 +12878,12 @@
               "kind": "fixed",
               "fixedValue": 100
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
+            }
           ]
         }
       ]
@@ -11807,7 +12897,8 @@
       "image": "images/dzone/relic/icon_creation_013.webp",
       "chapters": [
         "morimens",
-        "special"
+        "special",
+        "stars"
       ],
       "tiers": [
         "gold",
@@ -11878,6 +12969,66 @@
               "fixedValue": 20
             }
           ]
+        },
+        {
+          "id": 70743,
+          "name": "황금빛 꿈나라",
+          "description": "매 턴 첫 번째 <DevouredIconKeywords:흡수> 시, 다른 각성체가 [Arg1]만큼의 광기를 획득합니다.",
+          "battleDescription": "매 턴 첫 번째 <DevouredIconKeywords:흡수> 시, 다른 각성체가 [Arg1]만큼의 광기를 획득합니다.",
+          "story": "변화의 날이 바로 당신의 죽음의 날입니다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 252,
+          "iconSource": "Icon/Relic/Icon_Creation_013.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "10",
+              "kind": "fixed",
+              "fixedValue": 10
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 70793,
+          "name": "황금빛 꿈나라+",
+          "description": "매 턴 첫 번째 <DevouredIconKeywords:흡수> 시, 다른 각성체가 [Arg1]만큼의 광기를 획득합니다.",
+          "battleDescription": "매 턴 첫 번째 <DevouredIconKeywords:흡수> 시, 다른 각성체가 [Arg1]만큼의 광기를 획득합니다.",
+          "story": "변화의 날이 바로 당신의 죽음의 날입니다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 252,
+          "iconSource": "Icon/Relic/Icon_Creation_013.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "20",
+              "kind": "fixed",
+              "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
+            }
+          ]
         }
       ]
     },
@@ -11943,6 +13094,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 1
+            }
           ]
         },
         {
@@ -11966,6 +13123,12 @@
               "expression": "math.ceil(PlayerGrowth*0.12)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157365,
+              "points": 2
             }
           ]
         }
@@ -12116,6 +13279,12 @@
               "kind": "material",
               "fixedValue": null
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 1
+            }
           ]
         },
         {
@@ -12139,6 +13308,12 @@
               "expression": "math.ceil(PlayerGrowth*0.10)",
               "kind": "material",
               "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
             }
           ]
         }
@@ -12199,6 +13374,12 @@
               "kind": "fixed",
               "fixedValue": 1
             }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 1
+            }
           ]
         },
         {
@@ -12222,6 +13403,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157358,
+              "points": 2
             }
           ]
         }
@@ -14707,7 +15894,7 @@
     },
     {
       "id": 118561,
-      "name": "경휘",
+      "name": "경찰 배지",
       "story": "천 년이 지나도록 아무도 이해하지 못했다. 혈월 아래 한밤의 숲에서 벌어지는 이야기에 마녀와 선지자가 있는데, 왜 굳이 경찰서장을 뽑는 선거가 필요한지를.",
       "acquisition": "이벤트 「아무도 살아남지 못한 밤」에서 해금 가능",
       "iconSource": "Icon/Relic/Icon_Creation_185.png",
@@ -14721,7 +15908,7 @@
       "variants": [
         {
           "id": 151981,
-          "name": "경휘",
+          "name": "경찰 배지",
           "description": "손패 상한 +1. 전투 시작 시 <DerivativeCardKeywords_164:「가마술」> 1장을 손패에 넣습니다. 턴 시작 시, 손패에 <DerivativeCardKeywords_164:「가마술」>을 보유하고 있다면, 손패의 카드 1장을 소모하여 <DerivativeCardKeywords_164:「가마술」>에 넣을 수 있습니다. 조제 조건을 충족하면 <DerivativeCardKeywords_164:「가마술」>이 <DerivativeCardKeywords_165:「마법 물약」>으로 변합니다.",
           "battleDescription": "손패 상한 +1. 전투 시작 시 <DerivativeCardKeywords_164:「가마술」> 1장을 손패에 넣습니다. 턴 시작 시, 손패에 <DerivativeCardKeywords_164:「가마술」>을 보유하고 있다면, 손패의 카드 1장을 소모하여 <DerivativeCardKeywords_164:「가마술」>에 넣을 수 있습니다. 조제 조건을 충족하면 <DerivativeCardKeywords_164:「가마술」>이 <DerivativeCardKeywords_165:「마법 물약」>으로 변합니다.",
           "story": "천 년이 지나도록 아무도 이해하지 못했다. 혈월 아래 한밤의 숲에서 벌어지는 이야기에 마녀와 선지자가 있는데, 왜 굳이 경찰서장을 뽑는 선거가 필요한지를.",
@@ -14736,7 +15923,8 @@
           "iconSource": "Icon/Relic/Icon_Creation_185.png",
           "parameters": []
         }
-      ]
+      ],
+      "collectionName": "경휘"
     },
     {
       "id": 118589,
@@ -14768,6 +15956,2166 @@
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_184.png",
           "parameters": []
+        }
+      ]
+    },
+    {
+      "id": 156373,
+      "name": "상자 속 세계",
+      "story": "모든 귀항은 한 번도 먼 길을 떠난 적이 없다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_207.png",
+      "image": "images/dzone/relic/icon_creation_207.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156373,
+          "name": "상자 속 세계",
+          "description": "전투 시작 시, 각성체 1기를 선택해 <KingRelicKing:초탈>을 부여합니다. <KingRelicPeasant:심연> 상태인 각성체들이 광기 폭발을 합계 [Arg7]회 발동할 때마다 「<KingRelicUprising:순환>」 1장을 획득합니다(최대 1장 보유).",
+          "battleDescription": "전투 시작 시 각성체 1명을 선택해 <KingRelicKing:초탈>을 부여합니다. <KingRelicPeasant:심연> 상태인 각성체들이 광기 폭발을 합계 [Arg7]회 발동할 때마다 「<KingRelicUprising:순환>」 1장을 획득합니다(최대 1장 보유). <KingRelicPeasantBattle:>",
+          "story": "모든 귀항은 한 번도 먼 길을 떠난 적이 없다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "godking-event",
+          "sourceLabel": "신왕 이벤트",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Orange",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_207.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 2,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 3,
+              "expression": "100",
+              "kind": "fixed",
+              "fixedValue": 100
+            },
+            {
+              "index": 4,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 5,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 6,
+              "expression": "100",
+              "kind": "fixed",
+              "fixedValue": 100
+            },
+            {
+              "index": 7,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156163,
+      "name": "가라앉은 유물",
+      "story": "그것은 본래 해저의 모래 속으로 떨어져서는 안 될 존재였다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_191.png",
+      "image": "images/dzone/relic/icon_creation_191.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156163,
+          "name": "가라앉은 유물",
+          "description": "턴 시작 시, 영구 촉수 1개당 모든 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]중첩을 획득하며, 최대 [Arg2]중첩까지 제공합니다.",
+          "battleDescription": "턴 시작 시, 영구 촉수 1개당 모든 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]중첩을 획득하며, 최대 [Arg2]중첩까지 제공합니다.",
+          "story": "그것은 본래 해저의 모래 속으로 떨어져서는 안 될 존재였다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_191.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "20",
+              "kind": "fixed",
+              "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156198,
+          "name": "가라앉은 유물+",
+          "description": "턴 시작 시, 영구 촉수 1개당 모든 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]중첩을 획득하며, 최대 [Arg2]중첩까지 제공합니다.",
+          "battleDescription": "턴 시작 시, 영구 촉수 1개당 모든 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]중첩을 획득하며, 최대 [Arg2]중첩까지 제공합니다.",
+          "story": "그것은 본래 해저의 모래 속으로 떨어져서는 안 될 존재였다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_191.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "4",
+              "kind": "fixed",
+              "fixedValue": 4
+            },
+            {
+              "index": 2,
+              "expression": "40",
+              "kind": "fixed",
+              "fixedValue": 40
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156189,
+      "name": "촛농",
+      "story": "만약 바다에도 눈물이 있다면, 그것은 무슨 색일까?",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_186.png",
+      "image": "images/dzone/relic/icon_creation_186.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156189,
+          "name": "촛농",
+          "description": "촉수 공격 후마다 <EmbryoFusionIconKeywords:배아 융합> +[Arg1], 턴마다 최대 20회 발동합니다. 노도 충전: 이 효과로 이번 턴에 획득하는 <EmbryoFusionIconKeywords:배아 융합>이 2배가 됩니다. <JieyuchongnengKeywords:영역 충전> 재사용 대기시간의 영향을 받습니다.",
+          "battleDescription": "촉수 공격 후마다 <EmbryoFusionIconKeywords:배아 융합> +[Arg1], 턴마다 최대 20회 발동합니다. 노도 충전: 이 효과로 이번 턴에 획득하는 <EmbryoFusionIconKeywords:배아 융합>이 2배가 됩니다. <JieyuchongnengKeywords:영역 충전> 재사용 대기시간의 영향을 받습니다.",
+          "story": "만약 바다에도 눈물이 있다면, 그것은 무슨 색일까?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_186.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154360)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156197,
+          "name": "촛농+",
+          "description": "촉수 공격 후마다 <EmbryoFusionIconKeywords:배아 융합> +[Arg1], 턴마다 최대 20회 발동합니다. 노도 충전: 이 효과로 이번 턴에 획득하는 <EmbryoFusionIconKeywords:배아 융합>이 2배가 됩니다. <JieyuchongnengKeywords:영역 충전> 재사용 대기시간의 영향을 받습니다.",
+          "battleDescription": "촉수 공격 후마다 <EmbryoFusionIconKeywords:배아 융합> +[Arg1], 턴마다 최대 20회 발동합니다. 노도 충전: 이 효과로 이번 턴에 획득하는 <EmbryoFusionIconKeywords:배아 융합>이 2배가 됩니다. <JieyuchongnengKeywords:영역 충전> 재사용 대기시간의 영향을 받습니다.",
+          "story": "만약 바다에도 눈물이 있다면, 그것은 무슨 색일까?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_186.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "4",
+              "kind": "fixed",
+              "fixedValue": 4
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154360)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156174,
+      "name": "망원경",
+      "story": "「이상하네, 왜 온통 빨간색이지, 아무것도 보이지 않아?」",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_187.png",
+      "image": "images/dzone/relic/icon_creation_187.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156174,
+          "name": "망원경",
+          "description": "<DerivativeCardKeywords_2:「배아」> 생성 시, <EmbryoFusionIconKeywords:배아 융합>을 100포인트 소모할 때마다 <TentacleInjurieIconKeywords:촉수 피해> +[Arg1], 턴마다 최대 6회 발동합니다.",
+          "battleDescription": "<DerivativeCardKeywords_2:「배아」> 생성 시, <EmbryoFusionIconKeywords:배아 융합>을 100포인트 소모할 때마다 <TentacleInjurieIconKeywords:촉수 피해> +[Arg1], 턴마다 최대 6회 발동합니다.",
+          "story": "「이상하네, 왜 온통 빨간색이지, 아무것도 보이지 않아?」",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_187.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.00875)",
+              "kind": "material",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156193,
+          "name": "망원경+",
+          "description": "<DerivativeCardKeywords_2:「배아」> 생성 시, <EmbryoFusionIconKeywords:배아 융합>을 100포인트 소모할 때마다 <TentacleInjurieIconKeywords:촉수 피해> +[Arg1], 턴마다 최대 6회 발동합니다.",
+          "battleDescription": "<DerivativeCardKeywords_2:「배아」> 생성 시, <EmbryoFusionIconKeywords:배아 융합>을 100포인트 소모할 때마다 <TentacleInjurieIconKeywords:촉수 피해> +[Arg1], 턴마다 최대 6회 발동합니다.",
+          "story": "「이상하네, 왜 온통 빨간색이지, 아무것도 보이지 않아?」",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_187.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.0175)",
+              "kind": "material",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156171,
+      "name": "접힌 항로",
+      "story": "스킬라 쪽 루트가 안전한 거야.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_190.png",
+      "image": "images/dzone/relic/icon_creation_190.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156171,
+          "name": "접힌 항로",
+          "description": "<JieyuchongnengKeywords:용광로 충전>: 최대 HP의 1%에 해당하는 진홍빛 용광로를 소모할 때마다 이번 턴 <TentacleInjurieIconKeywords:촉수 피해>가 [Arg1]% 증가하며, 최대 [Arg3]%까지 증가합니다. 「노도」의 효과와 중첩할 수 있습니다.",
+          "battleDescription": "<JieyuchongnengKeywords:용광로 충전> ( [Arg2] / 5 ): 최대 HP의 1%에 해당하는 진홍빛 용광로를 소모할 때마다 이번 턴 <TentacleInjurieIconKeywords:촉수 피해>가 [Arg1]% 증가하며, 최대 [Arg3]%까지 증가합니다. 「노도」의 효과와 중첩할 수 있습니다.",
+          "story": "스킬라 쪽 루트가 안전한 거야.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_190.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
+              "fixedValue": null
+            },
+            {
+              "index": 3,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156194,
+          "name": "접힌 항로+",
+          "description": "<JieyuchongnengKeywords:용광로 충전>: 최대 HP의 1%에 해당하는 진홍빛 용광로를 소모할 때마다 이번 턴 <TentacleInjurieIconKeywords:촉수 피해>가 [Arg1]% 증가하며, 최대 [Arg3]%까지 증가합니다. 「노도」의 효과와 중첩할 수 있습니다.",
+          "battleDescription": "<JieyuchongnengKeywords:용광로 충전> ( [Arg2] / 5 ): 최대 HP의 1%에 해당하는 진홍빛 용광로를 소모할 때마다 이번 턴 <TentacleInjurieIconKeywords:촉수 피해>가 [Arg1]% 증가하며, 최대 [Arg3]%까지 증가합니다. 「노도」의 효과와 중첩할 수 있습니다.",
+          "story": "스킬라 쪽 루트가 안전한 거야.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_190.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "4",
+              "kind": "fixed",
+              "fixedValue": 4
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
+              "fixedValue": null
+            },
+            {
+              "index": 3,
+              "expression": "100",
+              "kind": "fixed",
+              "fixedValue": 100
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156178,
+      "name": "죄악의 제련",
+      "story": "향긋하고, 김이 모락모락.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_192.png",
+      "image": "images/dzone/relic/icon_creation_192.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "cursed"
+      ],
+      "variants": [
+        {
+          "id": 156178,
+          "name": "죄악의 제련",
+          "description": "최대 HP [Arg1]% 증가, 최대 촉수 수량 +[Arg2]. 턴 시작 시, 잃은 HP의 [Arg3]%에 해당하는 진홍빛 용광로를 획득하고 촉수 [Arg4]개를 생성합니다. 최대 산출력 -[Arg5], 턴 시작 시 드로우 수 -[Arg6].",
+          "battleDescription": "최대 HP [Arg1]% 증가, 최대 촉수 수량 +[Arg2]. 턴 시작 시, 잃은 HP의 [Arg3]%에 해당하는 진홍빛 용광로를 획득하고 촉수 [Arg4]개를 생성합니다. 최대 산출력 -[Arg5], 턴 시작 시 드로우 수 -[Arg6].",
+          "story": "향긋하고, 김이 모락모락.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "cursed",
+          "tierLabel": "저주",
+          "quality": "Red",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_192.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "10",
+              "kind": "fixed",
+              "fixedValue": 10
+            },
+            {
+              "index": 2,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            },
+            {
+              "index": 3,
+              "expression": "5",
+              "kind": "fixed",
+              "fixedValue": 5
+            },
+            {
+              "index": 4,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 5,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 6,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156166,
+      "name": "휴대용 신앙",
+      "story": "한 입에 한 번의 신앙, 한 입에 한 가닥의 희망.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_188.png",
+      "image": "images/dzone/relic/icon_creation_188.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156166,
+          "name": "휴대용 신앙",
+          "description": "심해 각성체가 방어막 또는 HP 회복을 발생시킨 후, 혈육 각성체가 이번 턴 발생시키는 방어막과 HP 회복의 기본 효과가 [Arg1]% 증가하며, 최대 [Arg2]%까지 중첩됩니다.",
+          "battleDescription": "심해 각성체가 방어막 또는 HP 회복을 발생시킨 후, 혈육 각성체가 이번 턴 발생시키는 방어막과 HP 회복의 기본 효과가 [Arg1]% 증가하며, 최대 [Arg2]%까지 중첩됩니다.",
+          "story": "한 입에 한 번의 신앙, 한 입에 한 가닥의 희망.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_188.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "5",
+              "kind": "fixed",
+              "fixedValue": 5
+            },
+            {
+              "index": 2,
+              "expression": "25",
+              "kind": "fixed",
+              "fixedValue": 25
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156179,
+          "name": "휴대용 신앙+",
+          "description": "심해 각성체가 방어막 또는 HP 회복을 발생시킨 후, 혈육 각성체가 이번 턴 발생시키는 방어막과 HP 회복의 기본 효과가 [Arg1]% 증가하며, 최대 [Arg2]%까지 중첩됩니다.",
+          "battleDescription": "심해 각성체가 방어막 또는 HP 회복을 발생시킨 후, 혈육 각성체가 이번 턴 발생시키는 방어막과 HP 회복의 기본 효과가 [Arg1]% 증가하며, 최대 [Arg2]%까지 중첩됩니다.",
+          "story": "한 입에 한 번의 신앙, 한 입에 한 가닥의 희망.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_188.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "10",
+              "kind": "fixed",
+              "fixedValue": 10
+            },
+            {
+              "index": 2,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156170,
+      "name": "피의 영광",
+      "story": "산호초는 그것의 시상대다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_189.png",
+      "image": "images/dzone/relic/icon_creation_189.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156170,
+          "name": "피의 영광",
+          "description": "심해 각성체에게 <DerivativeCardKeywords_2:배아>를 직접 사용하면, 대상이 [Arg1]의 광기와 [Arg2]의 <BreedingKeywords1:진홍빛 광열>을 얻고, [Arg3]턴의 재사용 대기시간이 생긴다.",
+          "battleDescription": "심해 각성체에게 <DerivativeCardKeywords_2:배아>를 직접 사용하면, 대상이 [Arg1]의 광기와 [Arg2]의 <BreedingKeywords1:진홍빛 광열>을 얻고, [Arg3]턴의 재사용 대기시간이 생긴다.",
+          "story": "산호초는 그것의 시상대다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_189.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "30",
+              "kind": "fixed",
+              "fixedValue": 30
+            },
+            {
+              "index": 2,
+              "expression": "30",
+              "kind": "fixed",
+              "fixedValue": 30
+            },
+            {
+              "index": 3,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156167,
+          "name": "피의 영광+",
+          "description": "심해 각성체에게 <DerivativeCardKeywords_2:배아>를 직접 사용하면, 대상이 [Arg1]의 광기와 [Arg2]의 <BreedingKeywords1:진홍빛 광열>을 얻고, [Arg3]턴의 재사용 대기시간이 생긴다.",
+          "battleDescription": "심해 각성체에게 <DerivativeCardKeywords_2:배아>를 직접 사용하면, 대상이 [Arg1]의 광기와 [Arg2]의 <BreedingKeywords1:진홍빛 광열>을 얻고, [Arg3]턴의 재사용 대기시간이 생긴다.",
+          "story": "산호초는 그것의 시상대다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 211,
+          "iconSource": "Icon/Relic/Icon_Creation_189.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "60",
+              "kind": "fixed",
+              "fixedValue": 60
+            },
+            {
+              "index": 2,
+              "expression": "60",
+              "kind": "fixed",
+              "fixedValue": 60
+            },
+            {
+              "index": 3,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157367,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156183,
+      "name": "고조되는 합창",
+      "story": "집결을 울리고, 흩어짐을 울리고, 승리를 울리며, 죽음도 울린다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_196.png",
+      "image": "images/dzone/relic/icon_creation_196.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156183,
+          "name": "고조되는 합창",
+          "description": "<SingularityKeywords3:차원 이동> 발동 시, [Arg1]중첩의 <OceanAttack:촉수 집결>을 획득하고, <DimensionalSpaceIconKeywords:초차원 공간>에 배치된 카드에 「[Arg1]중첩의 <OceanAttack:촉수 집결> 획득」 효과를 부여한다.",
+          "battleDescription": "<SingularityKeywords3:차원 이동> 발동 시, [Arg1]중첩의 <OceanAttack:촉수 집결>을 획득하고, <DimensionalSpaceIconKeywords:초차원 공간>에 배치된 카드에 「[Arg1]중첩의 <OceanAttack:촉수 집결> 획득」 효과를 부여한다.",
+          "story": "집결을 울리고, 흩어짐을 울리고, 승리를 울리며, 죽음도 울린다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_196.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156192,
+          "name": "고조되는 합창+",
+          "description": "<SingularityKeywords3:차원 이동> 발동 시, [Arg1]중첩의 <OceanAttack:촉수 집결>을 획득하고, <DimensionalSpaceIconKeywords:초차원 공간>에 배치된 카드에 「[Arg1]중첩의 <OceanAttack:촉수 집결> 획득」 효과를 부여한다.",
+          "battleDescription": "<SingularityKeywords3:차원 이동> 발동 시, [Arg1]중첩의 <OceanAttack:촉수 집결>을 획득하고, <DimensionalSpaceIconKeywords:초차원 공간>에 배치된 카드에 「[Arg1]중첩의 <OceanAttack:촉수 집결> 획득」 효과를 부여한다.",
+          "story": "집결을 울리고, 흩어짐을 울리고, 승리를 울리며, 죽음도 울린다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_196.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "6",
+              "kind": "fixed",
+              "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156165,
+      "name": "유효 시야",
+      "story": "범위를 버리고, 거리를 얻는다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_193.png",
+      "image": "images/dzone/relic/icon_creation_193.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156165,
+          "name": "유효 시야",
+          "description": "1개의 촉수가 공격할 때마다 「시야」 1중첩을 쌓으며, 최대 60중첩까지 쌓인다. 초차원 턴 시작 시 모든 시야를 소모하고, [Arg1]중첩을 소모할 때마다 초차원 공간에서 손으로 들어온 명령 카드가 [Arg2]중첩의 <SingularityKeywords1:특이점 비콘>을 획득한다.",
+          "battleDescription": "1개의 촉수가 공격할 때마다 「시야」 1중첩을 쌓으며, 최대 60중첩까지 쌓인다. 초차원 턴 시작 시 모든 시야를 소모하고, [Arg1]중첩을 소모할 때마다 초차원 공간에서 손으로 들어온 명령 카드가 [Arg2]중첩의 <SingularityKeywords1:특이점 비콘>을 획득한다.",
+          "story": "범위를 버리고, 거리를 얻는다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_193.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156185,
+          "name": "유효 시야+",
+          "description": "1개의 촉수가 공격할 때마다 「시야」 1중첩을 쌓으며, 최대 60중첩까지 쌓인다. 초차원 턴 시작 시 모든 시야를 소모하고, [Arg1]중첩을 소모할 때마다 초차원 공간에서 손으로 들어온 명령 카드가 [Arg2]중첩의 <SingularityKeywords1:특이점 비콘>을 획득한다.",
+          "battleDescription": "1개의 촉수가 공격할 때마다 「시야」 1중첩을 쌓으며, 최대 60중첩까지 쌓인다. 초차원 턴 시작 시 모든 시야를 소모하고, [Arg1]중첩을 소모할 때마다 초차원 공간에서 손으로 들어온 명령 카드가 [Arg2]중첩의 <SingularityKeywords1:특이점 비콘>을 획득한다.",
+          "story": "범위를 버리고, 거리를 얻는다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_193.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 2,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156182,
+      "name": "선량한 광물",
+      "story": "그것의 첫인사. 네가 호흡할 수 있는 마지막 산소 한 모금.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_197.png",
+      "image": "images/dzone/relic/icon_creation_197.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156182,
+          "name": "선량한 광물",
+          "description": "영구 촉수 1개를 생성하거나 촉수 넘침을 1회 발동할 때마다, [Arg1]중첩의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 턴당 최대 3회 발동한다.",
+          "battleDescription": "영구 촉수 1개를 생성하거나 촉수 넘침을 1회 발동할 때마다, [Arg1]중첩의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 턴당 최대 3회 발동한다.",
+          "story": "그것의 첫인사. 네가 호흡할 수 있는 마지막 산소 한 모금.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_197.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156175,
+          "name": "선량한 광물+",
+          "description": "영구 촉수 1개를 생성하거나 촉수 넘침을 1회 발동할 때마다, [Arg1]중첩의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 턴당 최대 3회 발동한다.",
+          "battleDescription": "영구 촉수 1개를 생성하거나 촉수 넘침을 1회 발동할 때마다, [Arg1]중첩의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 턴당 최대 3회 발동한다.",
+          "story": "그것의 첫인사. 네가 호흡할 수 있는 마지막 산소 한 모금.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_197.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "6",
+              "kind": "fixed",
+              "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156169,
+      "name": "변천사",
+      "story": "위와 같은 이유로, 해당 기기에는 경계가 그려지지 않았다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_194.png",
+      "image": "images/dzone/relic/icon_creation_194.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156169,
+          "name": "변천사",
+          "description": "<JieyuchongnengKeywords:소멸 충전>: <TentacleInjurieIconKeywords:촉수 피해> +[Arg1].",
+          "battleDescription": "<JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): <TentacleInjurieIconKeywords:촉수 피해> +[Arg1].",
+          "story": "위와 같은 이유로, 해당 기기에는 경계가 그려지지 않았다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_194.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.08)",
+              "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156190,
+          "name": "변천사+",
+          "description": "<JieyuchongnengKeywords:소멸 충전>: <TentacleInjurieIconKeywords:촉수 피해> +[Arg1].",
+          "battleDescription": "<JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): <TentacleInjurieIconKeywords:촉수 피해> +[Arg1].",
+          "story": "위와 같은 이유로, 해당 기기에는 경계가 그려지지 않았다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_194.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.16)",
+              "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156195,
+      "name": "풍향계",
+      "story": "바람은 어디서 오는가? 바람은 사방에서 온다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_199.png",
+      "image": "images/dzone/relic/icon_creation_199.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "cursed"
+      ],
+      "variants": [
+        {
+          "id": 156195,
+          "name": "풍향계",
+          "description": "최대 촉수 수량 -[Arg1], <DimensionalSpaceIconKeywords:초차원 공간> 최대치 +[Arg2]. 턴 시작 시, [Arg3]중첩의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하고, 촉수 피해 +[Arg4]. 초차원 턴에 진입한 후, 위 턴 시작 효과를 1회 추가로 발동한다.",
+          "battleDescription": "최대 촉수 수량 -[Arg1], <DimensionalSpaceIconKeywords:초차원 공간> 최대치 +[Arg2]. 턴 시작 시, [Arg3]중첩의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하고, 촉수 피해 +[Arg4]. 초차원 턴에 진입한 후, 위 턴 시작 효과를 1회 추가로 발동한다.",
+          "story": "바람은 어디서 오는가? 바람은 사방에서 온다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "cursed",
+          "tierLabel": "저주",
+          "quality": "Red",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_199.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 2,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 3,
+              "expression": "10",
+              "kind": "fixed",
+              "fixedValue": 10
+            },
+            {
+              "index": 4,
+              "expression": "math.ceil(PlayerGrowth*0.0375)",
+              "kind": "material",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156176,
+      "name": "초차원 스펙트럼",
+      "story": "육안으로 보이는 부름.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_198.png",
+      "image": "images/dzone/relic/icon_creation_198.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156176,
+          "name": "초차원 스펙트럼",
+          "description": "심해 각성체가 능동 피해를 입힌 후, 초차원 각성체의 이번 턴 최종 피해가 [Arg1]% 증가하며, 최대 [Arg2]회까지 중첩됩니다.",
+          "battleDescription": "심해 각성체가 능동 피해를 입힌 후, 초차원 각성체의 이번 턴 최종 피해가 [Arg1]% 증가하며, 최대 [Arg2]회까지 중첩됩니다.",
+          "story": "육안으로 보이는 부름.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_198.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "5",
+              "kind": "fixed",
+              "fixedValue": 5
+            },
+            {
+              "index": 2,
+              "expression": "6",
+              "kind": "fixed",
+              "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156173,
+          "name": "초차원 스펙트럼+",
+          "description": "심해 각성체가 능동 피해를 입힌 후, 초차원 각성체의 이번 턴 최종 피해가 [Arg1]% 증가하며, 최대 [Arg2]회까지 중첩됩니다.",
+          "battleDescription": "심해 각성체가 능동 피해를 입힌 후, 초차원 각성체의 이번 턴 최종 피해가 [Arg1]% 증가하며, 최대 [Arg2]회까지 중첩됩니다.",
+          "story": "육안으로 보이는 부름.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_198.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "10",
+              "kind": "fixed",
+              "fixedValue": 10
+            },
+            {
+              "index": 2,
+              "expression": "6",
+              "kind": "fixed",
+              "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156180,
+      "name": "객실 크로노미터",
+      "story": "누가 감히 그것을 거스르겠는가?",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_195.png",
+      "image": "images/dzone/relic/icon_creation_195.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156180,
+          "name": "객실 크로노미터",
+          "description": "매 턴 처음 3회 초차원 각성체의 명령 카드를 사용한 후, 손패에 있는 모든 심해 각성체의 명령 카드에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 추가하며, <SingularityKeywords3:차원 이동>이 발동되면 획득하는 <SingularityKeywords1:특이점 비콘>이 3배가 됩니다.",
+          "battleDescription": "매 턴 처음 3회 초차원 각성체의 명령 카드를 사용한 후, 손패에 있는 모든 심해 각성체의 명령 카드에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 추가하며, <SingularityKeywords3:차원 이동>이 발동되면 획득하는 <SingularityKeywords1:특이점 비콘>이 3배가 됩니다.",
+          "story": "누가 감히 그것을 거스르겠는가?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_195.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156181,
+          "name": "객실 크로노미터+",
+          "description": "매 턴 처음 3회 초차원 각성체의 명령 카드를 사용한 후, 손패에 있는 모든 심해 각성체의 명령 카드에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 추가하며, <SingularityKeywords3:차원 이동>이 발동되면 획득하는 <SingularityKeywords1:특이점 비콘>이 3배가 됩니다.",
+          "battleDescription": "매 턴 처음 3회 초차원 각성체의 명령 카드를 사용한 후, 손패에 있는 모든 심해 각성체의 명령 카드에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 추가하며, <SingularityKeywords3:차원 이동>이 발동되면 획득하는 <SingularityKeywords1:특이점 비콘>이 3배가 됩니다.",
+          "story": "누가 감히 그것을 거스르겠는가?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 212,
+          "iconSource": "Icon/Relic/Icon_Creation_195.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "6",
+              "kind": "fixed",
+              "fixedValue": 6
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157355,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156162,
+      "name": "개화의 시간",
+      "story": "불릿 타임의 다음 초.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_201.png",
+      "image": "images/dzone/relic/icon_creation_201.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156162,
+          "name": "개화의 시간",
+          "description": "배아를 소모한 후, 대상 각성체가 [Arg1]개의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 중복 발동 시 중첩되지 않습니다.",
+          "battleDescription": "배아를 소모한 후, 대상 각성체가 [Arg1]개의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 중복 발동 시 중첩되지 않습니다.",
+          "story": "불릿 타임의 다음 초.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_201.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "8",
+              "kind": "fixed",
+              "fixedValue": 8
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156187,
+          "name": "개화의 시간+",
+          "description": "배아를 소모한 후, 대상 각성체가 [Arg1]개의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 중복 발동 시 중첩되지 않습니다.",
+          "battleDescription": "배아를 소모한 후, 대상 각성체가 [Arg1]개의 임시 <SingularityKeywords2:특이점 프리즘>을 획득하며, 중복 발동 시 중첩되지 않습니다.",
+          "story": "불릿 타임의 다음 초.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_201.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "16",
+              "kind": "fixed",
+              "fixedValue": 16
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156164,
+      "name": "사고의 왕복선",
+      "story": "잘라 봐도 왜 여전히 찾을 수 없지? 이미 떠난 걸까?",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_204.png",
+      "image": "images/dzone/relic/icon_creation_204.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156164,
+          "name": "사고의 왕복선",
+          "description": "<JieyuchongnengKeywords:용광로 충전>: <DimensionalSpaceIconKeywords:초차원 공간> 가장 왼쪽의 카드를 제거하여, 다음으로 사용하는 명령 카드가 <SingularityKeywords3:차원 이동>을 발동하도록 하며, 해당 카드와 임시 복사본에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 부여합니다.",
+          "battleDescription": "<JieyuchongnengKeywords:용광로 충전> ( [Arg2] / 5 ): <DimensionalSpaceIconKeywords:초차원 공간> 가장 왼쪽의 카드를 제거하여, 다음으로 사용하는 명령 카드가 <SingularityKeywords3:차원 이동>을 발동하도록 하며, 해당 카드와 임시 복사본에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 부여합니다.",
+          "story": "잘라 봐도 왜 여전히 찾을 수 없지? 이미 떠난 걸까?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_204.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "20",
+              "kind": "fixed",
+              "fixedValue": 20
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156161,
+          "name": "사고의 왕복선+",
+          "description": "<JieyuchongnengKeywords:용광로 충전>: <DimensionalSpaceIconKeywords:초차원 공간> 가장 왼쪽의 카드를 제거하여, 다음으로 사용하는 명령 카드가 <SingularityKeywords3:차원 이동>을 발동하도록 하며, 해당 카드와 임시 복사본에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 부여합니다.",
+          "battleDescription": "<JieyuchongnengKeywords:용광로 충전> ( [Arg2] / 5 ): <DimensionalSpaceIconKeywords:초차원 공간> 가장 왼쪽의 카드를 제거하여, 다음으로 사용하는 명령 카드가 <SingularityKeywords3:차원 이동>을 발동하도록 하며, 해당 카드와 임시 복사본에 [Arg1]중첩의 <SingularityKeywords1:특이점 비콘>을 부여합니다.",
+          "story": "잘라 봐도 왜 여전히 찾을 수 없지? 이미 떠난 걸까?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_204.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "40",
+              "kind": "fixed",
+              "fixedValue": 40
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156168,
+      "name": "교차한 가위",
+      "story": "탯줄은 끊을 수 있어도, 혈육은 끊을 수 없다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_202.png",
+      "image": "images/dzone/relic/icon_creation_202.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156168,
+          "name": "교차한 가위",
+          "description": "명령 카드가 <DimensionalSpaceIconKeywords:초차원 공간>에 진입한 후, 해당 카드가 속한 각성체가 [Arg1]중첩의 <BreedingKeywords1:진홍빛 광열>을 획득하며, 매 턴 최대 2회까지 적용됩니다.",
+          "battleDescription": "명령 카드가 <DimensionalSpaceIconKeywords:초차원 공간>에 진입한 후, 해당 카드가 속한 각성체가 [Arg1]중첩의 <BreedingKeywords1:진홍빛 광열>을 획득하며, 매 턴 최대 2회까지 적용됩니다.",
+          "story": "탯줄은 끊을 수 있어도, 혈육은 끊을 수 없다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_202.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "25",
+              "kind": "fixed",
+              "fixedValue": 25
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156160,
+          "name": "교차한 가위+",
+          "description": "명령 카드가 <DimensionalSpaceIconKeywords:초차원 공간>에 진입한 후, 해당 카드가 속한 각성체가 [Arg1]중첩의 <BreedingKeywords1:진홍빛 광열>을 획득하며, 매 턴 최대 2회까지 적용됩니다.",
+          "battleDescription": "명령 카드가 <DimensionalSpaceIconKeywords:초차원 공간>에 진입한 후, 해당 카드가 속한 각성체가 [Arg1]중첩의 <BreedingKeywords1:진홍빛 광열>을 획득하며, 매 턴 최대 2회까지 적용됩니다.",
+          "story": "탯줄은 끊을 수 있어도, 혈육은 끊을 수 없다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_202.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156184,
+      "name": "오랜 친구",
+      "story": "쪽쪽쪽, 너니?",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_205.png",
+      "image": "images/dzone/relic/icon_creation_205.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156184,
+          "name": "오랜 친구",
+          "description": "턴 시작 시, <EmbryoFusionIconKeywords:배아 융합> +[Arg1]. 초차원 턴에 진입한 후, 광기 폭발을 1회 시전할 때마다 <NothingnessIconKeywords:허무>를 지닌 <DerivativeCardKeywords_2:배아> 1장을 생성하며, 최대 3회까지 발동됩니다.",
+          "battleDescription": "턴 시작 시, <EmbryoFusionIconKeywords:배아 융합> +[Arg1]. 초차원 턴에 진입한 후, 광기 폭발을 1회 시전할 때마다 <NothingnessIconKeywords:허무>를 지닌 <DerivativeCardKeywords_2:배아> 1장을 생성하며, 최대 3회까지 발동됩니다.",
+          "story": "쪽쪽쪽, 너니?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_205.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "15",
+              "kind": "fixed",
+              "fixedValue": 15
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156186,
+          "name": "오랜 친구+",
+          "description": "턴 시작 시, <EmbryoFusionIconKeywords:배아 융합> +[Arg1]. 초차원 턴에 진입한 후, 광기 폭발을 1회 시전할 때마다 <NothingnessIconKeywords:허무>를 지닌 <DerivativeCardKeywords_10:성결의 자식> 1장을 생성하며, 최대 3회까지 발동됩니다.",
+          "battleDescription": "턴 시작 시, <EmbryoFusionIconKeywords:배아 융합> +[Arg1]. 초차원 턴에 진입한 후, 광기 폭발을 1회 시전할 때마다 <NothingnessIconKeywords:허무>를 지닌 <DerivativeCardKeywords_10:성결의 자식> 1장을 생성하며, 최대 3회까지 발동됩니다.",
+          "story": "쪽쪽쪽, 너니?",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_205.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "30",
+              "kind": "fixed",
+              "fixedValue": 30
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156188,
+      "name": "이안 부인",
+      "story": "탁월한 힘, 조작 미숙이 부른 비극.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_206.png",
+      "image": "images/dzone/relic/icon_creation_206.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "cursed"
+      ],
+      "variants": [
+        {
+          "id": 156188,
+          "name": "이안 부인",
+          "description": "<JieyuchongnengKeywords:용광로 충전>: <DimensionalSpaceIconKeywords:초차원 공간>의 각 각성체 명령 카드에서 각각 무작위로 [Arg1]장을 선택해 기본 복제를 획득하지만, 증상 카드 [Arg2]장을 드로우 덱에 셔플한다. <JieyuchongnengKeywords:소멸 충전>: 진홍빛 용광로의 [Arg3]%에 해당하는 HP를 회복하지만, 증상 카드 [Arg4]장을 버린 카드 더미에 셔플한다.",
+          "battleDescription": "<JieyuchongnengKeywords:용광로 충전> ( [Arg5] / 5 ): <DimensionalSpaceIconKeywords:초차원 공간>의 각 각성체 명령 카드에서 각각 무작위로 [Arg1]장을 선택해 기본 복제를 획득하지만, 증상 카드 [Arg2]장을 드로우 덱에 셔플한다. <JieyuchongnengKeywords:소멸 충전> ( [Arg6] / 5 ): 진홍빛 용광로의 [Arg3]%에 해당하는 HP를 회복하지만, 증상 카드 [Arg4]장을 버린 카드 더미에 셔플한다.",
+          "story": "탁월한 힘, 조작 미숙이 부른 비극.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "cursed",
+          "tierLabel": "저주",
+          "quality": "Red",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_206.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 2,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 3,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 4,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 5,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
+              "fixedValue": null
+            },
+            {
+              "index": 6,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156177,
+      "name": "새잡이거미",
+      "story": "영양 공급원의 형태는 중요하지 않다.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_200.png",
+      "image": "images/dzone/relic/icon_creation_200.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156177,
+          "name": "새잡이거미",
+          "description": "혈육 각성체가 광기 폭발을 사용한 후, 초차원 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]을 획득하며, 이번 광기 폭발이 포식 효과를 발동시켰다면 효과가 2배가 된다.",
+          "battleDescription": "혈육 각성체가 광기 폭발을 사용한 후, 초차원 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]을 획득하며, 이번 광기 폭발이 포식 효과를 발동시켰다면 효과가 2배가 된다.",
+          "story": "영양 공급원의 형태는 중요하지 않다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_200.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "10",
+              "kind": "fixed",
+              "fixedValue": 10
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156191,
+          "name": "새잡이거미+",
+          "description": "혈육 각성체가 광기 폭발을 사용한 후, 초차원 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]을 획득하며, 이번 광기 폭발이 포식 효과를 발동시켰다면 효과가 2배가 된다.",
+          "battleDescription": "혈육 각성체가 광기 폭발을 사용한 후, 초차원 각성체가 <BreedingKeywords1:진홍빛 광열> [Arg1]을 획득하며, 이번 광기 폭발이 포식 효과를 발동시켰다면 효과가 2배가 된다.",
+          "story": "영양 공급원의 형태는 중요하지 않다.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_200.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "20",
+              "kind": "fixed",
+              "fixedValue": 20
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156196,
+      "name": "인과관계",
+      "story": "전염병이 먼저 있었고 의사가 나중에 생긴 거야. 의사가 먼저 있고 전염병이 생긴 게 아니라고.\n너희 구제 불능의 멍청이들아.",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_203.png",
+      "image": "images/dzone/relic/icon_creation_203.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "silver",
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 156196,
+          "name": "인과관계",
+          "description": "초차원 각성체의 명령 카드가 <SingularityKeywords3:차원 이동>을 발동한 후, 이번 턴에 혈육 각성체가 사용하는 다음 1장의 명령 카드가 [Arg1]회 추가로 적용되며, [Arg2]턴의 재사용 대기시간을 가진다.",
+          "battleDescription": "초차원 각성체의 명령 카드가 <SingularityKeywords3:차원 이동>을 발동한 후, 이번 턴에 혈육 각성체가 사용하는 다음 1장의 명령 카드가 [Arg1]회 추가로 적용되며, [Arg2]턴의 재사용 대기시간을 가진다.",
+          "story": "전염병이 먼저 있었고 의사가 나중에 생긴 거야. 의사가 먼저 있고 전염병이 생긴 게 아니라고.\n너희 구제 불능의 멍청이들아.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "silver",
+          "tierLabel": "백은",
+          "quality": "White",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_203.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 2,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": 156172,
+          "name": "인과관계+",
+          "description": "초차원 각성체의 명령 카드가 <SingularityKeywords3:차원 이동>을 발동한 후, 이번 턴에 혈육 각성체가 사용하는 다음 1장의 명령 카드가 [Arg1]회 추가로 적용되며, [Arg2]턴의 재사용 대기시간을 가진다.",
+          "battleDescription": "초차원 각성체의 명령 카드가 <SingularityKeywords3:차원 이동>을 발동한 후, 이번 턴에 혈육 각성체가 사용하는 다음 1장의 명령 카드가 [Arg1]회 추가로 적용되며, [Arg2]턴의 재사용 대기시간을 가진다.",
+          "story": "전염병이 먼저 있었고 의사가 나중에 생긴 거야. 의사가 먼저 있고 전염병이 생긴 게 아니라고.\n너희 구제 불능의 멍청이들아.",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 213,
+          "iconSource": "Icon/Relic/Icon_Creation_203.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "3",
+              "kind": "fixed",
+              "fixedValue": 3
+            }
+          ],
+          "setBonuses": [
+            {
+              "setId": 157364,
+              "points": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 158778,
+      "name": "작은 「N」의 @4 카메라",
+      "story": "큰일 났다! 카메라가 완전히 고장 났어! 어? 어떻게 아직 작동하지? 잠깐! 이 제한이 도대체 뭐야?!",
+      "acquisition": "",
+      "iconSource": "Icon/Relic/Icon_Creation_125.png",
+      "image": "images/dzone/relic/icon_creation_125.webp",
+      "chapters": [
+        "stars"
+      ],
+      "tiers": [
+        "gold"
+      ],
+      "variants": [
+        {
+          "id": 158778,
+          "name": "작은 「N」의 @4 카메라",
+          "description": "<OrangeQuality:황금 조화>: 「행동력 조화」로 얻는 행동력 증가 효과는 최대 1점이며, 피해 증폭 1%마다 영식 연구 효과가 1% 증가합니다.\n<OrangeQuality:차원의 선물>: 탐험 시작 시 무작위 차원 영상 유물 1개를 획득하고, 최대 손패 수가 2 증가합니다.\n<OrangeQuality:축복 의식>: 1단계와 2단계 보스를 처치했을 때의 보상이 무작위 축복받은 유물 3개 중 1개 선택으로 변경됩니다.\n<OrangeQuality:새해의 기연>: 탐험 시작 시 「축복 · 비취의 각인」을 획득합니다. 「재의 유적」과 이벤트에서 검은 인장 획득량이 3배가 되며, 「시계추」 유물이 등장할 수 있습니다.\n<RedQuality:긴 여정의 피로>: 전투 중 모든 HP 회복 효과가 50% 감소합니다. 「빛바랜 유골」에서 「매장」을 선택하면 최대 HP의 25％를 회복하도록 변경됩니다.\n<RedQuality:기절의 징조>: 전투 시작 시 모든 각성체의 현재 광기와 은열쇠 에너지가 50% 감소합니다.\n<RedQuality:영원한 밤의 회랑>: 탐험 시작 시 모든 각성체의 광기 최대치와 은열쇠 에너지 상한이 50% 증가합니다.\n<RedQuality:길 잃은 어둠의 그림자>: 「재의 유적」에서 백은 유물, 유물 업그레이드, 갱신 가격이 두 배가 됩니다.",
+          "battleDescription": "<OrangeQuality:황금 조화>: 「행동력 조화」로 얻는 행동력 증가 효과는 최대 1점이며, 피해 증폭 1%마다 영식 연구 효과가 1% 증가합니다.\n<OrangeQuality:차원의 선물>: 탐험 시작 시 무작위 차원 영상 유물 1개를 획득하고, 최대 손패 수가 2 증가합니다.\n<OrangeQuality:축복 의식>: 1단계와 2단계 보스를 처치했을 때의 보상이 무작위 축복받은 유물 3개 중 1개 선택으로 변경됩니다.\n<OrangeQuality:새해의 기연>: 탐험 시작 시 「축복 · 비취의 각인」을 획득합니다. 「재의 유적」과 이벤트에서 검은 인장 획득량이 3배가 되며, 「시계추」 유물이 등장할 수 있습니다.\n<RedQuality:긴 여정의 피로>: 전투 중 모든 HP 회복 효과가 50% 감소합니다. 「빛바랜 유골」에서 「매장」을 선택하면 최대 HP의 25％를 회복하도록 변경됩니다.\n<RedQuality:기절의 징조>: 전투 시작 시 모든 각성체의 현재 광기와 은열쇠 에너지가 50% 감소합니다.\n<RedQuality:영원한 밤의 회랑>: 탐험 시작 시 모든 각성체의 광기 최대치와 은열쇠 에너지 상한이 50% 증가합니다.\n<RedQuality:길 잃은 어둠의 그림자>: 「재의 유적」에서 백은 유물, 유물 업그레이드, 갱신 가격이 두 배가 됩니다.",
+          "story": "큰일 났다! 카메라가 완전히 고장 났어! 어? 어떻게 아직 작동하지? 잠깐! 이 제한이 도대체 뭐야?!",
+          "chapter": "stars",
+          "chapterLabel": "성신편",
+          "source": "train",
+          "sourceLabel": "열차",
+          "tier": "gold",
+          "tierLabel": "황금",
+          "quality": "Forged",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_125.png",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 2,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 3,
+              "expression": "50",
+              "kind": "fixed",
+              "fixedValue": 50
+            },
+            {
+              "index": 4,
+              "expression": "1",
+              "kind": "fixed",
+              "fixedValue": 1
+            },
+            {
+              "index": 5,
+              "expression": "2",
+              "kind": "fixed",
+              "fixedValue": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": 157295,
+      "name": "원초",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156255,
+          "description": "손패 상한 +1, 턴 시작 시 33% 확률로 「영감」 1장을 손패에 넣습니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156252,
+          "description": "손패 상한 +3, 턴 시작 시 「영감」 1장을 손패에 넣습니다."
+        }
+      ]
+    },
+    {
+      "id": 157355,
+      "name": "합류",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156244,
+          "description": "영역 숙련 +100."
+        },
+        {
+          "points": 6,
+          "stateId": 156242,
+          "description": "영역 숙련 +300."
+        }
+      ]
+    },
+    {
+      "id": 157356,
+      "name": "초차원",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156250,
+          "description": "초차원 턴에 진입한 후 다음 1장의 명령 카드가 추가 1회 발동합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156251,
+          "description": "초차원 턴에 진입한 후 다음 3장의 명령 카드가 추가 1회 발동합니다."
+        }
+      ]
+    },
+    {
+      "id": 157357,
+      "name": "피의 제사",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156256,
+          "description": "턴 시작 후 광기가 가장 낮은 각성체가 광기 15포인트를 획득합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156241,
+          "description": "턴 시작 후 광기가 가장 낮은 각성체가 광기 50포인트를 획득합니다."
+        }
+      ]
+    },
+    {
+      "id": 157358,
+      "name": "심해",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156230,
+          "description": "모든 각성체가 주는 촉수 피해가 10% 증가하고, 턴 시작 시 촉수 집결 2중첩을 획득합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156229,
+          "description": "모든 각성체가 주는 촉수 피해가 30% 증가하고, 턴 시작 시 촉수 집결 6중첩을 획득합니다."
+        }
+      ]
+    },
+    {
+      "id": 157359,
+      "name": "처형",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156247,
+          "description": "턴 시작 시 [Arg1]점의 힘을 획득합니다.",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.03125)",
+              "kind": "material",
+              "fixedValue": null
+            }
+          ]
+        },
+        {
+          "points": 6,
+          "stateId": 156236,
+          "description": "턴 시작 시 [Arg1]점의 힘을 획득합니다.",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.09375)",
+              "kind": "material",
+              "fixedValue": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 157360,
+      "name": "부식",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156245,
+          "description": "모든 각성체와 유물이 유발하는 고정 중독이 10% 증가하며, 능동 피해와 고정 피해의 2%에 해당하는 중독을 부여할 수 있습니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156231,
+          "description": "모든 각성체와 유물이 유발하는 고정 중독이 30% 증가하며, 능동 피해와 고정 피해의 6%에 해당하는 중독을 부여할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": 157361,
+      "name": "잠재력",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156225,
+          "description": "매 전투에서 처음으로 은열쇠 각성을 사용한 후 「은열쇠의 새벽빛」 1장을 패에 넣습니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156257,
+          "description": "매 전투에서 처음 3회 은열쇠 각성을 사용한 후 「은열쇠의 새벽빛」 1장을 패에 넣습니다."
+        }
+      ]
+    },
+    {
+      "id": 157362,
+      "name": "지배자",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156224,
+          "description": "피해 증폭 +35%."
+        },
+        {
+          "points": 6,
+          "stateId": 156237,
+          "description": "피해 증폭 +100%."
+        }
+      ]
+    },
+    {
+      "id": 157363,
+      "name": "사멸",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156233,
+          "description": "모든 각성체가 주는 최종 피해가 10% 증가합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156221,
+          "description": "모든 각성체가 주는 최종 피해가 30% 증가합니다."
+        }
+      ]
+    },
+    {
+      "id": 157364,
+      "name": "블렌드",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156234,
+          "description": "영역 숙련 +100."
+        },
+        {
+          "points": 6,
+          "stateId": 156235,
+          "description": "영역 숙련 +300."
+        }
+      ]
+    },
+    {
+      "id": 157365,
+      "name": "혈육",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156254,
+          "description": "매 턴 처음 2회 「포식」 발동 시 배아 융합의 15%를 반환합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156243,
+          "description": "매 턴 처음 2회 「포식」 발동 시 배아 융합의 50%를 반환합니다."
+        }
+      ]
+    },
+    {
+      "id": 157366,
+      "name": "무명",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156249,
+          "description": "매 턴 첫 번째 열쇠 지령은 33% 확률로 추가 1회 발동합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156258,
+          "description": "매 턴 첫 번째 열쇠 지령이 추가 1회 발동합니다."
+        }
+      ]
+    },
+    {
+      "id": 157367,
+      "name": "범람",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156248,
+          "description": "영역 숙련 +100."
+        },
+        {
+          "points": 6,
+          "stateId": 156238,
+          "description": "영역 숙련 +300."
+        }
+      ]
+    },
+    {
+      "id": 157368,
+      "name": "통찰",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156239,
+          "description": "모든 각성체와 유물이 유발하는 고정 반격이 10% 증가하며, 능동 피해와 고정 피해의 1%에 해당하는 반격을 획득할 수 있습니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156228,
+          "description": "모든 각성체와 유물이 유발하는 고정 반격이 30% 증가하며, 가한 능동 피해와 고정 피해의 3%에 해당하는 반격을 획득할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": 157369,
+      "name": "통솔",
+      "effects": [
+        {
+          "points": 3,
+          "stateId": 156232,
+          "description": "매 전투에서 처음 「영지 각성」 시 해당 각성체가 이번 턴의 다음 광기 폭발에서 승급을 획득합니다."
+        },
+        {
+          "points": 6,
+          "stateId": 156227,
+          "description": "매 전투에서 처음 3회 「영지 각성」 시 해당 각성체가 이번 턴의 다음 광기 폭발에서 승급을 획득합니다."
         }
       ]
     }

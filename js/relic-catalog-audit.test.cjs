@@ -8,9 +8,9 @@ const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/relic_catalog.j
 const variants = new Map(catalog.relics.flatMap(relic => relic.variants).map(variant => [variant.id, variant]));
 
 test('유물 도감은 일반 도감과 픽맨 변형의 안정 ID를 중복 없이 보존한다', () => {
-    assert.equal(catalog.relics.length, 184);
-    assert.equal(catalog.relics.flatMap(relic => relic.variants).length, 491);
-    assert.equal(variants.size, 491);
+    assert.equal(catalog.relics.length, 207);
+    assert.equal(catalog.relics.flatMap(relic => relic.variants).length, 538);
+    assert.equal(variants.size, 538);
     for (const relic of catalog.relics) {
         assert.ok(relic.variants.length > 0, relic.name);
         assert.ok(fs.existsSync(path.join(root, relic.image)), relic.image);

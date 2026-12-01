@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>유물 정보</title>
-    <meta name="description" content="인게임 전시관의 유물을 검색하고 망각편·성신편 및 일반·황금·저주 변형별 효과와 실제 수치를 확인합니다.">
+    <meta name="description" content="망각편·성신편 유물과 변형별 효과를 검색하고, 유물 세트의 3점·6점 효과와 구성 유물을 확인합니다.">
     <script src="config/config.js?v=design-system-20260831-10"></script>
     <script>
         CONFIG.VERSION = 'v1.1.14-relic-args-20260928';
-        CONFIG.ASSET_REVISION = 'equipment-audit-20261105';
+        CONFIG.ASSET_REVISION = 'relic-inline-set-20261201';
         loadCSS('css/common.css');
         loadCSS('css/components.css');
         loadCSS('css/character-effects.css');
@@ -24,8 +24,13 @@
     <nav aria-label="탐색"><a href="index.html" class="back-link">⬅ 뒤로가기</a></nav>
     <section class="info-shell info-shell--dark relic-shell">
         <header class="info-header relic-hero">
-            <div><h1>유물 정보</h1><p>유물을 챕터/등급 별로 확인할 수 있습니다.</p></div>
+            <h1>유물 정보</h1>
         </header>
+        <div id="relic-view-tabs" class="relic-view-tabs" role="tablist" aria-label="유물 정보 메뉴">
+            <button id="relic-list-tab" type="button" role="tab" aria-selected="true" aria-controls="relic-list-panel">유물 목록</button>
+            <button id="relic-sets-tab" type="button" role="tab" aria-selected="false" aria-controls="relic-sets-panel" tabindex="-1">세트 효과</button>
+        </div>
+        <div id="relic-list-panel" role="tabpanel" aria-labelledby="relic-list-tab">
         <section class="relic-toolbar" aria-label="유물 검색 및 계산 설정">
             <div class="relic-toolbar-controls">
                 <label class="relic-search-control"><span>유물 검색</span><input id="relic-search" type="search" placeholder="이름 또는 효과 검색" autocomplete="off"></label>
@@ -46,8 +51,28 @@
                 </div>
             </div>
         </section>
-        <p id="relic-result-summary" class="relic-result-summary" aria-live="polite"></p>
+        <div class="relic-result-bar">
+            <p id="relic-result-summary" class="relic-result-summary" aria-live="polite"></p>
+            <label id="relic-list-set-controls" class="relic-list-set-label" for="relic-list-set-filter" hidden>
+                <span>세트</span>
+                <select id="relic-list-set-filter"></select>
+            </label>
+        </div>
         <div id="relic-list" class="relic-catalog"><div class="relic-loading">유물 데이터를 불러오는 중입니다.</div></div>
+        </div>
+        <section id="relic-sets-panel" role="tabpanel" aria-labelledby="relic-sets-tab" hidden>
+            <div class="relic-sets-layout">
+                <label class="relic-set-select" for="relic-set-select">
+                    <span>세트 선택</span>
+                    <select id="relic-set-select"></select>
+                </label>
+                <fieldset class="relic-set-index">
+                    <legend>세트 선택</legend>
+                    <div id="relic-set-options"></div>
+                </fieldset>
+                <div id="relic-set-content"></div>
+            </div>
+        </section>
     </section>
 </main>
 <dialog id="relic-detail-dialog" class="relic-detail-dialog" aria-labelledby="relic-dialog-title">
@@ -56,7 +81,6 @@
         <header class="relic-dialog-header">
             <div id="relic-dialog-image" class="relic-dialog-image" aria-hidden="true"></div>
             <div class="relic-dialog-heading">
-                <p class="relic-dialog-eyebrow">유물 상세 정보</p>
                 <h2 id="relic-dialog-title"></h2>
                 <p id="relic-dialog-variant-label" class="relic-dialog-variant-label"></p>
             </div>
@@ -69,6 +93,10 @@
             <section class="relic-dialog-section" aria-labelledby="relic-dialog-effect-heading">
                 <h3 id="relic-dialog-effect-heading">효과</h3>
                 <p id="relic-dialog-effect" class="catalog-relic-effect"></p>
+            </section>
+            <section id="relic-dialog-sets" class="relic-dialog-section" aria-labelledby="relic-dialog-sets-heading" hidden>
+                <h3 id="relic-dialog-sets-heading">세트 효과</h3>
+                <div id="relic-dialog-set-list"></div>
             </section>
         </div>
         <button id="relic-dialog-equip" class="primary-action" type="button" hidden>장착</button>
