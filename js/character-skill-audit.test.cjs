@@ -25,7 +25,8 @@ test('전체 각성체의 기본·변환 스킬은 안정 ID를 가지며 초한
         assert.equal(over(id).sourceId, burst.sourceId, id);
         count += ids.length;
     }
-    assert.equal(count, 382); // six roots each and four transformed commands
+    assert.equal(count, 380); // Liz's two Slot_Extend commands belong to derivedCards.
+    assert.deepEqual(data.liz.derivedCards.map(row => row.sourceId), [4824, 4367]);
 });
 
 test('전체 스킬·초한·파생 카드의 돌파 0~15와 1~6레벨에 미치환 수치가 없다', () => {

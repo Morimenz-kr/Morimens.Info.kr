@@ -813,11 +813,17 @@
 
     function renderDimensionalImage(item, characterName) {
         if (!item) return renderEmpty('등록된 차원영상 정보가 없습니다.');
-
+        const levels = item.researchLevels || [];
+        const selectedLevel = window.ResearchDepth?.selectedLevel() || 81;
+        const selected = levels.find(row => row.level === selectedLevel);
         return `
-            <article class="character-dimensional-card">
+            <article class="character-dimensional-card"${levels.length ? ` data-research-levels="${escapeHtml(JSON.stringify(levels))}"` : ''}>
                 <h3>${escapeHtml(item.name || `차원 영상: ${characterName}`)}</h3>
-                <div class="character-effect-rich-text">${renderRichText(sanitizeDisplayedEffect(item.effect))}</div>
+                ${levels.length ? `<div class="character-stat-controls character-dimensional-research">
+                    <label class="character-stat-heading">금기 학식 등급 <output>${selectedLevel}</output></label>
+                    <input class="character-stat-range character-dimension-research-level" type="range" min="1" max="100" step="1" value="${selectedLevel}" style="--range-fill:${(selectedLevel - 1) / 99 * 100}%" aria-label="차원영상 금기 학식 등급">
+                </div>` : ''}
+                <div class="character-effect-rich-text">${renderRichText(sanitizeDisplayedEffect(selected?.description || item.effect))}</div>
             </article>
         `;
     }
@@ -1125,6 +1131,18 @@
         });
 
         container.addEventListener('input', event => {
+            if (event.target.matches('.character-dimension-research-level')) {
+                const card = event.target.closest('[data-research-levels]');
+                const level = Number(event.target.value);
+                const row = JSON.parse(card.dataset.researchLevels).find(row => row.level === level);
+                if (!row) return;
+                window.ResearchDepth?.selectLevel(level);
+                event.target.style.setProperty('--range-fill', `${(level - 1) / 99 * 100}%`);
+                card.querySelector('output').value = String(level);
+                card.querySelector('.character-effect-rich-text').innerHTML = renderRichText(sanitizeDisplayedEffect(row.description));
+                updateStatScaling(container);
+                return;
+            }
             if (!event.target.matches('.character-stat-level') || !event.target.validity.valid) return;
             const context = statContexts.get(container);
             if (!context) return;

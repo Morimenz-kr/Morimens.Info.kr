@@ -19,11 +19,12 @@ test('연구 깊이 계산기가 루비 브로치 수치를 실제 식으로 계
     await context.window.ResearchDepth.load();
     const depth = context.window.ResearchDepth.depthAt(81);
     assert.equal(context.window.ResearchDepth.evaluate('math.ceil(PlayerGrowth*0.03)', depth), 33);
-    assert.equal(context.window.ResearchDepth.evaluate('math.ceil(InsightResearchDepth*0.06)', depth), 236);
+    assert.equal(depth.spiritRate, 640.334);
+    assert.equal(context.window.ResearchDepth.evaluate('math.ceil(InsightResearchDepth*0.06)', depth), 413);
     assert.equal(context.window.ResearchDepth.evaluate('math.ceil(20*(1+0.01*PlayerRole.GetStateLayer(71005)))', depth, {
         'PlayerRole.GetStateLayer(71005)': 0
     }), 20);
-    assert.equal(context.window.ResearchDepth.evaluate('math.ceil(50*SpiritResearchDepthMultiplier)', depth), 183);
+    assert.equal(context.window.ResearchDepth.evaluate('math.ceil(50*SpiritResearchDepthMultiplier)', depth), 321);
 });
 
 test('금기 학식 등급 입력은 편집 중 빈 값을 허용하고 입력 완료 시에만 범위를 보정한다', () => {

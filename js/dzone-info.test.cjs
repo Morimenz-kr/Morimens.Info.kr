@@ -422,10 +422,10 @@ test('안전 출구+ 반격은 선택 등급에 맞는 올림 수치만 표시�
     const context = await relicDisplayContext();
     const archive = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/dzone_season67.json'), 'utf8'));
     const relic = archive.waves.flatMap(wave => wave.initialRelics).find(item => item.id === 98378);
-    for (const [level, expected] of [[1, 5], [40, 36], [81, 236], [100, 309]]) {
+    for (const [level, expected] of [[1, 5], [40, 36], [81, 413], [100, 1032]]) {
         context.researchLevel = level;
         const text = context.relicDescriptionMarkup(relic);
-        assert.ok(text.includes(`${expected} 반격`), text);
+        assert.ok(text.includes(`${expected.toLocaleString('ko-KR')} 반격`), text);
         assert.doesNotMatch(text, /기본 수치|증가 효과|전투 중/);
         assert.doesNotMatch(text, /연구 깊이|확인되지|\[Arg/);
     }
@@ -454,7 +454,8 @@ test('73기 의식용 단검은 최대 HP와 영식 보정을 비율로 표시�
     for (const depth of levels) {
         context.researchLevel = depth.level;
         const text = context.relicDescriptionMarkup(relic);
-        assert.ok(text.includes(`최대 HP의 ${depth.spiritRate / 2}%만큼`), text);
+        const rate = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 }).format(depth.spiritRate / 2);
+        assert.ok(text.includes(`최대 HP의 ${rate}%만큼`), text);
         assert.match(text, /반격 보너스를 200%/);
         assert.match(text, /각 적마다 매 턴 최대 1번/);
         assert.doesNotMatch(text, /확인되지|\[Arg|%pt|SpiritResearchDepthMultiplier/);
@@ -1119,7 +1120,7 @@ test('현재 융재의 상태 기믹은 전체 각성체 데이터에서 확인�
     assert.match(characterEffects.alva.skills.find(skill => skill.name === '임전 태세').effect, /모든 각성체의 봉인 상태를 해제/);
     assert.match(characterEffects.sanga.skills.find(skill => skill.name === '폐쇄적 창작').effect, /자신의 손상 상태를 해제/);
     assert.match(characterEffects.tinct.skills.find(skill => skill.name === '진혼곡').effect, /자신의 손상, 허약, 취약 상태를 해제/);
-    assert.match(characterEffects.helot.skills.find(skill => skill.name === '절망 속의 생존').effect, /자신의 허약 과 임시 힘 감소 상태를 해제/);
+    assert.match(characterEffects.helot.skills.find(skill => skill.name === '절망 속의 생존').effect, /자신의 허약 및 비영구 힘 감소 상태를 해제/);
     assert.match(characterEffects.faros.skills.find(skill => skill.name === '잃어버린 고대의 도시').effect, /자신의 취약 상태를 해제/);
 
     assert.match(source, /손상: \['sanga', 'faint', 'winkle', 'erica', 'tinct', 'ogier'\]/);

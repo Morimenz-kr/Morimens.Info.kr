@@ -598,6 +598,12 @@
 .character-stat-control {
     min-inline-size: 0;
 }
+.character-dimensional-research {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    max-inline-size: none;
+}
 .character-stat-control--level {
     display: grid;
     flex: 1 1 6.75rem;

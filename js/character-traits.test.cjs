@@ -35,7 +35,7 @@ test('비비안 영역 설명은 서약 오지에와 같은 툴팁을 사용한�
     }
     const { container } = renderTraits(effects.vivian.traits);
     assert.match(container.innerHTML, /aria-label="광기의 징조 특성 레벨 선택"/);
-    assert.match(container.innerHTML, /aria-label="영혼 단련 특성 레벨 선택"/);
+    assert.match(container.innerHTML, /aria-label="영혼 적성 특성 레벨 선택"/);
     assert.doesNotMatch(container.innerHTML, /character-trait-details|<details/);
     assert.match(container.innerHTML, /data-keyword="원초·혼돈"/);
     assert.doesNotMatch(container.innerHTML, /<details[^>]*\bopen\b/);

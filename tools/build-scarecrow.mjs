@@ -46,7 +46,7 @@ for(const contract of data.covenant_list) {
  contract.clientSuitId = contractMap[contract.english_name];
  if(!contract.clientSuitId) throw new Error('Missing stable contract ID: '+contract.english_name);
 }
-for (const w of data.wheel_list) w.clientItemId = wheelMap[w.english_name] ?? null;
+for (const w of data.wheel_list) w.clientItemId = wheelMap[w.english_name] ?? w.clientItemId ?? null;
 for (const k of data.silverkey_list) Object.assign(k, keyMap[k.english_name] || {});
 const catalog = await json('scarecrow/runtime/catalog.json');
 const live = await json('scarecrow/runtime/live-data.json');
