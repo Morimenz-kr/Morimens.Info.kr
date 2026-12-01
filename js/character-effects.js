@@ -813,12 +813,17 @@
 
     function renderDimensionalImage(item, characterName) {
         if (!item) return renderEmpty('등록된 차원영상 정보가 없습니다.');
+        const iconName = /^Icon\/Relic\/(Icon_Creation_Unique_[a-z0-9]+)\.png$/i.exec(item.sourceIcon || '')?.[1];
+        const image = item.image || (iconName && `images/client_art/dimension/${iconName.toLowerCase()}.webp`);
         const levels = item.researchLevels || [];
         const selectedLevel = window.ResearchDepth?.selectedLevel() || 81;
         const selected = levels.find(row => row.level === selectedLevel);
         return `
             <article class="character-dimensional-card"${levels.length ? ` data-research-levels="${escapeHtml(JSON.stringify(levels))}"` : ''}>
-                <h3>${escapeHtml(item.name || `차원 영상: ${characterName}`)}</h3>
+                <div class="character-dimensional-heading">
+                    ${image ? `<img src="${escapeHtml(image)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : ''}
+                    <h3>${escapeHtml(item.name || `차원 영상: ${characterName}`)}</h3>
+                </div>
                 ${levels.length ? `<div class="character-stat-controls character-dimensional-research">
                     <label class="character-stat-heading">금기 학식 등급 <output>${selectedLevel}</output></label>
                     <input class="character-stat-range character-dimension-research-level" type="range" min="1" max="100" step="1" value="${selectedLevel}" style="--range-fill:${(selectedLevel - 1) / 99 * 100}%" aria-label="차원영상 금기 학식 등급">

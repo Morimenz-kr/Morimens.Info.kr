@@ -2175,5 +2175,27 @@
       "formulas": []
     },
     "linkedToSiteCharacter": true
+  },
+  {
+    "characterId": "vivian",
+    "characterName": "비비안",
+    "clientAwakenerId": 151844,
+    "clientRelicId": 152481,
+    "name": "차원 영상 · 비비안",
+    "effect": "턴 시작 시 비비안이 광기를 15 획득합니다. <LianyaoKeywords:마법 물약 조제> 횟수 상한이 3에서 5로 증가합니다. 전투 시작 시 <LianyaoKeywords:마법 물약 조제>를 1회 진행하고 <DerivativeCardKeywords_166:마법 물약 가마솥>의 카운트다운을 -3 합니다.",
+    "rawEffect": "턴 시작 시 비비안이 광기를 [Arg1] 획득합니다. <LianyaoKeywords:마법 물약 조제> 횟수 상한이 3에서 5로 증가합니다. 전투 시작 시 <LianyaoKeywords:마법 물약 조제>를 1회 진행하고 <DerivativeCardKeywords_166:마법 물약 가마솥>의 카운트다운을 -3 합니다.",
+    "parameters": {
+      "1": 15
+    },
+    "sourceIcon": "Icon/Relic/Icon_Creation_Unique_C20.png",
+    "chapter": "StageChapterStarsCameRight",
+    "researchDependencies": {
+      "material": false,
+      "spirit": false,
+      "vitalIndirect": false,
+      "formulas": []
+    },
+    "linkedToSiteCharacter": true,
+    "sourceResourceVersion": 24
   }
 ]

@@ -314,6 +314,20 @@
     border-left: 4px solid #8878d8;
 }
 
+.character-dimensional-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block-end: 10px;
+}
+
+.character-dimensional-heading img {
+    inline-size: min(64px, 25%);
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
 .character-trait-level {
     background: rgba(85, 183, 166, 0.14);
     color: #72d1c0;
@@ -324,6 +338,12 @@
     margin: 0 0 10px;
     color: #fff;
     font-size: 1.1rem;
+}
+
+.character-dimensional-heading h3 {
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
 }
 
 .character-trait-card p,
