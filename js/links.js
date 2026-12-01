@@ -295,6 +295,12 @@ function appendWheelMainStatSection(container, mainStat, grade) {
     const statValue = document.createElement('b');
     statValue.className = 'dictionary-wheel-stat-value';
     statValue.textContent = levels[0].value;
+    hero.append(statName, statValue);
+    if (grade === 'N') {
+        section.append(title, hero);
+        container.appendChild(section);
+        return;
+    }
 
     const preview = document.createElement('div');
     preview.className = 'dictionary-enhancement-preview';
@@ -351,7 +357,6 @@ function appendWheelMainStatSection(container, mainStat, grade) {
     }
     table.appendChild(tbody);
     tableWrap.appendChild(table);
-    hero.append(statName, statValue);
     details.append(summary, note, tableWrap);
     section.append(title, hero, preview, details);
     container.appendChild(section);
@@ -852,7 +857,7 @@ function renderDictionaryFilters(data, category, onFilterChange) {
     ]));
     const isMyeongryun = category === 'myeongryun';
     const isSilverKey = category === 'silverkey';
-    const gradeOrder = ['SSR', '상시 SSR', '한정 SSR', 'SR', 'R'];
+    const gradeOrder = ['SSR', '상시 SSR', '한정 SSR', 'SR', 'R', 'N'];
     const grades = uniqueSortedValues([...metaByItem.values()].flatMap(meta => [meta.grade, meta.releaseGrade]))
         .sort((left, right) => gradeOrder.indexOf(left) - gradeOrder.indexOf(right));
     const optionFieldHtml = isMyeongryun ? `
@@ -1535,7 +1540,7 @@ function findWheelsByRecommendedStat(stat) {
     return [...uniqueWheels.values()]
         .filter(wheel => normalizeDictionaryFilterValue(wheel.main_stat, 'mainStat') === normalized)
         .sort((left, right) => {
-            const gradeOrder = { SSR: 0, SR: 1, R: 2 };
+            const gradeOrder = { SSR: 0, SR: 1, R: 2, N: 3 };
             const gradeDiff = (gradeOrder[left.grade] ?? 9) - (gradeOrder[right.grade] ?? 9);
             return gradeDiff || String(left.korean_name || '').localeCompare(String(right.korean_name || ''), 'ko');
         });

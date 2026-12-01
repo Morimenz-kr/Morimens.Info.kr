@@ -13,7 +13,7 @@
 <script src="config/firebase-client.js" defer></script><script src="js/account-store.js" defer></script>
 <script type="module" src="js/account-ui.mjs?v=account-ui-hidden-20261123"></script>
 <script src="js/character-identity.js" defer></script><script src="js/search_utils.js" defer></script>
-<script src="js/summon-classification.js" defer></script><script src="js/roster-share-image.js?v=20261108-owned-share" defer></script><script src="js/roster-model.js" defer></script><script src="js/roster-preview.js?v=20261115-shared-toast" defer></script>
+<script src="js/summon-classification.js" defer></script><script src="js/roster-share-image.js?v=20261108-owned-share" defer></script><script src="js/roster-model.js" defer></script><script src="js/roster-preview.js?v=20261201-wheel-catalog" defer></script>
 <script src="js/roster-onboarding.js?v=20261108-owned-share" defer></script>
 </head>
 <body class="roster-app classic-roster" data-roster-only><div class="bg-image"></div><div class="classic-overlay"></div>
@@ -48,7 +48,7 @@
                         <option value="assault">공격형</option>
                         <option value="warden">방어형</option>
                         <option value="chorus">보조형</option>
-                    </select></div><div class="segmented" id="wheel-filters" hidden aria-label="명륜 등급"><button data-grade="all" aria-pressed="true">전체</button><button data-grade="SSR" aria-pressed="false">SSR</button><button data-grade="SR" aria-pressed="false">SR</button><button data-grade="R" aria-pressed="false">R</button></div></div>
+                    </select></div><div class="segmented" id="wheel-filters" hidden aria-label="명륜 등급"><button data-grade="all" aria-pressed="true">전체</button><button data-grade="SSR" aria-pressed="false">SSR</button><button data-grade="SR" aria-pressed="false">SR</button><button data-grade="R" aria-pressed="false">R</button><button data-grade="N" aria-pressed="false">N</button></div></div>
 <div class="classic-tools"><button id="bulk-toggle" aria-haspopup="dialog">일괄 편집</button><button id="presets-button">프리셋 관리</button><div class="classic-bulk"><button id="register-visible">전체 선택</button><button id="unregister-visible">전체 해제</button></div><span id="save-state" hidden></span><div class="inventory-extra-filters"><label>보유 여부 <select id="owned-filter"><option value="all">전체</option><option value="owned">보유</option><option value="missing">미보유</option></select></label><label>정렬 <select id="sort"><option value="default">기본 순서</option><option value="name">이름순</option><option value="potency">돌파 높은 순</option></select></label></div></div>
 <div class="list-meta"><p id="result-count"></p><span id="selection-tools" hidden><button id="select-visible">검색 결과를 편집 대상으로</button><button id="select-owned">목록의 보유 전체 선택</button><button id="clear-selected">선택 해제</button></span></div>
 <div id="inventory-grid" class="character-grid"></div>

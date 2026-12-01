@@ -288,7 +288,7 @@
     "owner_character_ids": [],
     "clientItemId": 156744,
     "image_path": "images/client_art/wheel/wheel_a_shore_unreached.webp",
-    "image_thumb": "images/client_art/wheel/wheel_a_shore_unreached-thumb.webp",
+    "image_thumb": "images/client_art/wheel_thumb/wheel_a_shore_unreached.webp",
     "clientStateId": 157305,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_ZL09.png",
     "sourceThumb": "Icon/Weapon_Small/Weapon_Small_ZL09.png",
@@ -745,7 +745,7 @@
     "owner_character_ids": [],
     "clientItemId": 155077,
     "image_path": "images/client_art/wheel/wheel_next_rainy_day.webp",
-    "image_thumb": "images/client_art/wheel/wheel_next_rainy_day-thumb.webp",
+    "image_thumb": "images/client_art/wheel_thumb/wheel_next_rainy_day.webp",
     "clientStateId": 155215,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_JP13.png",
     "sourceThumb": "Icon/Weapon_Small/Weapon_Small_JP13.png",
@@ -5632,6 +5632,42 @@
         "description": "팀 유일: 탐색 중 시야 +1, 맵의 시야가 전부 열린 후 검은 인장 30개를 획득한다. 보스 전투 시작 시, 모든 적에게 1턴 허약과 취약을 부여한다. [성신편] 스테이지에서는 효과가 \"장비자의 차원 영상 유물 등장 확률이 100%로 증가\"로 변경된다."
       }
     ],
+    "sourceResourceVersion": 29
+  },
+  {
+    "grade": "N",
+    "korean_name": "아직 보내지 않은 꽃",
+    "english_name": "wheel_unsent_flowers",
+    "optimized_for": [],
+    "recommended_character_ids": [],
+    "owner_character_ids": [],
+    "clientItemId": 73582,
+    "image_path": "images/client_art/wheel/wheel_unsent_flowers.webp",
+    "image_thumb": "images/client_art/wheel_thumb/wheel_unsent_flowers.webp",
+    "clientStateId": 74910,
+    "sourceIcon": "Icon/Weapon_Full/Weapon_Full_N01.png",
+    "sourceThumb": "Icon/Weapon_Small/Weapon_Small_N01.png",
+    "main_stat": "은열쇠 충전 5.4",
+    "description": "장착한 각성체가 각성체 「라모나」일 경우, 스테이지 완료 시 획득하는 동조율이 50% 증가한다.",
+    "rawDescription": "장착한 각성체가 각성체 「라모나」일 경우, 스테이지 완료 시 획득하는 동조율이 <WeaponEffect_Num:[StateArg1]%> 증가한다.",
+    "sourceResourceVersion": 29
+  },
+  {
+    "grade": "N",
+    "korean_name": "진창을 밟고 있는 장미",
+    "english_name": "wheel_rose_through_the_mud",
+    "optimized_for": [],
+    "recommended_character_ids": [],
+    "owner_character_ids": [],
+    "clientItemId": 129628,
+    "image_path": "images/client_art/wheel/wheel_rose_through_the_mud.webp",
+    "image_thumb": "images/client_art/wheel_thumb/wheel_rose_through_the_mud.webp",
+    "clientStateId": 129650,
+    "sourceIcon": "Icon/Weapon_Full/Weapon_Full_N02.png",
+    "sourceThumb": "Icon/Weapon_Small/Weapon_Small_N02.png",
+    "main_stat": "은열쇠 충전 5.4",
+    "description": "장착한 각성체가 각성체 「순행·라모나」일 경우, 스테이지 완료 시 다른 각성체들이 획득하는 동조율이 50% 증가하지만, 자신은 동조율을 획득하지 않는다.",
+    "rawDescription": "장착한 각성체가 각성체 「순행·라모나」일 경우, 스테이지 완료 시 다른 각성체들이 획득하는 동조율이 <WeaponEffect_Num:[StateArg1]%> 증가하지만, 자신은 동조율을 획득하지 않는다.",
     "sourceResourceVersion": 29
   }
 ]

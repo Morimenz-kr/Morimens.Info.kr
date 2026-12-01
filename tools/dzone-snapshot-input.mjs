@@ -10,7 +10,7 @@ export function wheelIdentities(wheels, extra, index, runtime, items) {
         if (!Number.isSafeInteger(wheel.clientItemId)) continue;
         const item = items[wheel.clientItemId];
         assert.equal(item?.SubType, 'Weapon', `Missing client weapon ${wheel.clientItemId}`);
-        assert.equal(({ Orange: 'SSR', Purple: 'SR', Blue: 'R' })[item.Quality], wheel.grade,
+        assert.equal(({ Orange: 'SSR', Purple: 'SR', Blue: 'R', White: 'N' })[item.Quality], wheel.grade,
             `Client weapon rarity mismatch ${wheel.clientItemId}`);
         assert.ok(!result.has(wheel.clientItemId) || result.get(wheel.clientItemId) === wheel.english_name,
             `Conflicting client weapon identity ${wheel.clientItemId}`);

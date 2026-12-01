@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const M = window.RosterModel, $ = id => document.getElementById(id);
-const DATA_REVISION = 'res18-growth-6e8b876';
+const DATA_REVISION = 'res29-20261201-wheel-catalog';
 const SHARE_SCOPE_KEY = 'morimens_roster_share_scope_v1';
 const shareScope = value => ['all','characters','wheels'].includes(value) ? value : 'all';
 const builtinPresets = [{id:'defaults',name:'기본값'},{id:'cards',name:'카드만 최대'},{id:'talents',name:'특성만 최대'},{id:'growth',name:'전체 최대 (돌파 포함)'}];
@@ -11,6 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const state = {account:M.empty(),chars:[],wheels:[],growth:{},tab:'characters',view:'cards',owned:'all',bulk:false,selected:new Set(),editIds:[],lastFocus:null,group:'all',role:'all',grade:'all',groups:{},limitedIds:[]};
 const entry = id => M.characterDefaults(state.account.characters[id],state.limitedIds.includes(id));
 const wheel = id => state.account.wheels[id] || {owned:false,potency:0};
+const supportsWheelPotency = w => w.grade !== 'N';
 const char = id => state.chars.find(c=>c.id===id);
 function notice(message,type='') {
     window.MorimensToast.show(message,{type});
@@ -27,7 +28,7 @@ async function load() {
     try {
         const fetchJSON = async path => {const response=await fetch(`${path}?v=${DATA_REVISION}`,{cache:'no-cache'});if(!response.ok)throw Error(path);return response.json();};
         const [chars,wheels,growth,groups] = await Promise.all([fetchJSON('data/character_manifest.json'),fetchJSON('data/wheel_list.json'),fetchJSON('data/character_growth.json'),fetchJSON('data/gachatype.json')]);
-        state.chars=chars;state.wheels=wheels.filter(w=>['SSR','SR','R'].includes(w.grade));state.growth=growth.characters;state.groups=groups;state.classification=window.SummonClassification.create(groups);state.limitedIds=[...new Set([...(groups.forgotten||[]),...(groups.celestial||[])])];state.identity=window.CharacterIdentity.create(chars);
+        state.chars=chars;state.wheels=wheels.filter(w=>['SSR','SR','R','N'].includes(w.grade));state.growth=growth.characters;state.groups=groups;state.classification=window.SummonClassification.create(groups);state.limitedIds=[...new Set([...(groups.forgotten||[]),...(groups.celestial||[])])];state.identity=window.CharacterIdentity.create(chars);
         try { const saved=window.MorimensAccountStore?window.MorimensAccountStore.store.read('roster'):JSON.parse(localStorage.getItem(M.KEY)||'null');state.account=saved?M.validate(saved,chars.map(c=>c.id),state.wheels.map(w=>w.english_name),state.growth).account:window.MorimensAccountStore?M.empty():M.migrate(JSON.parse(localStorage.getItem(M.LEGACY)||'null')); }
         catch { notice('저장값을 읽지 못했습니다. 원본은 유지했으며 빈 보유 현황으로 열었습니다.'); }
         state.account=M.normalizeDefaults(state.account,state.limitedIds);
@@ -75,7 +76,7 @@ function characterCard(c) {
       ${e.owned?`<button type="button" class="compact-level" data-edit="${esc(c.id)}" data-edit-level aria-label="${esc(c.name)} 레벨 ${e.level??1} 성장 편집">Lv.${e.level??'—'}</button>${stepper(c.id,e.potency??0)}<button class="growth-entry compact-growth" data-edit="${esc(c.id)}" aria-label="${esc(c.name)} 성장 편집. ${esc(skillLabel)}. ${esc(talentLabel)}"><span class="growth-icon-row"><img src="images/growth/UI_Comon_Icon_AwakerSkill.png" alt="" aria-hidden="true" width="14" height="14"><span class="growth-values compact-skills" title="${esc(skillLabel)}" aria-label="${esc(skillLabel)}">${numbers(skills,true)}</span></span><span class="growth-icon-row"><img src="images/growth/UI_Common_Icon_AwakerTalent.png" alt="" aria-hidden="true" width="14" height="14"><span class="growth-values compact-talents" title="${esc(talentLabel)}" aria-label="${esc(talentLabel)}">${numbers(talents)}</span></span></button>`:''}
     </article>`;
 }
-function wheelCard(w) {const e=wheel(w.english_name);return `<article class="character-card wheel-card ${e.owned?'selected':'not-owned'} ${state.bulk&&state.selected.has(w.english_name)?'is-selected':''}"><button class="compact-select" data-toggle-wheel="${esc(w.english_name)}" aria-pressed="${state.bulk?state.selected.has(w.english_name):e.owned}" aria-label="${esc(w.korean_name)} ${state.bulk?'편집 대상':'보유'} 선택"><span class="check-mark" aria-hidden="true">✓</span><img src="${esc(w.image_path.replace('/wheel/','/wheel_thumb/'))}" alt="" width="100" height="108" loading="lazy"><span class="inventory-card-name">${esc(w.korean_name)}</span></button>${e.owned?stepper(w.english_name,e.potency??0,'wheel'):''}</article>`;}
+function wheelCard(w) {const e=wheel(w.english_name);return `<article class="character-card wheel-card ${e.owned?'selected':'not-owned'} ${state.bulk&&state.selected.has(w.english_name)?'is-selected':''}"><button class="compact-select" data-toggle-wheel="${esc(w.english_name)}" aria-pressed="${state.bulk?state.selected.has(w.english_name):e.owned}" aria-label="${esc(w.korean_name)} ${state.bulk?'편집 대상':'보유'} 선택"><span class="check-mark" aria-hidden="true">✓</span><img src="${esc(w.image_path.replace('/wheel/','/wheel_thumb/'))}" alt="" width="100" height="108" loading="lazy"><span class="inventory-card-name">${esc(w.korean_name)}</span></button>${e.owned&&supportsWheelPotency(w)?stepper(w.english_name,e.potency??0,'wheel'):''}</article>`;}
 function render() {
     const focus=document.activeElement;const focusData=['toggleCard','toggleWheel','step'].find(key=>focus?.dataset?.[key]);
     const owned=state.chars.filter(c=>entry(c.id).owned),complete=owned.filter(c=>M.complete(entry(c.id),state.growth[c.id]));
@@ -101,7 +102,8 @@ function render() {
     $('bulk-edit').textContent=state.tab==='wheels'?'돌파 설정':'성장값 적용';
     const visible=new Set(rows.map(c=>state.tab==='wheels'?c.english_name:c.id));const hidden=[...state.selected].filter(id=>!visible.has(id)).length;
     $('hidden-selection').textContent=hidden?`현재 목록 밖 ${hidden}${unit} 포함`:'';
-    ['bulk-edit','bulk-register','bulk-unregister'].forEach(id=>$(id).disabled=!state.selected.size);
+    ['bulk-register','bulk-unregister'].forEach(id=>$(id).disabled=!state.selected.size);
+    $('bulk-edit').disabled=state.tab==='wheels' ? !state.wheels.some(w=>supportsWheelPotency(w)&&state.selected.has(w.english_name)) : !state.selected.size;
     if(focusData&&!focus.isConnected){const attr='data-'+focusData.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());document.querySelector('['+attr+'="'+CSS.escape(focus.dataset[focusData])+'"]'+(focusData==='step'?'[data-delta="'+focus.dataset.delta+'"]':''))?.focus();}
 }
 function bind() {
@@ -201,6 +203,9 @@ function openEditor(ids,bulk=false) {
     const isWheel=state.tab==='wheels';$('editor-form').dataset.kind=isWheel?'wheel':'character';
     $('editor').setAttribute('aria-label',isWheel?'명륜 돌파 편집':'성장 정보 편집');
     if(isWheel){
+        ids=ids.filter(id=>state.wheels.some(w=>w.english_name===id&&supportsWheelPotency(w)));
+        if(!ids.length){render();return;}
+        state.editIds=ids;
         const e=wheel(ids[0]);
         $('editor-title').innerHTML=`<h2>${bulk?`${ids.length}개 명륜 편집`:esc(state.wheels.find(w=>w.english_name===ids[0]).korean_name)}</h2>`;
         $('editor-body').innerHTML=`<div class="editor-options"><label class="check-line"><input type="checkbox" id="editor-owned" ${!bulk&&e.owned?'checked':''}> ${bulk?'선택한 명륜을 보유 등록':'보유 명륜'}</label></div><section class="editor-section"><div class="field-grid">${inputField('potency','돌파',15,e.potency??0,0,bulk)}</div></section><p id="patch-summary" class="import-summary" role="status" aria-live="polite" hidden></p>`;
