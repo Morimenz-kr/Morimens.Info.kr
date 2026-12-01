@@ -595,6 +595,48 @@ document.addEventListener('click', event => {
     hideTooltip(true);
 });
 
+function renderClientRecommendation(settings) {
+    if (!Array.isArray(settings)) return null;
+    const recommendation = settings.find(record => record.settings_source === 'client-res29');
+    if (!recommendation) return null;
+
+    const panel = document.createElement('details');
+    panel.className = 'site-disclosure character-client-recommendation';
+    const title = document.createElement('summary');
+    title.textContent = recommendation.settingName;
+    const list = document.createElement('dl');
+
+    for (const [label, category, option, lookup] of [
+        ['SSR 명륜', 'myeongryun', recommendation.myeongryun_ssr, window.wheelMap],
+        ['SR 명륜', 'myeongryun', recommendation.myeongryun_sr, window.wheelMap],
+        ['비밀계약', 'covenant', recommendation.covenant, window.covMap]
+    ]) {
+        const term = document.createElement('dt');
+        term.textContent = label;
+        const choices = document.createElement('dd');
+
+        for (const id of [option.main_id, ...option.substitutes]) {
+            const item = lookup[id];
+            if (!item) continue;
+            const link = document.createElement('a');
+            link.href = 'links.html?' + new URLSearchParams({ category, id });
+            link.textContent = item.korean_name;
+            choices.append(link);
+        }
+        if (choices.childElementCount) list.append(term, choices);
+    }
+    const stats = recommendation.myeongryun?.recommended_stats || [];
+    if (stats.length) {
+        const term = document.createElement('dt');
+        term.textContent = '명륜 주옵션';
+        const values = document.createElement('dd');
+        values.textContent = stats.join(', ');
+        list.append(term, values);
+    }
+    panel.append(title, list);
+    return panel;
+}
+
 function getDictionaryFilterMeta(item, category) {
     const tags = (item.tags || item.optimized_for || [])
         .map(tag => String(tag || '').trim())
@@ -606,14 +648,17 @@ function getDictionaryFilterMeta(item, category) {
             .filter(tag => !isExcludedDictionaryEffect(tag, category))
             .map(tag => normalizeDictionaryFilterValue(tag, 'effect'))
             .filter(Boolean);
+    const relatedNames = category === 'silverkey' && window.characterIdentity
+        ? [...new Set([...(item.owner_character_ids || []), ...(item.related_character_ids || [])])]
+            .map(id => window.characterIdentity.byId.get(id))
+            .filter(Boolean)
+            .map(character => window.characterIdentity.searchText(character))
+        : [];
+    const names = [item.korean_name, ...(item.name_aliases || []), item.english_name, ...relatedNames];
     return {
-        nameText: [
-            item.korean_name,
-            item.english_name
-        ].filter(Boolean).join(' ').toLowerCase(),
+        nameText: names.filter(Boolean).join(' ').toLowerCase(),
         text: [
-            item.korean_name,
-            item.english_name,
+            ...names,
             item.description,
             item.set_effect_3,
             item.set_effect_6,
@@ -1110,6 +1155,7 @@ const initializeLinksPage = async () => {
         wheelList.forEach(w => {
             window.wheelMap[w.english_name] = w;
             window.wheelMap[w.korean_name] = w;
+            for (const alias of w.name_aliases || []) window.wheelMap[alias] ??= w;
         });
         window.covMap = {};
         covList.forEach(c => {
@@ -1158,6 +1204,8 @@ const initializeLinksPage = async () => {
                     pending: charData.pending_data?.includes('growth'),
                     baseStats: characterEffectsDB[charId]?.baseStats
                 });
+                const recommendation = renderClientRecommendation(settingsDB[charId]);
+                if (recommendation) document.getElementById('character-effects-root').after(recommendation);
             }
             const gridContainer = document.getElementById('dictionary-grid');
             const filterPanel = document.getElementById('dictionary-filter-panel');

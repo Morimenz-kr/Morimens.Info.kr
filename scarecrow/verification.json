@@ -71,5 +71,63 @@
       "key_GOgier",
       "key_vivian"
     ]
+  },
+  "res29": {
+    "date": "2026-12-01",
+    "client": "Z1G_2026_11_OB res29/build12",
+    "engine": "08fbc2acf080fb6a685be3d531ec068d1bbc8535b4ef662486136b3da9c8d596",
+    "formulaRegression": {
+      "suites": 22,
+      "cases": 123814
+    },
+    "calculatorRegression": {
+      "passed": 29,
+      "failed": 0
+    },
+    "newCalculatorCases": [
+      "strike",
+      "defend",
+      "ultimate",
+      "awakening",
+      "inscription",
+      "decree",
+      "sync-1796000399",
+      "sync-1796000400",
+      "sync-1799629200",
+      "gear-156744",
+      "gear-155077",
+      "gear-153747",
+      "gear-153745",
+      "gear-73582",
+      "gear-129628",
+      "suit-156484",
+      "suit-156485",
+      "suit-156486",
+      "keeper-152378"
+    ],
+    "browser": {
+      "viewports": [
+        320,
+        390,
+        768,
+        1024,
+        1280
+      ],
+      "landscape": [
+        844,
+        390
+      ],
+      "textZoom": "200%",
+      "errors": []
+    },
+    "legacyTeamAggregation": [
+      "data.teamdatautils",
+      "data.dbgteamdatautils"
+    ],
+    "oldManualStatesRemoved": [
+      3580,
+      126677,
+      132598
+    ]
   }
 }

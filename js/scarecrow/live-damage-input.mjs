@@ -70,7 +70,9 @@ export async function makeLiveDamageInput({catalog,call,state,people,person,card
  // Final displayed tentacle damage is not the pre-strength additive property.
  if(provided(state.tentacleDamage))d.tentacleDamage=finite(state.tentacleDamage,'촉수 피해');
  prop('team','scarlet_blood_count',state.furnace);prop('team','max_scarlet_blood_count',state.furnaceMax);
- prop('actor','ulti_energy',card.ulti?(person.rage??(person.superUltimate?200:100)):person.rage);
+ const baseRage=Number(input.init.roleData[actor].attrs.ulti_energy_max);
+ const defaultRage=Number.isFinite(baseRage)&&baseRage>0?baseRage:100;
+ prop('actor','ulti_energy',card.ulti?(person.rage??defaultRage*(person.superUltimate?2:1)):person.rage);
  const st=(id,owner,layers,extra={})=>{if(provided(layers))d.states.push({id,owner,layers:finite(layers,'상태 중첩'),...extra});};
  st(2900,'team',state.power);st(3469,'team',state.weakness);
  st(35501,'team',state.furnaceHeal);

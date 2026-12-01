@@ -20,7 +20,7 @@ test('Legacy named saves remain readable, unknown selections fail instead of sub
  assert.throws(()=>selectedKeeper(catalog,{keeperId:-1,keeperName:first.name}),/다시 선택/);
  assert.throws(()=>selectedKeeper(catalog,{keeperName:'missing'}),/다시 선택/);
 });
-test('Real res160 engine accepts no key and the selected key; no-key actions are rejected',async()=>{
+test('The packaged engine accepts no key and the selected key; no-key actions are rejected',async()=>{
  const data=await json('scarecrow/runtime/live-data.json'),engine=new ScarecrowEngine();
  await engine.initialize(gunzipSync(await readFile(new URL('../scarecrow/runtime/engine.scpack.gz',import.meta.url))));
  const cache=new Map(),call=async(kind,value)=>{const key=kind+JSON.stringify(value);if(!cache.has(key))cache.set(key,engine.run(kind,value));return structuredClone(await cache.get(key));};

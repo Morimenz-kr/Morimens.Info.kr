@@ -149,3 +149,13 @@ test('누락 파생 스킬 다섯 개는 원본 ID로 확인할 수 있다', () 
     assert.match(display(root('caraboo', 144492), 15), /「축복」 3장/);
     assert.match(data.doresain.enlighten.at(-1).effect, /대상의 현재 HP의 20%/);
 });
+
+test('파인트 폭발은 최신 일반·초월 문구와 스킬별 계수를 유지한다', () => {
+    const normal = root('faint', 4361);
+    const upgraded = over('faint');
+    assert.match(display(normal, 0, 1), /진홍빛 광열> 1중첩마다 추가 \+1%/);
+    assert.match(display(upgraded, 0, 1), /모든 적의 .*방어력×40%/);
+    assert.match(display(upgraded, 0, 6), /모든 적의 .*방어력×80%/);
+    assert.equal(data.tulu_godking.dimensionalImage.clientRelicId, 153931);
+    assert.match(data.tulu_godking.dimensionalImage.effect, /현신 상태.*퇴장할 때/);
+});

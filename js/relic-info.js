@@ -258,9 +258,7 @@
         const selected = variants.find(variant => variant.id === selectedVariants.get(relic.id)) || variants[0];
         selectedVariants.set(relic.id, selected.id);
         const depth = window.ResearchDepth.depthAt(researchLevel);
-        const image = relic.image
-            ? `<img src="${escapeHtml(relic.image)}" alt="" width="104" height="104" decoding="async">`
-            : '<span aria-hidden="true">◆</span>';
+        const image = relicImage(selected.image ? selected : relic, 104);
         document.getElementById('relic-dialog-title').textContent = selected.name || relic.name;
         document.getElementById('relic-dialog-image').innerHTML = image;
         document.getElementById('relic-dialog-variant-label').textContent = variantLabel(selected);

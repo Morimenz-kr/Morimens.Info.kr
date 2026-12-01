@@ -17,7 +17,7 @@ test('Binding changes main attributes but never completion; sub values use nativ
  assert.deepEqual(covenantLevelLimits,{Orange:12,Purple:9,Blue:6});
  for(const [id,eq]of Object.entries(covenantEquivalency))assert.equal(covenantCompletion([{main:Number(id),level:12,sub:[{id:Number(id),value:eq*4}]}]),10.6);
 });
-test('Original res160 build applies the persisted bound flag through the real adapter',async()=>{
+test('The packaged native build applies the persisted bound flag through the real adapter',async()=>{
  const json=async p=>JSON.parse(await readFile(new URL('../scarecrow/runtime/'+p,import.meta.url),'utf8'));
  const catalog=await json('catalog.json'),data=await json('live-data.json'),engine=new ScarecrowEngine();
  await engine.initialize(gunzipSync(await readFile(new URL('../scarecrow/runtime/engine.scpack.gz',import.meta.url))));

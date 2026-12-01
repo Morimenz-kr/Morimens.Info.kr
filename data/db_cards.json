@@ -1229,6 +1229,373 @@
           ]
         }
       ]
+    },
+    {
+      "id": "tulu_godking_strike",
+      "name": "타격",
+      "type": "명령",
+      "client_skill_id": 153840,
+      "cost": 2,
+      "description": "<Damage:공격력의 20%>점의 피해를 줍니다. 신왕·툴루가 <Energy:10>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "<Damage:공격력의 10%>점의 피해를 줍니다. 신왕·툴루가 <Energy:5>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다."
+        },
+        {
+          "level": 2,
+          "description": "<Damage:공격력의 12%>점의 피해를 줍니다. 신왕·툴루가 <Energy:6>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다."
+        },
+        {
+          "level": 3,
+          "description": "<Damage:공격력의 14%>점의 피해를 줍니다. 신왕·툴루가 <Energy:7>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다."
+        },
+        {
+          "level": 4,
+          "description": "<Damage:공격력의 16%>점의 피해를 줍니다. 신왕·툴루가 <Energy:8>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다."
+        },
+        {
+          "level": 5,
+          "description": "<Damage:공격력의 18%>점의 피해를 줍니다. 신왕·툴루가 <Energy:9>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다."
+        },
+        {
+          "level": 6,
+          "description": "<Damage:공격력의 20%>점의 피해를 줍니다. 신왕·툴루가 <Energy:10>점의 광기를 얻습니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <VulnerabilityIconKeywords:취약>을 부여합니다."
+        }
+      ]
+    },
+    {
+      "id": "tulu_godking_defend",
+      "name": "방어",
+      "type": "명령",
+      "client_skill_id": 153834,
+      "cost": 2,
+      "description": "<Block:방어력의 20%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:10>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "<Block:방어력의 10%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:5>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다."
+        },
+        {
+          "level": 2,
+          "description": "<Block:방어력의 12%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:6>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다."
+        },
+        {
+          "level": 3,
+          "description": "<Block:방어력의 14%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:7>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다."
+        },
+        {
+          "level": 4,
+          "description": "<Block:방어력의 16%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:8>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다."
+        },
+        {
+          "level": 5,
+          "description": "<Block:방어력의 18%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:9>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다."
+        },
+        {
+          "level": 6,
+          "description": "<Block:방어력의 20%>점의 방어막을 획득합니다. 신왕·툴루가 <Energy:10>점의 광기를 획득합니다. <ResonanceKeywords:공명3>: 모든 적에게 1턴 동안 <WeaknessIconKeywords:허약>을 부여합니다."
+        }
+      ]
+    },
+    {
+      "id": "tulu_godking_inscription",
+      "name": "불멸의 비문",
+      "type": "명령",
+      "client_skill_id": 153836,
+      "cost": 3,
+      "description": "방어막 <Block:방어력의 80%>점을 획득하고, 은열쇠 에너지 200점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 200점을 획득한다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "방어막 <Block:방어력의 40%>점을 획득하고, 은열쇠 에너지 100점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 100점을 획득한다."
+        },
+        {
+          "level": 2,
+          "description": "방어막 <Block:방어력의 48%>점을 획득하고, 은열쇠 에너지 120점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 120점을 획득한다."
+        },
+        {
+          "level": 3,
+          "description": "방어막 <Block:방어력의 56%>점을 획득하고, 은열쇠 에너지 140점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 140점을 획득한다."
+        },
+        {
+          "level": 4,
+          "description": "방어막 <Block:방어력의 64%>점을 획득하고, 은열쇠 에너지 160점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 160점을 획득한다."
+        },
+        {
+          "level": 5,
+          "description": "방어막 <Block:방어력의 72%>점을 획득하고, 은열쇠 에너지 180점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 180점을 획득한다."
+        },
+        {
+          "level": 6,
+          "description": "방어막 <Block:방어력의 80%>점을 획득하고, 은열쇠 에너지 200점을 획득한다. <ResonanceKeywords:공명3>: 은열쇠 에너지 200점을 획득한다."
+        }
+      ]
+    },
+    {
+      "id": "tulu_godking_decree",
+      "name": "옛 신의 칙령",
+      "type": "명령",
+      "client_skill_id": 153839,
+      "cost": 5,
+      "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 150% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 75% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+        },
+        {
+          "level": 2,
+          "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 90% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+        },
+        {
+          "level": 3,
+          "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 105% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+        },
+        {
+          "level": 4,
+          "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 120% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+        },
+        {
+          "level": 5,
+          "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 135% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+        },
+        {
+          "level": 6,
+          "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 150% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+        }
+      ],
+      "breakthroughs": [
+        {
+          "stage": 2,
+          "effect": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 150% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다.",
+          "levels": [
+            {
+              "level": 1,
+              "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 75% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+            },
+            {
+              "level": 2,
+              "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 90% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+            },
+            {
+              "level": 3,
+              "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 105% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+            },
+            {
+              "level": 4,
+              "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 120% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+            },
+            {
+              "level": 5,
+              "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 135% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+            },
+            {
+              "level": 6,
+              "description": "모든 촉수에게 명령해 모든 적을 1회 공격하고, 150% 피해를 준다. 다른 각성체는 광기 <Energy:5>점을 획득한다. <ResonanceKeywords:공명3>: 다른 각성체는 광기 <Energy:5>점을 획득한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tulu_godking_rouse",
+      "name": "옥좌에 군림하다",
+      "type": "영지 각성",
+      "client_skill_id": 153838,
+      "cost": 5,
+      "description": "신왕·툴루가 광기 <Energy:75>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "신왕·툴루가 광기 <Energy:38>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다."
+        },
+        {
+          "level": 2,
+          "description": "신왕·툴루가 광기 <Energy:45>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다."
+        },
+        {
+          "level": 3,
+          "description": "신왕·툴루가 광기 <Energy:53>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다."
+        },
+        {
+          "level": 4,
+          "description": "신왕·툴루가 광기 <Energy:60>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다."
+        },
+        {
+          "level": 5,
+          "description": "신왕·툴루가 광기 <Energy:68>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다."
+        },
+        {
+          "level": 6,
+          "description": "신왕·툴루가 광기 <Energy:75>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다."
+        }
+      ],
+      "breakthroughs": [
+        {
+          "stage": 15,
+          "label": "풀돌",
+          "effect": "신왕·툴루가 광기 <Energy:150>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다.",
+          "levels": [
+            {
+              "level": 1,
+              "description": "신왕·툴루가 광기 <Energy:113>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다."
+            },
+            {
+              "level": 2,
+              "description": "신왕·툴루가 광기 <Energy:120>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다."
+            },
+            {
+              "level": 3,
+              "description": "신왕·툴루가 광기 <Energy:128>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다."
+            },
+            {
+              "level": 4,
+              "description": "신왕·툴루가 광기 <Energy:135>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다."
+            },
+            {
+              "level": 5,
+              "description": "신왕·툴루가 광기 <Energy:143>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다."
+            },
+            {
+              "level": 6,
+              "description": "신왕·툴루가 광기 <Energy:150>점을 획득합니다. <ExaltIconKeywords:영지 각성>: 최대 촉수 수량과 촉수 수량 +3. 다른 각성체가 광기 폭발을 사용한 후 <InscriptionKeywords:기억 각인> +1. 각 각성체당 전투마다 1회만 발동합니다. 턴당 유일(1회): 신왕·툴루가 <ResonanceKeywords:공명>을 발동하면 <InscriptionKeywords:기억 각인> 1중첩을 획득합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tulu_godking_exalt",
+      "name": "세상을 뒤덮는 광란의 파도",
+      "type": "광기 폭발",
+      "client_skill_id": 153835,
+      "cost_energy": 150,
+      "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 300% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 2,
+          "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 360% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 3,
+          "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 420% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 4,
+          "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 480% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 5,
+          "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 540% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 6,
+          "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        }
+      ],
+      "breakthroughs": [
+        {
+          "stage": 3,
+          "effect": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다.",
+          "levels": [
+            {
+              "level": 1,
+              "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 300% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 2,
+              "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 360% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 3,
+              "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 420% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 4,
+              "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 480% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 5,
+              "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 540% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 6,
+              "description": "임시 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tulu_godking_overexalt",
+      "name": "신왕의 칙령",
+      "type": "초월 폭발",
+      "client_skill_id": 153835,
+      "cost_energy": 300,
+      "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다.",
+      "levels": [
+        {
+          "level": 1,
+          "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 300% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 2,
+          "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 360% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 3,
+          "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 420% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 4,
+          "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 480% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 5,
+          "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 540% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        },
+        {
+          "level": 6,
+          "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 2배 피해를 줍니다."
+        }
+      ],
+      "breakthroughs": [
+        {
+          "stage": 3,
+          "effect": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다.",
+          "levels": [
+            {
+              "level": 1,
+              "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 300% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 2,
+              "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 360% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 3,
+              "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 420% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 4,
+              "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 480% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 5,
+              "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 540% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            },
+            {
+              "level": 6,
+              "description": "임시 치명타율과 크리티컬 피해 +75%, 치명타율과 크리티컬 피해 +25%. HP가 가장 높은 적에게 600% <TentacleInjurieIconKeywords:촉수 피해> 보너스 피해를 줍니다. 3회 반복하며, 3번째 공격은 3배 피해를 줍니다. 손에 든 모든 카드가 <PrepareKeypvewords:예비>를 발동합니다."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

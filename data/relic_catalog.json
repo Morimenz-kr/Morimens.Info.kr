@@ -306,7 +306,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.03125)",
+              "expression": "math.ceil(PlayerGrowth*0.0375)",
               "kind": "material",
               "fixedValue": null
             }
@@ -336,7 +336,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.0625)",
+              "expression": "math.ceil(PlayerGrowth*0.075)",
               "kind": "material",
               "fixedValue": null
             }
@@ -411,7 +411,8 @@
       ],
       "tiers": [
         "gold",
-        "silver"
+        "silver",
+        "special"
       ],
       "variants": [
         {
@@ -497,6 +498,31 @@
               "points": 2
             }
           ]
+        },
+        {
+          "id": 13908,
+          "name": "기형 이름 없는 신의 베일",
+          "description": "광기 폭발을 사용한 후, 해당 각성체가 [Arg1] 광기를 획득합니다.",
+          "battleDescription": "광기 폭발을 사용한 후, 해당 각성체가 [Arg1] 광기를 획득합니다.",
+          "story": "",
+          "chapter": "morimens",
+          "chapterLabel": "망각편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "special",
+          "tierLabel": "기형",
+          "quality": "Green",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_024.png",
+          "image": "images/dzone/relic/icon_creation_024.webp",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "30",
+              "kind": "fixed",
+              "fixedValue": 30
+            }
+          ]
         }
       ]
     },
@@ -514,7 +540,8 @@
       ],
       "tiers": [
         "silver",
-        "gold"
+        "gold",
+        "special"
       ],
       "variants": [
         {
@@ -672,6 +699,24 @@
               "fixedValue": 30
             }
           ]
+        },
+        {
+          "id": 13900,
+          "name": "기형 문명의 빛",
+          "description": "광기 폭발을 사용한 후, 손패에 있는 모든 카드의 행동력 소비가 1 감소합니다.",
+          "battleDescription": "광기 폭발을 사용한 후, 손패에 있는 모든 카드의 행동력 소비가 1 감소합니다.",
+          "story": "",
+          "chapter": "morimens",
+          "chapterLabel": "망각편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "special",
+          "tierLabel": "기형",
+          "quality": "Green",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_066.png",
+          "image": "images/dzone/relic/icon_creation_066.webp",
+          "parameters": []
         }
       ]
     },
@@ -2405,8 +2450,8 @@
         {
           "id": 13788,
           "name": "신성한 고통의 팔",
-          "description": "최대 촉수 수량이 2개 감소합니다. 턴 종료 시 모든 촉수가 추가로 1회 공격합니다.",
-          "battleDescription": "최대 촉수 수량이 2개 감소합니다. 턴 종료 시 모든 촉수가 추가로 1회 공격합니다.",
+          "description": "최대 촉수 수량이 2개 감소합니다. 턴 종료 시 촉수의 자동 공격 횟수가 두 배가 됩니다.",
+          "battleDescription": "최대 촉수 수량이 2개 감소합니다. 턴 종료 시 촉수의 자동 공격 횟수가 두 배가 됩니다.",
           "story": "고통을 즐기세요.",
           "chapter": "morimens",
           "chapterLabel": "망각편",
@@ -2422,8 +2467,8 @@
         {
           "id": 78675,
           "name": "신성한 고통의 팔",
-          "description": "턴 시작 시 촉수가 [Arg1]개를 초과할 경우, 촉수 [Arg2]개를 잃고 임시 촉수 [Arg3]개를 생성합니다. 그렇지 않을 경우 영구 촉수 [Arg4]개를 생성합니다.",
-          "battleDescription": "턴 시작 시 촉수가 [Arg1]개를 초과할 경우, 촉수 [Arg2]개를 잃고 임시 촉수 [Arg3]개를 생성합니다. 그렇지 않을 경우 영구 촉수 [Arg4]개를 생성합니다.",
+          "description": "턴 시작 시 영구 촉수가 [Arg1]개를 초과할 경우, 촉수 [Arg2]개를 잃고 임시 촉수 [Arg3]개와 임시 <TentacleInjurieIconKeywords:촉수 피해> [Arg5]을 얻습니다. 그렇지 않을 경우 영구 촉수 [Arg4]개를 얻습니다.",
+          "battleDescription": "턴 시작 시 영구 촉수가 [Arg1]개를 초과할 경우, 촉수 [Arg2]개를 잃고 임시 촉수 [Arg3]개와 임시 <TentacleInjurieIconKeywords:촉수 피해> [Arg5]을 얻습니다. 그렇지 않을 경우 영구 촉수 [Arg4]개를 얻습니다.",
           "story": "고통을 즐기세요.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -2458,6 +2503,12 @@
               "expression": "1",
               "kind": "fixed",
               "fixedValue": 1
+            },
+            {
+              "index": 5,
+              "expression": "math.ceil(PlayerGrowth*0.1)",
+              "kind": "growth",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -2512,8 +2563,8 @@
         {
           "id": 70757,
           "name": "나선의 황홀",
-          "description": "노도 태세를 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다. 3턴의 쿨타임이 적용됩니다.",
-          "battleDescription": "노도 태세를 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다. 3턴의 쿨타임이 적용됩니다.",
+          "description": "<JieyuchongnengKeywords:노도 충전>: 모든 촉수가 적을 [Arg1]회 공격하여 촉수 피해의 150%를 입힙니다.",
+          "battleDescription": "<JieyuchongnengKeywords:노도 충전> ( [Arg2] / 5 ): 모든 촉수가 적을 [Arg1]회 공격하여 촉수 피해의 150%를 입힙니다.",
           "story": "영원한 잠의 주인이, 꿈 속에서 너를 기다리노라.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -2530,6 +2581,12 @@
               "expression": "1",
               "kind": "fixed",
               "fixedValue": 1
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154360)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -2542,8 +2599,8 @@
         {
           "id": 70798,
           "name": "나선의 황홀+",
-          "description": "노도 태세를 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다. 3턴의 쿨타임이 적용됩니다.",
-          "battleDescription": "노도 태세를 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다. 3턴의 쿨타임이 적용됩니다.",
+          "description": "<JieyuchongnengKeywords:노도 충전>: 모든 촉수가 적을 [Arg1]회 공격하여 촉수 피해의 150%를 입힙니다.",
+          "battleDescription": "<JieyuchongnengKeywords:노도 충전> ( [Arg2] / 5 ): 모든 촉수가 적을 [Arg1]회 공격하여 촉수 피해의 150%를 입힙니다.",
           "story": "영원한 잠의 주인이, 꿈 속에서 너를 기다리노라.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -2560,6 +2617,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154360)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -2777,7 +2840,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.0075)",
+              "expression": "math.ceil(PlayerGrowth*0.00875)",
               "kind": "material",
               "fixedValue": null
             }
@@ -2807,7 +2870,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.0150)",
+              "expression": "math.ceil(PlayerGrowth*0.01750)",
               "kind": "material",
               "fixedValue": null
             }
@@ -2837,7 +2900,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.0075)",
+              "expression": "math.ceil(PlayerGrowth*0.00875)",
               "kind": "growth",
               "fixedValue": null
             }
@@ -2861,7 +2924,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.0150)",
+              "expression": "math.ceil(PlayerGrowth*0.01750)",
               "kind": "growth",
               "fixedValue": null
             }
@@ -3215,8 +3278,8 @@
         {
           "id": 98370,
           "name": "공간 왜곡 장치",
-          "description": "전투 시작 시 모든 적에게 [Arg1] 층허약과취약를 가합니다. '소멸' 후에도 이 효과가 발동되지만 3턴의 쿨타임이 있습니다.",
-          "battleDescription": "전투 시작 시 모든 적에게 [Arg1]스택의 허약과 손상을 가합니다. 「소멸」 후에도 이 효과가 트리거되지만, 3턴의 쿨타임이 있습니다.",
+          "description": "전투 시작 시 모든 적에게 <WeaknessIconKeywords:허약> [Arg1]스택과 <VulnerabilityIconKeywords:취약>을 부여합니다. <JieyuchongnengKeywords:소멸 충전>: 이 효과가 다시 발동됩니다.",
+          "battleDescription": "전투 시작 시 모든 적에게 <WeaknessIconKeywords:허약> [Arg1]스택과 <VulnerabilityIconKeywords:취약>을 부여합니다. <JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): 이 효과가 다시 발동됩니다.",
           "story": "공간으로 뛰어들기.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -3233,6 +3296,12 @@
               "expression": "1",
               "kind": "fixed",
               "fixedValue": 1
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -3245,8 +3314,8 @@
         {
           "id": 98387,
           "name": "공간 왜곡 장치+",
-          "description": "전투 시작 시 전체 적에게 허약과취약을 [Arg1]스택 입힌다. 「소멸」 후에도 해당 효과는 발동되지만, 재사용 대기 시간이 3턴 존재한다.",
-          "battleDescription": "전투 시작 시 전체 적에게 허약과 취약을 [Arg1]스택 입힌다. 「소멸」 후에도 해당 효과는 발동되지만, 재사용 대기 시간이 3턴 존재한다.",
+          "description": "전투 시작 시 모든 적에게 <WeaknessIconKeywords:허약> [Arg1]스택과 <VulnerabilityIconKeywords:취약>을 부여합니다. <JieyuchongnengKeywords:소멸 충전>: 이 효과가 다시 발동됩니다.",
+          "battleDescription": "전투 시작 시 모든 적에게 <WeaknessIconKeywords:허약> [Arg1]스택과 <VulnerabilityIconKeywords:취약>을 부여합니다. <JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): 이 효과가 다시 발동됩니다.",
           "story": "공간으로 뛰어들기.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -3263,6 +3332,12 @@
               "expression": "2",
               "kind": "fixed",
               "fixedValue": 2
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -4258,7 +4333,7 @@
             },
             {
               "index": 2,
-              "expression": "math.ceil(InsightResearchDepth*0.03*(1+0.01*PlayerRole.GetStateLayer(71006)))",
+              "expression": "math.ceil(InsightResearchDepth*0.03)",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -4294,7 +4369,7 @@
             },
             {
               "index": 2,
-              "expression": "math.ceil(InsightResearchDepth*0.06*(1+0.01*PlayerRole.GetStateLayer(71006)))",
+              "expression": "math.ceil(InsightResearchDepth*0.06)",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -4553,7 +4628,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(InsightResearchDepth*0.175*(1+0.01*PlayerRole.GetStateLayer(71006)))",
+              "expression": "math.ceil(InsightResearchDepth*0.25*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -4583,7 +4658,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(InsightResearchDepth*0.35*(1+0.01*PlayerRole.GetStateLayer(71006)))",
+              "expression": "math.ceil(InsightResearchDepth*0.5*(1+0.01*PlayerRole.GetStateLayer(71006)))",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -4850,7 +4925,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.05)",
+              "expression": "math.ceil(PlayerGrowth*0.1)",
               "kind": "material",
               "fixedValue": null
             },
@@ -4868,9 +4943,9 @@
             },
             {
               "index": 4,
-              "expression": "200",
-              "kind": "fixed",
-              "fixedValue": 200
+              "expression": "math.ceil(PlayerGrowth*0.25)",
+              "kind": "growth",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -5000,7 +5075,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.11)",
+              "expression": "math.ceil(PlayerGrowth*0.15)",
               "kind": "material",
               "fixedValue": null
             }
@@ -5030,7 +5105,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.22)",
+              "expression": "math.ceil(PlayerGrowth*0.3)",
               "kind": "material",
               "fixedValue": null
             }
@@ -5542,8 +5617,8 @@
         {
           "id": 70736,
           "name": "무명의 의수",
-          "description": "정해 태세를 사용하면 모든 적이 [Arg1] 점의 임시 힘을 잃습니다. 3턴의 쿨타임이 적용됩니다.",
-          "battleDescription": "정해 태세를 사용하면 모든 적이 [Arg1] 점의 임시 힘을 잃습니다. 3턴의 쿨타임이 적용됩니다.",
+          "description": "<JieyuchongnengKeywords:정해 충전>: 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]pt 잃게 한다.",
+          "battleDescription": "<JieyuchongnengKeywords:정해 충전> ( [Arg2] / 5 ): 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]pt 잃게 한다.",
           "story": "손에 찔리지 않도록 조심하세요.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -5560,6 +5635,12 @@
               "expression": "math.ceil(PlayerGrowth*0.08)",
               "kind": "material",
               "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154358)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -5572,8 +5653,8 @@
         {
           "id": 70728,
           "name": "무명의 의수+",
-          "description": "정해 태세를 사용하면 모든 적이 [Arg1] 점의 임시 힘을 잃습니다. 3턴의 쿨타임이 적용됩니다.",
-          "battleDescription": "정해 태세를 사용하면 모든 적이 [Arg1] 점의 임시 힘을 잃습니다. 3턴의 쿨타임이 적용됩니다.",
+          "description": "<JieyuchongnengKeywords:정해 충전>: 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]pt 잃게 한다.",
+          "battleDescription": "<JieyuchongnengKeywords:정해 충전> ( [Arg2] / 5 ): 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]pt 잃게 한다.",
           "story": "손에 찔리지 않도록 조심하세요.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -5589,6 +5670,12 @@
               "index": 1,
               "expression": "math.ceil(PlayerGrowth*0.16)",
               "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154358)",
+              "kind": "charge",
               "fixedValue": null
             }
           ],
@@ -5637,8 +5724,8 @@
         {
           "id": 98426,
           "name": "소황나사",
-          "description": "매 턴 첫 번째 「열쇠」로 모든 촉수가 적을 [Arg1]번 공격하며, 50% 피해를 입힙니다.",
-          "battleDescription": "매 턴 첫 번째 「열쇠」로 모든 촉수가 적을 [Arg1]번 공격하며, 50% 피해를 입힙니다.",
+          "description": "매 턴 처음으로 「열쇠 지령」을 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다.",
+          "battleDescription": "매 턴 처음으로 「열쇠 지령」을 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다.",
           "story": "이 작은 소황나사의 출신은 고귀하며, 완벽하고 흠잡을 데 없는 기원을 가지고 있습니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -5667,8 +5754,8 @@
         {
           "id": 98383,
           "name": "노란 달팽이+",
-          "description": "매 턴 첫 번째 「열쇠」로 모든 촉수가 적을 [Arg1]번 공격하며, 50% 피해를 입힙니다.",
-          "battleDescription": "매 턴 첫 번째 「열쇠」로 모든 촉수가 적을 [Arg1]번 공격하며, 50% 피해를 입힙니다.",
+          "description": "매 턴 처음으로 「열쇠 지령」을 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다.",
+          "battleDescription": "매 턴 처음으로 「열쇠 지령」을 사용하면 모든 촉수가 적을 [Arg1]회 공격합니다.",
           "story": "이 작은 소황나사의 출신은 고귀하며, 완벽하고 흠잡을 데 없는 기원을 가지고 있습니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -7599,7 +7686,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(10*(1+0.01*PlayerRole.GetStateLayer(71005)))",
+              "expression": "math.ceil(15*(1+0.01*PlayerRole.GetStateLayer(71005)))",
               "kind": "formula",
               "fixedValue": null
             },
@@ -7635,7 +7722,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(20*(1+0.01*PlayerRole.GetStateLayer(71005)))",
+              "expression": "math.ceil(30*(1+0.01*PlayerRole.GetStateLayer(71005)))",
               "kind": "formula",
               "fixedValue": null
             },
@@ -8244,7 +8331,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.025)",
+              "expression": "math.ceil(PlayerGrowth*0.035)",
               "kind": "material",
               "fixedValue": null
             },
@@ -8280,7 +8367,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.050)",
+              "expression": "math.ceil(PlayerGrowth*0.07)",
               "kind": "material",
               "fixedValue": null
             },
@@ -8829,8 +8916,8 @@
         {
           "id": 98425,
           "name": "작은 오르골",
-          "description": "전투 시작 시 [Arg1] 힘을 얻습니다. '소모'가 있는 카드를 사용할 때마다 [Arg2] 임시 힘을 얻으며, 매 턴 최대 10번 발동됩니다.",
-          "battleDescription": "전투 시작 시 [Arg1] 힘을 얻습니다. 「소모」가 있는 카드를 플레이할 때마다 [Arg2] 임시 힘을 얻고, 한 턴에 최대 10회 트리거됩니다.",
+          "description": "전투 시작 시 <PowerIconKeywords:힘> [Arg1]을 얻습니다. 「소모」가 있는 카드를 사용할 때마다 임시 <PowerIconKeywords:힘> [Arg2]을 얻으며, 매 턴 최대 5번 발동됩니다.",
+          "battleDescription": "전투 시작 시 [Arg1] 힘을 얻습니다. 「소모」가 있는 카드를 사용할 때마다 [Arg2] 임시 힘을 얻고, 매 턴 최대 5번 발동됩니다.",
           "story": "덕스터의 저택에는 많은 수집품이 있습니다. 부서지기 전에, 작은 팔음함은 덕스터 양반님의 가장 좋아하던 장난감이었습니다. 세월이 흘러, 덕스터 양반님이 다시 그녀를 찾았을 때, 그녀의 기어는 느슨해지고 음악은 변조되었지만, 여전히 회전을 멈추지 않았습니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -8844,13 +8931,13 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.035)",
+              "expression": "math.ceil(PlayerGrowth*0.045)",
               "kind": "material",
               "fixedValue": null
             },
             {
               "index": 2,
-              "expression": "math.ceil(PlayerGrowth*0.01)",
+              "expression": "math.ceil(PlayerGrowth*0.02)",
               "kind": "material",
               "fixedValue": null
             }
@@ -8865,8 +8952,8 @@
         {
           "id": 98403,
           "name": "작은 오르골+",
-          "description": "전투 시작 시 [Arg1] 힘을 얻습니다. '소모'가 있는 카드를 사용할 때마다 [Arg2] 임시 힘을 얻으며, 매 턴 최대 10번 발동됩니다.",
-          "battleDescription": "전투 시작 시 [Arg1] 힘을 얻습니다. 「소모」가 있는 카드를 플레이할 때마다 [Arg2] 임시 힘을 얻고, 한 턴에 최대 10회 트리거됩니다.",
+          "description": "전투 시작 시 <PowerIconKeywords:힘> [Arg1]을 얻습니다. 「소모」가 있는 카드를 사용할 때마다 임시 <PowerIconKeywords:힘> [Arg2]을 얻으며, 매 턴 최대 5번 발동됩니다.",
+          "battleDescription": "전투 시작 시 [Arg1] 힘을 얻습니다. 「소모」가 있는 카드를 사용할 때마다 [Arg2] 임시 힘을 얻고, 매 턴 최대 5번 발동됩니다.",
           "story": "덕스터의 저택에는 많은 수집품이 있습니다. 부서지기 전에, 작은 팔음함은 덕스터 양반님의 가장 좋아하던 장난감이었습니다. 세월이 흘러, 덕스터 양반님이 다시 그녀를 찾았을 때, 그녀의 기어는 느슨해지고 음악은 변조되었지만, 여전히 회전을 멈추지 않았습니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -8880,13 +8967,13 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.07)",
+              "expression": "math.ceil(PlayerGrowth*0.09)",
               "kind": "material",
               "fixedValue": null
             },
             {
               "index": 2,
-              "expression": "math.ceil(PlayerGrowth*0.02)",
+              "expression": "math.ceil(PlayerGrowth*0.04)",
               "kind": "material",
               "fixedValue": null
             }
@@ -9150,13 +9237,13 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.00625)",
+              "expression": "math.ceil(PlayerGrowth*0.0075)",
               "kind": "material",
               "fixedValue": null
             },
             {
               "index": 2,
-              "expression": "math.ceil(PlayerGrowth*0.00625)*15",
+              "expression": "math.ceil(PlayerGrowth*0.0075)*15",
               "kind": "material",
               "fixedValue": null
             }
@@ -9186,13 +9273,13 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.0125)",
+              "expression": "math.ceil(PlayerGrowth*0.015)",
               "kind": "material",
               "fixedValue": null
             },
             {
               "index": 2,
-              "expression": "math.ceil(PlayerGrowth*0.0125)*15",
+              "expression": "math.ceil(PlayerGrowth*0.015)*15",
               "kind": "material",
               "fixedValue": null
             }
@@ -9733,7 +9820,8 @@
         "morimens"
       ],
       "tiers": [
-        "gold"
+        "gold",
+        "special"
       ],
       "variants": [
         {
@@ -9771,6 +9859,24 @@
               "fixedValue": null
             }
           ]
+        },
+        {
+          "id": 13874,
+          "name": "기형 황금 가이드",
+          "description": "홀수 턴일 경우, 남은 손패 매수가 0일 때 카드를 2장 뽑습니다. 짝수 턴일 경우, 남은 행동력이 0일 때 행동력을 2 획득합니다.",
+          "battleDescription": "홀수 턴일 경우, 남은 손패 매수가 0일 때 카드를 2장 뽑습니다. 짝수 턴일 경우, 남은 행동력이 0일 때 행동력을 2 획득합니다.",
+          "story": "",
+          "chapter": "morimens",
+          "chapterLabel": "망각편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "special",
+          "tierLabel": "기형",
+          "quality": "Green",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_079.png",
+          "image": "images/dzone/relic/icon_creation_079.webp",
+          "parameters": []
         }
       ]
     },
@@ -10019,7 +10125,8 @@
         "morimens"
       ],
       "tiers": [
-        "cursed"
+        "cursed",
+        "special"
       ],
       "variants": [
         {
@@ -10042,6 +10149,31 @@
               "index": 1,
               "expression": "math.ceil(PlayerGrowth*0.06)",
               "kind": "material",
+              "fixedValue": null
+            }
+          ]
+        },
+        {
+          "id": 13763,
+          "name": "기형 정원의 수호자",
+          "description": "전투 시작 시 [Arg1]의 방어막을 획득합니다. 턴 시작 시 방어막을 보유하고 있을 경우, 해당 턴 동안 방어막 획득량과 HP 회복량이 50% 증가합니다.",
+          "battleDescription": "전투 시작 시 [Arg1]의 방어막을 획득합니다. 턴 시작 시 방어막을 보유하고 있을 경우, 해당 턴 동안 방어막 획득량과 HP 회복량이 50% 증가합니다.",
+          "story": "",
+          "chapter": "morimens",
+          "chapterLabel": "망각편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "special",
+          "tierLabel": "기형",
+          "quality": "Green",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_070.png",
+          "image": "images/dzone/relic/icon_creation_070.webp",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.2)",
+              "kind": "growth",
               "fixedValue": null
             }
           ]
@@ -10122,7 +10254,7 @@
             },
             {
               "index": 2,
-              "expression": "math.ceil(InsightResearchDepth*0.03*(1+0.01*PlayerRole.GetStateLayer(71005)))",
+              "expression": "math.ceil(InsightResearchDepth*0.03)",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -10158,7 +10290,7 @@
             },
             {
               "index": 2,
-              "expression": "math.ceil(InsightResearchDepth*0.06*(1+0.01*PlayerRole.GetStateLayer(71005)))",
+              "expression": "math.ceil(InsightResearchDepth*0.06)",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -10483,9 +10615,9 @@
             },
             {
               "index": 2,
-              "expression": "1",
+              "expression": "2",
               "kind": "fixed",
-              "fixedValue": 1
+              "fixedValue": 2
             }
           ],
           "setBonuses": [
@@ -10684,13 +10816,13 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(InsightResearchDepth*0.075*(1+0.01*PlayerRole.GetStateLayer(71005)))",
+              "expression": "math.ceil(InsightResearchDepth*0.15)",
               "kind": "spirit",
               "fixedValue": null
             },
             {
               "index": 2,
-              "expression": "math.ceil(InsightResearchDepth*0.0375*(1+0.01*PlayerRole.GetStateLayer(71006)))",
+              "expression": "math.ceil(InsightResearchDepth*0.075)",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -10720,13 +10852,13 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(InsightResearchDepth*0.15*(1+0.01*PlayerRole.GetStateLayer(71005)))",
+              "expression": "math.ceil(InsightResearchDepth*0.3)",
               "kind": "spirit",
               "fixedValue": null
             },
             {
               "index": 2,
-              "expression": "math.ceil(InsightResearchDepth*0.075*(1+0.01*PlayerRole.GetStateLayer(71006)))",
+              "expression": "math.ceil(InsightResearchDepth*0.15)",
               "kind": "spirit",
               "fixedValue": null
             }
@@ -11618,7 +11750,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.01)",
+              "expression": "math.ceil(PlayerGrowth*0.02)",
               "kind": "material",
               "fixedValue": null
             },
@@ -12025,7 +12157,8 @@
       ],
       "tiers": [
         "silver",
-        "gold"
+        "gold",
+        "special"
       ],
       "variants": [
         {
@@ -12115,6 +12248,31 @@
             {
               "setId": 157362,
               "points": 2
+            }
+          ]
+        },
+        {
+          "id": 13762,
+          "name": "기형 쐐기풀 조끼",
+          "description": "「방어」 사용 시, <RetaliateIconKeywords:반격>을 [Arg1] 획득합니다.",
+          "battleDescription": "「방어」 사용 시, <RetaliateIconKeywords:반격>을 [Arg1] 획득합니다.",
+          "story": "오염된 액체를 구분할 수 없습니다.",
+          "chapter": "morimens",
+          "chapterLabel": "망각편",
+          "source": "standard",
+          "sourceLabel": "",
+          "tier": "special",
+          "tierLabel": "기형",
+          "quality": "Green",
+          "relicGroup": 999,
+          "iconSource": "Icon/Relic/Icon_Creation_010.png",
+          "image": "images/dzone/relic/icon_creation_010.webp",
+          "parameters": [
+            {
+              "index": 1,
+              "expression": "math.ceil(PlayerGrowth*0.12)",
+              "kind": "growth",
+              "fixedValue": null
             }
           ]
         }
@@ -12284,7 +12442,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.05)",
+              "expression": "math.ceil(PlayerGrowth*0.07)",
               "kind": "material",
               "fixedValue": null
             }
@@ -12314,7 +12472,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.10)",
+              "expression": "math.ceil(PlayerGrowth*0.14)",
               "kind": "material",
               "fixedValue": null
             }
@@ -12467,8 +12625,8 @@
         {
           "id": 70726,
           "name": "초끈 회중시계",
-          "description": "소멸이 [Arg1] 실드를 획득하고, 3턴의 재사용 대기시간.",
-          "battleDescription": "소멸이 [Arg1] 실드를 획득하고, 3턴의 재사용 대기시간.",
+          "description": "<JieyuchongnengKeywords:소멸 충전>: [Arg1]의 방어막을 획득합니다.",
+          "battleDescription": "<JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): [Arg1]의 방어막을 획득합니다.",
           "story": "“어라, 포켓 워치가 멈췄네.”",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -12485,6 +12643,12 @@
               "expression": "math.ceil(PlayerGrowth*0.2)",
               "kind": "material",
               "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -12497,8 +12661,8 @@
         {
           "id": 70794,
           "name": "초끈 회중시계+",
-          "description": "소멸이 [Arg1] 실드를 획득하고, 3턴의 재사용 대기시간.",
-          "battleDescription": "소멸이 [Arg1] 실드를 획득하고, 3턴의 재사용 대기시간.",
+          "description": "<JieyuchongnengKeywords:소멸 충전>: [Arg1]의 방어막을 획득합니다.",
+          "battleDescription": "<JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): [Arg1]의 방어막을 획득합니다.",
           "story": "“어라, 포켓 워치가 멈췄네.”",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -12514,6 +12678,12 @@
               "index": 1,
               "expression": "math.ceil(PlayerGrowth*0.4)",
               "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
               "fixedValue": null
             }
           ],
@@ -12670,8 +12840,8 @@
         {
           "id": 70709,
           "name": "빛나는 모래시계",
-          "description": "초원차원 턴에 진입한 후, 첫 번째로 사용된 파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
-          "battleDescription": "초원차원 턴에 진입한 후, 첫 번째로 사용된 파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
+          "description": "초차원 턴에 진입한 후, 사용한 처음 두 장의 비파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
+          "battleDescription": "초차원 턴에 진입한 후, 사용한 처음 두 장의 비파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
           "story": "측정 가능한 시간입니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -12700,8 +12870,8 @@
         {
           "id": 70732,
           "name": "빛나는 모래시계+",
-          "description": "초원차원 턴에 진입한 후, 첫 번째로 사용된 파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
-          "battleDescription": "초원차원 턴에 진입한 후, 첫 번째로 사용된 파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
+          "description": "초차원 턴에 진입한 후, 사용한 처음 두 장의 비파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
+          "battleDescription": "초차원 턴에 진입한 후, 사용한 처음 두 장의 비파생 명령 카드는 추가로 [Arg1]회 발동됩니다.",
           "story": "측정 가능한 시간입니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -12765,8 +12935,8 @@
         {
           "id": 70767,
           "name": "시간 벌레",
-          "description": "소멸 시 광기가 가장 낮은 각성체가 [Arg1] 광기를 획득하며, 3턴 쿨타임입니다.",
-          "battleDescription": "소멸 시 광기가 가장 낮은 각성체가 [Arg1] 광기를 획득하며, 3턴 쿨타임입니다.",
+          "description": "<JieyuchongnengKeywords:소멸 충전>: 광기가 가장 낮은 각성체가 [Arg1]의 광기를 획득합니다.",
+          "battleDescription": "<JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): 광기가 가장 낮은 각성체가 [Arg1]의 광기를 획득합니다.",
           "story": "시계점과 곤충 박물관에 동시에 존재하는 포켓워치입니다. 홍적 원년 이후, 대학의 소장품으로 편입되었습니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -12783,6 +12953,12 @@
               "expression": "50",
               "kind": "fixed",
               "fixedValue": 50
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -12795,8 +12971,8 @@
         {
           "id": 70790,
           "name": "시간 벌레+",
-          "description": "소멸 시 광기가 가장 낮은 각성체가 [Arg1] 광기를 획득하며, 3턴 쿨타임입니다.",
-          "battleDescription": "소멸 시 광기가 가장 낮은 각성체가 [Arg1] 광기를 획득하며, 3턴 쿨타임입니다.",
+          "description": "<JieyuchongnengKeywords:소멸 충전>: 광기가 가장 낮은 각성체가 [Arg1]의 광기를 획득합니다.",
+          "battleDescription": "<JieyuchongnengKeywords:소멸 충전> ( [Arg2] / 5 ): 광기가 가장 낮은 각성체가 [Arg1]의 광기를 획득합니다.",
           "story": "시계점과 곤충 박물관에 동시에 존재하는 포켓워치입니다. 홍적 원년 이후, 대학의 소장품으로 편입되었습니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -12813,6 +12989,12 @@
               "expression": "100",
               "kind": "fixed",
               "fixedValue": 100
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154357)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -13075,8 +13257,8 @@
         {
           "id": 98409,
           "name": "보이지 않는 손",
-          "description": "전투 시작 시 모든 적의 임시 힘을 [Arg1]만큼 감소시킵니다. '핏빛 용광로'를 사용해도 이 효과가 발동되지만 3턴의 쿨타임이 있습니다.",
-          "battleDescription": "전투 시작 시 모든 적의 임시 힘을 [Arg1]만큼 감소시킵니다. '핏빛 용광로'를 사용해도 이 효과가 발동되지만 3턴의 쿨타임이 있습니다.",
+          "description": "전투 시작 시 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]만큼 잃습니다. <JieyuchongnengKeywords:용광로 충전>: 이 효과가 다시 발동됩니다.",
+          "battleDescription": "전투 시작 시 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]만큼 잃습니다. <JieyuchongnengKeywords:용광로 충전> ( [Arg2] / 5 ): 이 효과가 다시 발동됩니다.",
           "story": "살인, 강도, 가려움을 다스리는 데 최고의 도구입니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -13093,6 +13275,12 @@
               "expression": "math.ceil(PlayerGrowth*0.06)",
               "kind": "material",
               "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
+              "fixedValue": null
             }
           ],
           "setBonuses": [
@@ -13105,8 +13293,8 @@
         {
           "id": 98398,
           "name": "보이지 않는 손+",
-          "description": "전투 시작 시 모든 적의 임시 힘을 [Arg1]만큼 감소시킵니다. '핏빛 용광로'를 사용해도 이 효과가 발동되지만 3턴의 쿨타임이 있습니다.",
-          "battleDescription": "전투 시작 시 모든 적의 임시 힘을 [Arg1]만큼 감소시킵니다. '핏빛 용광로'를 사용해도 이 효과가 발동되지만 3턴의 쿨타임이 있습니다.",
+          "description": "전투 시작 시 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]만큼 잃습니다. <JieyuchongnengKeywords:용광로 충전>: 이 효과가 다시 발동됩니다.",
+          "battleDescription": "전투 시작 시 모든 적이 임시 <ExhaustionIconKeywords:힘>을 [Arg1]만큼 잃습니다. <JieyuchongnengKeywords:용광로 충전> ( [Arg2] / 5 ): 이 효과가 다시 발동됩니다.",
           "story": "살인, 강도, 가려움을 다스리는 데 최고의 도구입니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",
@@ -13122,6 +13310,12 @@
               "index": 1,
               "expression": "math.ceil(PlayerGrowth*0.12)",
               "kind": "material",
+              "fixedValue": null
+            },
+            {
+              "index": 2,
+              "expression": "PlayerRole.GetStateLayer(154361)",
+              "kind": "charge",
               "fixedValue": null
             }
           ],
@@ -13275,7 +13469,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.05)",
+              "expression": "math.ceil(PlayerGrowth*0.065)",
               "kind": "material",
               "fixedValue": null
             }
@@ -13305,7 +13499,7 @@
           "parameters": [
             {
               "index": 1,
-              "expression": "math.ceil(PlayerGrowth*0.10)",
+              "expression": "math.ceil(PlayerGrowth*0.13)",
               "kind": "material",
               "fixedValue": null
             }
@@ -13919,8 +14113,8 @@
         {
           "id": 20168,
           "name": "시계추「이슬잠」",
-          "description": "최대 촉수 수량이 2 증가합니다. 광기 폭발을 사용한 후, 촉수 피해가 [Arg1] 증가합니다. 1턴 동안 광기 폭발을 3회 사용했을 경우, 모든 촉수가 즉시 1번씩 공격합니다.",
-          "battleDescription": "최대 촉수 수량이 2 증가합니다. 광기 폭발을 사용한 후, 촉수 피해가 [Arg1] 증가합니다. 1턴 동안 광기 폭발을 3회 사용했을 경우, 모든 촉수가 즉시 1번씩 공격합니다.",
+          "description": "최대 촉수 수량 +2. 광기 폭발을 사용한 후, 촉수 피해 +[Arg1]. 한 턴 동안 광기 폭발을 3회 사용했을 경우, 모든 촉수가 적을 공격합니다.",
+          "battleDescription": "최대 촉수 수량 +2. 광기 폭발을 사용한 후, 촉수 피해 +[Arg1]. 한 턴 동안 광기 폭발을 3회 사용했을 경우, 모든 촉수가 적을 공격합니다.",
           "story": "",
           "chapter": "special",
           "chapterLabel": "기타",
@@ -14007,8 +14201,8 @@
         {
           "id": 23691,
           "name": "시계추「조수」",
-          "description": "능동 피해 또는 촉수 피해를 5번 입힐 때마다 HP를 [Arg1]회복합니다. HP를 잃을 때마다 촉수 피해가 [Arg2] 증가하고, 한 번에 최대 HP의 10% 이상을 잃었을 경우 모든 촉수가 1번씩 공격합니다.",
-          "battleDescription": "능동 피해 또는 촉수 피해를 5번 입힐 때마다 HP를 [Arg1]회복합니다. HP를 잃을 때마다 촉수 피해가 [Arg2] 증가하고, 한 번에 [Arg3] 이상의 HP를 잃었을 경우 모든 촉수가 1번씩 공격합니다.",
+          "description": "능동 피해 또는 촉수 피해를 5회 입힐 때마다 HP를 [Arg1] 회복합니다. HP를 잃을 때마다 촉수 피해 +[Arg2]. 최대 HP의 10%를 초과하는 HP를 잃었을 경우 모든 촉수가 적을 공격합니다.",
+          "battleDescription": "능동 피해 또는 촉수 피해를 5회 입힐 때마다 HP를 [Arg1] 회복합니다. HP를 잃을 때마다 촉수 피해 +[Arg2]. 최대 HP의 10%를 초과하는 HP를 잃었을 경우 모든 촉수가 적을 공격합니다.",
           "story": "",
           "chapter": "special",
           "chapterLabel": "기타",
@@ -15248,8 +15442,8 @@
         {
           "id": 91096,
           "name": "창백한 알",
-          "description": "턴 시작 시, 아군과 적에게 광열을 1 부여합니다. 광열 1스택마다 입히는 능동 피해 및 촉수 피해의 10%만큼 대상에게 출혈을 부여합니다. 보스 HP의 20%만큼 피해를 입힐 때마다 모든 각성체가 10 광기를 획득합니다. 전투 시작 시 「자손의 격려」와 「자손의 축복」을 드로우 덱에 추가합니다.",
-          "battleDescription": "턴 시작 시, 아군과 적에게 광열을 1 부여합니다. 광열 1스택마다 입히는 능동 피해 및 촉수 피해의 10%만큼 대상에게 출혈을 부여합니다. 보스 HP의 20%만큼 피해를 입힐 때마다 모든 각성체가 10 광기를 획득합니다. 전투 시작 시 「자손의 격려」와 「자손의 축복」을 드로우 덱에 추가합니다.",
+          "description": "턴 시작 시, 양측 모두 <Kuangre:환희>를 1층 얻습니다. <Kuangre:환희> 1층마다 능동 피해 및 촉수 피해를 입힐 때 피해량의 10%에 해당하는 <BleedingIconKeywords:출혈>을 부여합니다.\n보스에게 최대 HP의 20%만큼 피해를 입힐 때마다 모든 각성체가 광기 10을 얻습니다.\n전투 시작 시 <DerivativeCardKeywords_108:「자손의 격려」>와 <DerivativeCardKeywords_109:「자손의 축복」>을 드로우 덱에 셔플합니다.",
+          "battleDescription": "턴 시작 시, 양측 모두 <Kuangre:환희>를 1층 얻습니다. <Kuangre:환희> 1층마다 능동 피해 및 촉수 피해를 입힐 때 피해량의 10%에 해당하는 <BleedingIconKeywords:출혈>을 부여합니다.\n보스에게 최대 HP의 20%만큼 피해를 입힐 때마다 모든 각성체가 광기 10을 얻습니다.\n전투 시작 시 <DerivativeCardKeywords_108:「자손의 격려」>와 <DerivativeCardKeywords_109:「자손의 축복」>을 드로우 덱에 셔플합니다.",
           "story": "창백한 아이가 태어날 때의 고동. 조심해, 그들이 곧 올 것입니다.",
           "chapter": "stars",
           "chapterLabel": "성신편",

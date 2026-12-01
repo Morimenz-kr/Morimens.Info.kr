@@ -222,5 +222,10 @@
   "key_vivian": {
     "clientItemId": 151695,
     "clientSkillId": 154015
+  },
+  "key_tulu_godking": {
+    "clientItemId": 152378,
+    "clientSkillId": 158554,
+    "clientCmdId": 156779
   }
 }

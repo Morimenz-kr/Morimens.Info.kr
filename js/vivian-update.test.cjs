@@ -12,7 +12,9 @@ test('비비안 공개 카드와 전용 장비는 안정 ID로 연결되며 이�
     const cards = new Map(read('db_cards').cards.map(row => [row.id, row]));
     assert.equal(character.class, 'chorus');
     assert.equal(character.relems, 'chaos');
-    assert.ok(!character.pending_data.includes('growth'));
+    assert.ok(!character.pending_data?.includes('growth'));
+    assert.ok(!character.pending_data?.includes('settings'));
+    assert.equal(read('character_settings').vivian[0].settings_source, 'client-res29');
     assert.deepEqual(read('character_effects').vivian.baseStats, read('db_awakener_stats').vivian.base_stats);
     for (const id of [...detail.skill_kit_ids.command_cards, detail.skill_kit_ids.rouse_skill,
         detail.skill_kit_ids.exalt, detail.skill_kit_ids.overexalt]) assert.ok(cards.has(id), id);

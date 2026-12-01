@@ -840,5 +840,197 @@
       "recommendStep": "정보글 기준",
       "settings_source": "aequor"
     }
+  ],
+  "vivian": [
+    {
+      "settingName": "게임 내 추천",
+      "settings_source": "client-res29",
+      "myeongryun_ssr": {
+        "main_id": "wheel_vivian_ssr",
+        "substitutes": [
+          "wheel_tale_of_gluttony",
+          "wheel_sail_that_guides",
+          "wheel_training_partner"
+        ]
+      },
+      "myeongryun_sr": {
+        "main_id": "wheel_vivian_sr",
+        "substitutes": [
+          "wheel_lords_cane",
+          "wheel_heavy_of_duty",
+          "wheel_channeling"
+        ]
+      },
+      "myeongryun": {
+        "selection_count": 2,
+        "recommended_ids": [
+          "wheel_vivian_ssr",
+          "wheel_vivian_sr"
+        ],
+        "substitute_ids": [
+          "wheel_tale_of_gluttony",
+          "wheel_sail_that_guides",
+          "wheel_training_partner",
+          "wheel_lords_cane",
+          "wheel_heavy_of_duty",
+          "wheel_channeling"
+        ],
+        "recommended_stats": [
+          "크리티컬 확률"
+        ],
+        "substitute_stats": []
+      },
+      "covenant": {
+        "main_id": "covenant_rabbit",
+        "substitutes": [
+          "covenant_deus",
+          "covenant_grave"
+        ]
+      }
+    }
+  ],
+  "GOgier": [
+    {
+      "settingName": "게임 내 추천",
+      "settings_source": "client-res29",
+      "myeongryun_ssr": {
+        "main_id": "wheel_GOgier_ssr",
+        "substitutes": [
+          "wheel_auth_of_knight",
+          "wheel_core_meltdown",
+          "wheel_birth_of_soul"
+        ]
+      },
+      "myeongryun_sr": {
+        "main_id": "wheel_GOgier_sr",
+        "substitutes": [
+          "wheel_adventure_bag",
+          "wheel_dear_my_friend",
+          "wheel_mind_wall"
+        ]
+      },
+      "myeongryun": {
+        "selection_count": 2,
+        "recommended_ids": [
+          "wheel_GOgier_ssr",
+          "wheel_GOgier_sr"
+        ],
+        "substitute_ids": [
+          "wheel_auth_of_knight",
+          "wheel_core_meltdown",
+          "wheel_birth_of_soul",
+          "wheel_adventure_bag",
+          "wheel_dear_my_friend",
+          "wheel_mind_wall"
+        ],
+        "recommended_stats": [
+          "크리티컬 확률"
+        ],
+        "substitute_stats": []
+      },
+      "covenant": {
+        "main_id": "covenant_rabbit",
+        "substitutes": [
+          "covenant_twins_white",
+          "covenant_grave"
+        ]
+      }
+    }
+  ],
+  "tulu_godking": [
+    {
+      "settingName": "게임 내 추천",
+      "settings_source": "client-res29",
+      "myeongryun_ssr": {
+        "main_id": "wheel_tulu_godking_ssr",
+        "substitutes": [
+          "wheel_hymn_of_godking",
+          "wheel_in_the_hard_rain",
+          "wheel_spring_of_yakut"
+        ]
+      },
+      "myeongryun_sr": {
+        "main_id": "wheel_tulu_godking_sr",
+        "substitutes": [
+          "wheel_channeling",
+          "wheel_meeting_moment",
+          "wheel_heavy_of_duty"
+        ]
+      },
+      "myeongryun": {
+        "selection_count": 2,
+        "recommended_ids": [
+          "wheel_tulu_godking_ssr",
+          "wheel_tulu_godking_sr"
+        ],
+        "substitute_ids": [
+          "wheel_hymn_of_godking",
+          "wheel_in_the_hard_rain",
+          "wheel_spring_of_yakut",
+          "wheel_channeling",
+          "wheel_meeting_moment",
+          "wheel_heavy_of_duty"
+        ],
+        "recommended_stats": [
+          "광기 회복"
+        ],
+        "substitute_stats": []
+      },
+      "covenant": {
+        "main_id": "covenant_reEvolve",
+        "substitutes": [
+          "covenant_vampire",
+          "covenant_grave"
+        ]
+      }
+    }
+  ],
+  "caraboo": [
+    {
+      "settingName": "게임 내 추천",
+      "settings_source": "client-res29",
+      "myeongryun_ssr": {
+        "main_id": "wheel_caraboo_ssr",
+        "substitutes": [
+          "wheel_voltex_of_memory",
+          "wheel_birth_of_soul",
+          "wheel_core_meltdown"
+        ]
+      },
+      "myeongryun_sr": {
+        "main_id": "wheel_non-existent",
+        "substitutes": [
+          "wheel_mind_wall",
+          "wheel_adventure_bag",
+          "wheel_meeting_moment"
+        ]
+      },
+      "myeongryun": {
+        "selection_count": 2,
+        "recommended_ids": [
+          "wheel_caraboo_ssr",
+          "wheel_non-existent"
+        ],
+        "substitute_ids": [
+          "wheel_voltex_of_memory",
+          "wheel_birth_of_soul",
+          "wheel_core_meltdown",
+          "wheel_mind_wall",
+          "wheel_adventure_bag",
+          "wheel_meeting_moment"
+        ],
+        "recommended_stats": [
+          "영역 숙련"
+        ],
+        "substitute_stats": []
+      },
+      "covenant": {
+        "main_id": "covenant_rabbit",
+        "substitutes": [
+          "covenant_twins_white",
+          "covenant_grave"
+        ]
+      }
+    }
   ]
 }

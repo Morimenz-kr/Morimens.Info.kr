@@ -53,3 +53,24 @@ test('Native Lemuria → Strike keeps buffs, preview is repeatable, undo and res
  console.log(JSON.stringify({nativeWasmTiming:timing}));
  console.log(JSON.stringify({sequenceMs:Math.round(performance.now()-started),strike:undone.damage.total,afterLemuria:applied.damage.total,tentacle:applied.initial.tentacleDamage}));
 });
+
+test('기본 광기 입력은 각성체의 실제 최대치와 직접 입력값을 사용한다',async()=>{
+ const read=async name=>JSON.parse(await readFile(new URL('../scarecrow/runtime/'+name,import.meta.url),'utf8'));
+ const catalog=await read('catalog.json'),data=await read('live-data.json');
+ const people=[151844,15564,15582,15589].map(id=>({...structuredClone(data.people.find(p=>p.id===id)),
+  level:60,potency:0,sign:0,training:0,inherent:0,trinkets:[],gear1:'미장착',gear2:'미장착',contract:'미장착'}));
+ const person=people[0],card=person.cards.find(entry=>entry.ulti);
+ const state={keeperId:0,enemies:[{tid:72151,hp:100000,maxHp:100000}]};
+ const call=(kind,input)=>kind==='team'
+  ? Promise.resolve({atk:100,commonProperties:{}})
+  : Promise.resolve({level:input.level,properties:{physique:100},combatProperties:{physique:100,ulti_energy_max:input.tid===person.id?150:100},soulTraining:{stateIds:[]}});
+ const rage=async()=> {
+  const {input}=await makeLiveDamageInput({catalog,call,state,people,person,card});
+  return input.damage.properties.find(x=>x.owner==='actor'&&x.key==='ulti_energy')?.value;
+ };
+ assert.equal(await rage(),150);
+ person.superUltimate=true;
+ assert.equal(await rage(),300);
+ person.rage=0;
+ assert.equal(await rage(),0);
+});

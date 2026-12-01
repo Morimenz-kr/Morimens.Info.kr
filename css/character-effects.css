@@ -779,3 +779,43 @@
 .character-combat-amount--madness { color: #b6ad65; }
 .character-combat-amount--healing { color: #77c68e; }
 .character-combat-amount--key-energy { color: #fff; }
+
+.character-client-recommendation {
+    margin-block: 1rem;
+    padding-inline: 1rem;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #242429;
+}
+
+.character-client-recommendation summary {
+    display: flex;
+    align-items: center;
+}
+
+.character-client-recommendation dl {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    margin: 0;
+    padding-block: 0.5rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.character-client-recommendation dt {
+    align-self: start;
+    padding-block: 0.25rem;
+}
+
+.character-client-recommendation dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+}
+
+.character-client-recommendation dd a {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+}

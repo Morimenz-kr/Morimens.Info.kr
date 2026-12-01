@@ -289,7 +289,9 @@ async function loadExternalData() {
         DB.chars = await resChars.json();
         DB.wheels = await resWheels.json();
         const { usageExtraWheels } = await import('./character-usage-equipment.mjs');
-        DB.wheels.push(...usageExtraWheels.filter(w => !DB.wheels.some(old => old.english_name === w.english_name)));
+        const canonicalWheelIds = new Set(DB.wheels.map(w => w.clientItemId).filter(Number.isSafeInteger));
+        DB.wheels.push(...usageExtraWheels.filter(w => !DB.wheels.some(old => old.english_name === w.english_name))
+            .map(w => ({ ...w, legacyAlias: canonicalWheelIds.has(w.clientItemId) })));
         DB.covenants = await fetch('data/covenant_list.json').then(r => r.ok ? r.json() : []).catch(() => []);
         DB.keys = await resKeys.json();
         window.characterIdentity = window.CharacterIdentity.create(DB.chars);
@@ -1376,6 +1378,7 @@ function renderWheelList() {
 
     // 2. 필터링 로직 확장 (이름 + 설명 + 주옵션)
     DB.wheels.filter(w => {
+        if (w.legacyAlias) return false;
         if (ownedOnlyFilters.wheels && !ownedInventory.wheels.has(w.english_name)) return false;
         // 태그 필터
         if(activeWheelTags.size && !Array.from(activeWheelTags).every(t => (w.tags || []).includes(t))) return false;
@@ -1385,9 +1388,10 @@ function renderWheelList() {
 
         // 검색어 필터 (주옵션인 main_stat 추가)
         if(search) {
+            const names = [w.korean_name, ...(w.name_aliases || [])].filter(Boolean).join(' ');
             const matches = matchesBuilderSearchByQueryType(
-                w.korean_name || '',
-                `${w.korean_name || ''} ${w.description || ''} ${w.main_stat || ''}`,
+                names,
+                `${names} ${w.description || ''} ${w.main_stat || ''}`,
                 search
             );
 

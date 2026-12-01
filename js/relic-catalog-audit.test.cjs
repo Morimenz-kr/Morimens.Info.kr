@@ -9,8 +9,8 @@ const variants = new Map(catalog.relics.flatMap(relic => relic.variants).map(var
 
 test('유물 도감은 일반 도감과 픽맨 변형의 안정 ID를 중복 없이 보존한다', () => {
     assert.equal(catalog.relics.length, 207);
-    assert.equal(catalog.relics.flatMap(relic => relic.variants).length, 538);
-    assert.equal(variants.size, 538);
+    assert.equal(catalog.relics.flatMap(relic => relic.variants).length, 543);
+    assert.equal(variants.size, 543);
     for (const relic of catalog.relics) {
         assert.ok(relic.variants.length > 0, relic.name);
         assert.ok(fs.existsSync(path.join(root, relic.image)), relic.image);
@@ -70,4 +70,27 @@ test('누락된 활동 유물은 실제 이미지와 별도 가마술·박차 �
     for (const tag of ['Genesis_Ogier_Tips_1', 'Genesis_Ogier_Tips_2', 'Genesis_Ogier_Tips_3']) {
         assert.ok(spur.variants[0].description.includes(tag), tag);
     }
+});
+
+test('도감에 연결된 기형 유물 다섯 변형은 망각편과 개별 이미지를 유지한다', () => {
+    for (const id of [13874, 13763, 13908, 13900, 13762]) {
+        const variant = variants.get(id);
+        assert.equal(variant.quality, 'Green');
+        assert.equal(variant.chapter, 'morimens');
+        assert.match(variant.name, /^기형 /);
+        assert.ok(fs.existsSync(path.join(root, variant.image)), variant.image);
+    }
+});
+
+test('성신편의 변경된 발동 조건과 연구 깊이 계수를 유지한다', () => {
+    for (const id of [70709, 70732]) {
+        assert.match(variants.get(id).battleDescription, /처음 두 장의 비파생 명령 카드/);
+    }
+    assert.match(variants.get(78675).battleDescription, /촉수 피해> \[Arg5\]/);
+    assert.equal(variants.get(78675).parameters.find(parameter => parameter.index === 5).expression,
+        'math.ceil(PlayerGrowth*0.1)');
+    assert.match(variants.get(98403).battleDescription, /매 턴 최대 5번/);
+    assert.deepEqual(variants.get(98374).parameters.map(parameter => parameter.expression), [
+        'math.ceil(InsightResearchDepth*0.3)', 'math.ceil(InsightResearchDepth*0.15)'
+    ]);
 });

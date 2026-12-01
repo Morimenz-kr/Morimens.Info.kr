@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const M = window.RosterModel, $ = id => document.getElementById(id);
-const DATA_REVISION = 'res29-20261201-wheel-catalog';
+const DATA_REVISION = 'res29-20261201-catalog-refresh';
 const SHARE_SCOPE_KEY = 'morimens_roster_share_scope_v1';
 const shareScope = value => ['all','characters','wheels'].includes(value) ? value : 'all';
 const builtinPresets = [{id:'defaults',name:'기본값'},{id:'cards',name:'카드만 최대'},{id:'talents',name:'특성만 최대'},{id:'growth',name:'전체 최대 (돌파 포함)'}];
@@ -40,7 +40,7 @@ function filtered(tab=state.tab) {
     const matches=(id,value)=>$(id).value==='all'||$(id).value===value;
     let rows=(tab==='wheels'?state.wheels:state.chars).filter(c=>{
         const isWheel=tab==='wheels', id=isWheel?c.english_name:c.id, e=isWheel?wheel(id):entry(id);
-        return (!query||(window.SearchUtils?window.SearchUtils.matchesSearchText(isWheel?`${c.korean_name} ${c.main_stat}`:state.identity.searchText(c),query):`${c.name||c.korean_name} ${id} ${(c.name_aliases||[]).join(' ')}`.toLowerCase().includes(query)))
+        return (!query||(window.SearchUtils?window.SearchUtils.matchesSearchText(isWheel?[c.korean_name,...(c.name_aliases||[]),c.main_stat].filter(Boolean).join(' '):state.identity.searchText(c),query):`${c.name||c.korean_name} ${id} ${(c.name_aliases||[]).join(' ')}`.toLowerCase().includes(query)))
             &&(isWheel?state.grade==='all'||c.grade===state.grade:matches('availability-filter',state.classification.characterAvailability(c))&&matches('chapter-filter',state.classification.characterChapter(c))&&matches('grade-filter',c.grade))
             &&(state.owned==='all'||(state.owned==='owned'?e.owned:!e.owned))
             &&(isWheel||matches('relems-filter',c.relems)&&matches('class-filter',c.class));

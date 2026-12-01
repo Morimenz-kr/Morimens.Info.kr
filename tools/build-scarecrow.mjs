@@ -140,6 +140,10 @@ for(const name of ['covenant-stats.mjs','covenant-equipment.mjs']) await copy(pa
 for(const name of ['covenant-editor.mjs','covenant-stats.mjs','covenant-equipment.mjs','covenant-simulator-model.mjs','covenant-target.mjs','covenant-transfer.mjs','covenant-transfer-ui.mjs','covenant-share-preview.mjs','covenant_simulator.js','covenant-onboarding.js','feedback.js']) await copy(path.join(root,'js',name),path.join(output,'js',name));
 for(const name of ['covenant-editor.css','pages/covenant-workspace.css']) await copy(path.join(root,'css',name),path.join(output,'css',name));
 await copy(path.join(root,'config'),path.join(output,'config'));
+for (const name of [
+    'usage-plan.mjs','usage-plan-builder.mjs','character-usage-equipment.mjs','character-usage-model.mjs','character-usage-view.mjs']) {
+    await copy(path.join(root,'js',name),path.join(output,'js',name));
+}
 await copy(path.join(source,'fonts'),path.join(output,'js/scarecrow/fonts'));
 await copy(path.join(root,'covenant_simulator.html'),path.join(output,'covenant_simulator.html'));
 await copy(path.join(root,'data/covenant_parts.json'),path.join(output,'data/covenant_parts.json'));
@@ -149,6 +153,8 @@ await copy(path.join(source, 'damage-screen.html'), path.join(output, 'battle.ht
 let html = await read('party_builder.html');
 html = html.replace(/<script src="config\/config.js[^>]*><\/script>[\s\S]*?<\/script>/, ['css/common.css','css/components.css','css/character-effects.css','css/party_builder.css'].map(p => `<link rel="stylesheet" href="${p}">`).join('') + '<script defer src="js/search_utils.js"></script><script defer src="js/character-effects.js"></script>');
 html = html.replace(/<title>[^<]*<\/title>/, '<title>허수아비 · 카드 피해 계산</title>')
+    .replace(/<link[^>]+href="css\/pages\/account\.css[^"]*"[^>]*>/, '')
+    .replace(/<script[^>]+src="(?:config\/firebase-client\.js|js\/account-(?:store\.js|ui\.mjs))[^"]*"[^>]*><\/script>/g, '')
     .replace('</head>', '<link rel="stylesheet" href="original-ui.css"></head>')
     .replace('</body>', '<script src="js/dzone-season.js"></script><script src="growth-presentation.js"></script><script src="prefab-party-card.js"></script><script src="original-ui-adapter.js"></script></body>');
 await writeFile(path.join(output, 'index.html'), html);

@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "resourceVersion": 160,
-  "buildVersion": 51,
+  "resourceVersion": 29,
+  "buildVersion": 12,
   "originDeployment": "d25b1986-1b7d-4360-bd81-48fc141c8ebf",
   "files": {
-    "catalog.json": "46f4934ba52add164f1a94bdf73e3f336f77e6be405666416d41ff4c85d885a2",
+    "catalog.json": "78e2335bc1be505b43d7ff143a712ca80b8563acc44361a52876b2f61a89ed38",
     "data/covenant_parts.json": "f0026317e6e34ce46a9501c6706df39c384892499d975a4e00845b5c4ada45df",
-    "engine.scpack.gz": "728a55d44a43eea4c5122d22cfade9434f3d55ab14cc40def17fb4f5155f50e4",
+    "engine.scpack.gz": "86e363de2f3ba221d12fc11f3366aefcbc4bd31832fc1620bb68e1c4fc297951",
     "gear-contract-18335-1.webp": "bb8741787d4162e69a73a1288269ced6a9e9a035e3a7a75c0d96f52d1ca7f286",
     "gear-contract-18335-2.webp": "8400602ae0368909d62137d57b55e0a9a7efa3e640e1b8e6fad6c6d705b2baa1",
     "gear-contract-18335-3.webp": "b37d8766d174a314eb692f42c7529a3da54af232553997a98df8b0d53a439d66",
@@ -1660,7 +1660,7 @@
     "keeper-99724.png": "a87dbe98d795f540ceca0d131fa4f73935574a039aabdafa792bc5381ee5a341",
     "keeper-9991.png": "08f6bafcf3b2b0e8800cec5c020e1f64066efffa2bf132284f8e7a36c284ac4c",
     "keeper-9995.png": "e9db07bd26c084362e204da0cbb0bfd88540fe1839bf299c272cc024c98581d4",
-    "live-data.json": "f97898e36153dec4f44a0a221d26d12c073e02366f20519532d59f2fae25f062",
+    "live-data.json": "a742cf16869ff0ba77835694d7191eff4c8cae7d4b99c9ab843f29cd2e5bce43",
     "portrait-125346.png": "4952fe56ff928823fe7424d7294153eadef5e0fc354d0f74547fd70df6a6801e",
     "portrait-130226.png": "27af1bfb1345713a6cdc1314ad6ebd8b082761e78595ba068a0a23bbc011f9a8",
     "portrait-130901.png": "8f530aa7b2468ccf1dcf503777b91f977ba41c9d09ddf24a1b680b153b07fbb1",
@@ -1723,7 +1723,7 @@
     "portrait-94450.png": "9403c6245fe2a50c5f0b38af3c5550e668a91e6b3c933896f5fe34181ccf74e0",
     "portrait-95786.png": "bc7aac11dc6cf0fa62332ad0ba6f761fa95891c8b7164b46bfa8166b804605d1",
     "site-equipment-map.json": "3757046f40da9d011f7ff6ae63e19235dd45aa475c288860cd1edb2497c6a4da",
-    "site-key-map.json": "73ce68e1bf74ed387603e7c1d51c65bbd442ee39a703be4b21122e920d1f3f88",
+    "site-key-map.json": "2ce7574d41236a5246fee9027662aba74ff3e44f875b37196f7770591657ec3b",
     "site-contract-map.json": "8d0d80e45623f1a5f23e0d07d8acc490d56882833de21dcb9f3d6958e64554e6",
     "images/live/151844-sd.webp": "0eb97776023aaf3cf5ffaf42dd500a2d4df066cb036ae89466fc249ed5b3c9f1"
   },
@@ -1737,5 +1737,10 @@
     "nativeExpectedRejections": 65,
     "upstreamBrowserParityCases": 37
   },
-  "catalogRevision": "source-id-support-20261114"
+  "catalogRevision": "source-id-support-20261114",
+  "source": "Z1G_2026_11_OB 1.0.29 official CDN",
+  "compatibilityModules": [
+    "data.teamdatautils",
+    "data.dbgteamdatautils"
+  ]
 }

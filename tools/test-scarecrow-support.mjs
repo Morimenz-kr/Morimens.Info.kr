@@ -22,7 +22,7 @@ test('All 84 previously unbound cards and nine Vivian skills use original ID tex
  assert.deepEqual(failures,[]);assert.equal(checked,93);
 });
 test('All six former unsupported entries resolve; new weapon growth and native state initialization work',async()=>{
- const info=await read('.generated/scarecrow/site/build-info.json');assert.deepEqual(info.unsupported,{characters:[],wheels:[],keys:[]});
+ const info=await read('.generated/scarecrow/site/build-info.json');assert.deepEqual(info.unsupported,{characters:[],wheels:[],keys:[],contracts:[]});
  const owner=data.people.find(p=>p.id===151844);assert.ok(owner);assert.deepEqual(catalog.characters.find(c=>c.id===151844).skills,[152500,152506,152505,152501,152584,152503]);
  for(const id of [152952,151737,151763])for(const stage of [0,3,15]){
   const w=catalog.weapons.find(w=>w.id===id);assert.ok(w);const people=party(owner);Object.assign(people[0],{gearId1:id,gear1:w.name,stack1:Math.min(stage,3),refine1:Math.max(0,stage-3)});
@@ -48,4 +48,23 @@ test('Native translation never fabricates missing arguments and respects stages,
  const card={nativeDescription:{texts:{},description:{0:'회복 [Arg1]',3:'회복 [Arg2]'}}};
  assert.equal(nativeCardDescription(card,0),null);assert.equal(nativeCardDescription(card,3,{args:[1,7]}),'회복 7');
  assert.equal(nativeCardDescription(card,0,{args:{1:0.6,n:2}}),'회복 0.6');
+});
+
+test('신왕·툴루는 신규 장비를 장착하고 이벤트 보너스를 원본 엔진으로 계산한다',async()=>{
+ const owner=data.people.find(person=>person.id===153811);
+ assert.ok(owner);
+ assert.ok([156744,155077,153747,153745,73582,129628].every(id=>catalog.weapons.some(wheel=>wheel.id===id)));
+ assert.ok([156484,156485,156486].every(id=>catalog.suits.some(suit=>suit.id===id)));
+ const people=party(owner),tulu=people[0],strike=tulu.cards.find(card=>card.id===153840);
+ const ssr=catalog.weapons.find(wheel=>wheel.id===153747),sr=catalog.weapons.find(wheel=>wheel.id===153745);
+ Object.assign(tulu,{gearId1:ssr.id,gear1:ssr.name,gearId2:sr.id,gear2:sr.name,stack2:3,
+  contractId:156484,contractSlots:Array(6).fill(156484)});
+ const {input}=await makeLiveDamageInput({catalog,call,state:{...state(),keeperId:152378},people,person:tulu,card:strike});
+ assert.equal(input.init.keeperSkill,152378);
+ for(const [activityTime,expected] of [[1796000399,25],[1796000400,50],[1799629200,25]]){
+  const result=await engine.run('calculator',{...input,activityTime});
+  const actor=result.initial.roles.find(role=>role.tid===153811);
+  assert.equal(actor.states.find(effect=>effect.stateId===154257).stateParams[0],expected);
+  assert.ok(result.damage.complete&&result.steps.every(step=>step.accepted));
+ }
 });

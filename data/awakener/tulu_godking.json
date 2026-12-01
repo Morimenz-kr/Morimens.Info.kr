@@ -1,0 +1,33 @@
+{
+  "id": "tulu_godking",
+  "name": "신왕·툴루",
+  "info": {
+    "story": "언젠가 세상 사람들이 레무리아를 망각하더라도, 그분은 여전히 그들의 왕이며, 함께 싸운 이들 한 사람 한 사람의 이름을 불러낼 수 있다.",
+    "relems": "aequor",
+    "rarity": "ur",
+    "class": "assault"
+  },
+  "images": {
+    "thumb": "images/client_art/thumb/tulu_godking.webp",
+    "full": "images/client_art/tide/tulu_godking.webp",
+    "card_art": "images/client_art/tide/tulu_godking.webp"
+  },
+  "skill_kit_ids": {
+    "command_cards": [
+      "tulu_godking_strike",
+      "tulu_godking_defend",
+      "tulu_godking_inscription",
+      "tulu_godking_decree"
+    ],
+    "rouse_skill": "tulu_godking_rouse",
+    "exalt": "tulu_godking_exalt",
+    "overexalt": "tulu_godking_overexalt"
+  },
+  "stats_id": "tulu_godking",
+  "guide": {
+    "strategy": "",
+    "recommended_wheel_id": "wheel_tulu_godking_ssr",
+    "recommended_covenants": [],
+    "recommended_team_ids": []
+  }
+}

@@ -22,7 +22,14 @@ test('Effect ownership survives another character/card being selected',async()=>
  for(const id of [121365,132707]){const effect=input.damage.states.find(s=>s.id===id);assert.equal(effect.owner,'target');assert.equal(effect.targetIndex,0);assert.equal(effect.ownerTid,undefined);assert.equal(effect.casterTid,15563);}
  assert.equal(input.damage.states.find(s=>s.id===3580).owner,'team');
  assert.equal(input.damage.states.find(s=>s.id===53115).ownerTid,15582,'Miriam remains the receiver while Golia acts');
- const preview=await engine.run('calculator',{...input,actions:[]});
+ const supportedStates=new Set(catalog.states.map(state=>state.id));
+ const obsolete=input.damage.states.filter(state=>!supportedStates.has(state.id));
+ if(catalog.resourceVersion===29){
+  assert.deepEqual(obsolete.map(state=>state.id),[3580]);
+  assert.ok(!data.stateSchemas[15563].options.some(state=>state.id===3580));
+ }else assert.deepEqual(obsolete,[]);
+ const states=input.damage.states.filter(state=>supportedStates.has(state.id));
+ const preview=await engine.run('calculator',{...input,damage:{...input.damage,states},actions:[]});
  const enemy=preview.initial.roles.find(r=>r.camp===2);assert.ok(enemy.states.some(s=>s.stateId===121365&&s.layer===25));assert.ok(enemy.states.some(s=>s.stateId===132707&&s.layer===10));
  state.crit='치명';assert.equal((await build()).input.damage.critical,true);
 });

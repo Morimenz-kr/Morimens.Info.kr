@@ -35,7 +35,12 @@
   team.scarecrowGrowth??={};
   const f=team.scarecrowGrowth[id]??={},ref=slot?'refinement2':'refinement',enh=slot?'enhancement2':'enhancement',meta=slot?'_weapon2':'_weapon';
   if(f[meta]!==name){f[ref]='0';f[enh]='0';f[meta]=name;for(const k of Object.keys(f))if(k.startsWith('final-')||k==='properties')delete f[k];}
-  wheelRef.value=Number(f[ref]||0)+Number(f[enh]||0);
+  const maxStage=Math.max(...Object.keys(weapon.growth.levels).map(Number));
+  const savedStage=Number(f[ref]||0)+Number(f[enh]||0);
+  wheelRef.max=String(maxStage);
+  wheelRef.disabled=maxStage===0;
+  if(savedStage>maxStage){f[ref]=String(Math.min(maxStage,3));f[enh]=String(Math.max(maxStage-3,0));}
+  wheelRef.value=String(Math.min(savedStage,maxStage));
   const stage=Number(wheelRef.value);
   wheelGrowth.querySelector('#scarecrow-wheel-refinement-value').innerHTML=ScarecrowGrowth.stage(Math.min(stage,3),Math.max(stage-3,0),{plus:true});
   wheelRef.setAttribute('aria-valuetext',stage>3?'3돌파 +'+(stage-3):stage+'돌파');

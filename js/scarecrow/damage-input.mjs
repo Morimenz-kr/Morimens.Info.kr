@@ -1,6 +1,6 @@
 import {levelStage} from './level-stage.mjs';
 import {researchTeamHp} from './account-growth.mjs';
-export async function makeDamageInput({catalog,call,party,chapter,accountLevel,actor,skill,skillLevel,keeper=0,relics=[],seed=12345}){
+export async function makeDamageInput({catalog,call,party,chapter,accountLevel,actor,skill,skillLevel,keeper=0,relics=[],seed=12345,activityTime=Math.floor(Date.now()/1000)}){
  if(party.length!==4||new Set(party.map(p=>p.tid)).size!==4)throw new Error('서로 다른 각성체 네 명을 선택하세요.');
  const builds=[],members=[],preparedStates=[];
  for(const p of party){
@@ -11,7 +11,7 @@ export async function makeDamageInput({catalog,call,party,chapter,accountLevel,a
   for(const s of Array.isArray(b.states)?b.states:[])preparedStates.push({id:s.id,layers:s.layers,params:s.params??null,scope:s.targetScope??null,ownerTid:s.owner==='player'?0:p.tid,casterTid:s.caster==='player'?0:p.tid});
  }
  const team=await call('team',{members}),hp=researchTeamHp(builds,accountLevel,catalog.accountGrowth);
- const input={prepareSchoolStageStates:'original-active-roots-once',prepareAwakerStageStates:'original-active-roots-once',prepareAwakerPassiveStates:'original-selected-roots-once',prepareWeaponStageStates:true,expressionProfile:'original-runtime-load',uiMetadata:true,preparedStates,
+ const input={activityTime,prepareSchoolStageStates:'original-active-roots-once',prepareAwakerStageStates:'original-active-roots-once',prepareAwakerPassiveStates:'original-selected-roots-once',prepareWeaponStageStates:true,expressionProfile:'original-runtime-load',uiMetadata:true,preparedStates,
  init:{gameplayType:1,playerLevel:accountLevel,battleTid:8259,stageId:8191,difficultyId:0,randomseed:seed,cards:[{uid:1000000,tid:skill,level:skillLevel,deck:'HandDeck'}],backupAwakeCards:members.flatMap(m=>m.slots.filter(s=>catalog.skills[String(s.tid)]?.slot==='Slot_Awake')),relics:relics.map((tid,index)=>({tid,uid:2000000+index,camp:1,stateUids:[],stateUid2TargetUid:{},descArgs:[]})),stateList:[],statistics:{},skipTimer:true,isMock:true,roleData:members,copyProperties:{...team.commonProperties,hp:hp.hp,max_hp:hp.hp,atk:team.atk,energy:100,death_resist:hp.remainingDeathResistance},...(keeper?{keeperSkill:keeper}:{}),selectedKeeperSkill:{},unlockedKeeperSkillItems:keeper?[keeper]:[],worldAttrs:{},schoolMap:{},lives:1,gameSpeed:1,coverMonsters:{Monster1:72151,MonsterPoint1:1,MonsterHp1:100000000}},
  damage:{actorTid:party[actor].tid,skillTid:skill,skillLevel,cardUid:1000000,states:[],properties:[],history:[]},actions:[]};
  return {input,builds,team,hp};

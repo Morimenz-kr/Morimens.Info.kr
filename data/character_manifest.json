@@ -87,10 +87,6 @@
     "relems": "chaos",
     "class": "chorus",
     "grade": "ssr",
-    "pending_data": [
-      "settings",
-      "gachatype"
-    ],
     "name_aliases": [
       "비비안"
     ],
@@ -104,9 +100,6 @@
     "relems": "chaos",
     "class": "warden",
     "grade": "ssr",
-    "pending_data": [
-      "settings"
-    ],
     "name_aliases": [
       "서약·오지에"
     ],
@@ -324,10 +317,7 @@
       "신왕 툴루",
       "신왕툴루"
     ],
-    "release_date": "2026-11-30",
-    "pending_data": [
-      "settings"
-    ]
+    "release_date": "2026-11-30"
   },
   {
     "id": "aurita",
@@ -547,10 +537,6 @@
     "relems": "caro",
     "class": "warden",
     "grade": "ssr",
-    "pending_data": [
-      "settings",
-      "dimensional_image"
-    ],
     "name_aliases": [
       "카라부"
     ],

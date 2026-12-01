@@ -9,7 +9,7 @@ test('D-Zone selection resolves stable IDs across all archived/current stat reco
 test('Enemy count is explicit, never an extra fallback monster',()=>{
  assert.throws(()=>validateEnemies([]),/1~7/);assert.throws(()=>validateEnemies(Array(8).fill({tid:14111})),/1~7/);assert.throws(()=>validateEnemies([{tid:0}]),/다시 선택/);validateEnemies(Array(7).fill({tid:14111}));
 });
-test('All 136 D-Zone enemy IDs initialize with their real passive states in res160',async()=>{
+test('All 136 D-Zone enemy IDs initialize with their real passive states in the packaged engine',async()=>{
  const catalog=await read('scarecrow/runtime/catalog.json'),data=await read('scarecrow/runtime/live-data.json'),engine=new ScarecrowEngine();await engine.initialize(gunzipSync(await readFile(new URL('../scarecrow/runtime/engine.scpack.gz',import.meta.url))));
  const people=['폴룩스','카티구라','오지에','판디아'].map(name=>structuredClone(data.people.find(p=>p.name===name)));for(const p of people)Object.assign(p,{level:60,potency:0,sign:0,training:0,inherent:0,trinkets:[],gear1:'미장착',gear2:'미장착',contract:'미장착'});
  const cache=new Map(),call=async(k,v)=>{const key=k+JSON.stringify(v);if(!cache.has(key))cache.set(key,engine.run(k,v));return structuredClone(await cache.get(key));};
