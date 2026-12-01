@@ -5257,7 +5257,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5270,9 +5270,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_181.png",
           "parameters": []
@@ -5290,7 +5290,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5303,9 +5303,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_178.png",
           "parameters": []
@@ -5323,7 +5323,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5336,9 +5336,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_177.png",
           "parameters": []
@@ -5356,7 +5356,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5369,9 +5369,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_175.png",
           "parameters": [
@@ -5444,7 +5444,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5457,9 +5457,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_174.png",
           "parameters": []
@@ -5477,7 +5477,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5490,9 +5490,9 @@
           "chapterLabel": "성신편",
           "source": "pickman",
           "sourceLabel": "픽맨 생성",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_171.png",
           "parameters": []
@@ -5510,7 +5510,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5523,9 +5523,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_167.png",
           "parameters": []
@@ -5543,7 +5543,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5556,9 +5556,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_165.png",
           "parameters": []
@@ -5576,7 +5576,7 @@
         "morimens"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -5589,9 +5589,9 @@
           "chapterLabel": "망각편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_163.png",
           "parameters": []
@@ -12238,7 +12238,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -12251,9 +12251,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_179.png",
           "parameters": [
@@ -13982,7 +13982,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -13995,9 +13995,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_173.png",
           "parameters": [
@@ -14055,7 +14055,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14068,9 +14068,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_168.png",
           "parameters": []
@@ -14128,7 +14128,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14141,9 +14141,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_166.png",
           "parameters": [
@@ -14348,7 +14348,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14361,9 +14361,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_164.png",
           "parameters": [
@@ -14453,7 +14453,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14466,9 +14466,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_180.png",
           "parameters": [
@@ -14571,7 +14571,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14584,9 +14584,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_169.png",
           "parameters": []
@@ -14604,7 +14604,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14617,9 +14617,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_176.png",
           "parameters": [
@@ -14650,7 +14650,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14663,9 +14663,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_182.png",
           "parameters": []
@@ -14716,7 +14716,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14729,9 +14729,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_185.png",
           "parameters": []
@@ -14749,7 +14749,7 @@
         "stars"
       ],
       "tiers": [
-        "gold"
+        "special"
       ],
       "variants": [
         {
@@ -14762,9 +14762,9 @@
           "chapterLabel": "성신편",
           "source": "standard",
           "sourceLabel": "",
-          "tier": "gold",
-          "tierLabel": "황금",
-          "quality": "Orange",
+          "tier": "special",
+          "tierLabel": "특수",
+          "quality": "Purple",
           "relicGroup": 999,
           "iconSource": "Icon/Relic/Icon_Creation_184.png",
           "parameters": []

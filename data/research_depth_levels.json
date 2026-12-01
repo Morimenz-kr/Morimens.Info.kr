@@ -425,281 +425,281 @@
       "level": 61,
       "biological": 2.28,
       "material": 787,
-      "spiritRate": 286,
-      "spirit": 2250.82
+      "spiritRate": 292.24,
+      "spirit": 2299.9288
     },
     {
       "level": 62,
       "biological": 2.31,
       "material": 805,
-      "spiritRate": 292,
-      "spirit": 2350.6
+      "spiritRate": 303.93,
+      "spirit": 2446.6365
     },
     {
       "level": 63,
       "biological": 2.34,
       "material": 824,
-      "spiritRate": 298,
-      "spirit": 2455.52
+      "spiritRate": 316.087,
+      "spirit": 2604.55688
     },
     {
       "level": 64,
       "biological": 2.37,
       "material": 838,
-      "spiritRate": 306,
-      "spirit": 2564.28
+      "spiritRate": 328.73,
+      "spirit": 2754.7574
     },
     {
       "level": 65,
       "biological": 2.44,
       "material": 858,
-      "spiritRate": 312,
-      "spirit": 2676.96
+      "spiritRate": 341.879,
+      "spirit": 2933.32182
     },
     {
       "level": 66,
       "biological": 2.47,
       "material": 877,
-      "spiritRate": 318,
-      "spirit": 2788.86
+      "spiritRate": 355.555,
+      "spirit": 3118.21735
     },
     {
       "level": 67,
       "biological": 2.5,
       "material": 897,
-      "spiritRate": 324,
-      "spirit": 2906.28
+      "spiritRate": 369.777,
+      "spirit": 3316.8996899999997
     },
     {
       "level": 68,
       "biological": 2.53,
       "material": 917,
-      "spiritRate": 332,
-      "spirit": 3044.44
+      "spiritRate": 384.568,
+      "spirit": 3526.48856
     },
     {
       "level": 69,
       "biological": 2.57,
       "material": 938,
-      "spiritRate": 338,
-      "spirit": 3170.44
+      "spiritRate": 399.951,
+      "spirit": 3751.54038
     },
     {
       "level": 70,
       "biological": 2.6,
       "material": 959,
-      "spiritRate": 344,
-      "spirit": 3298.96
+      "spiritRate": 415.949,
+      "spirit": 3988.95091
     },
     {
       "level": 71,
       "biological": 2.61,
       "material": 969,
-      "spiritRate": 346,
-      "spirit": 3352.74
+      "spiritRate": 432.587,
+      "spirit": 4191.76803
     },
     {
       "level": 72,
       "biological": 2.63,
       "material": 980,
-      "spiritRate": 348,
-      "spirit": 3410.4
+      "spiritRate": 449.89,
+      "spirit": 4408.9220000000005
     },
     {
       "level": 73,
       "biological": 2.64,
       "material": 990,
-      "spiritRate": 350,
-      "spirit": 3465
+      "spiritRate": 467.886,
+      "spirit": 4632.0714
     },
     {
       "level": 74,
       "biological": 2.66,
       "material": 1001,
-      "spiritRate": 352,
-      "spirit": 3523.52
+      "spiritRate": 486.601,
+      "spirit": 4870.87601
     },
     {
       "level": 75,
       "biological": 2.67,
       "material": 1011,
-      "spiritRate": 354,
-      "spirit": 3578.94
+      "spiritRate": 506.065,
+      "spirit": 5116.31715
     },
     {
       "level": 76,
       "biological": 2.68,
       "material": 1022,
-      "spiritRate": 356,
-      "spirit": 3638.32
+      "spiritRate": 526.308,
+      "spirit": 5378.867759999999
     },
     {
       "level": 77,
       "biological": 2.7,
       "material": 1032,
-      "spiritRate": 358,
-      "spirit": 3694.56
+      "spiritRate": 547.36,
+      "spirit": 5648.7552000000005
     },
     {
       "level": 78,
       "biological": 2.71,
       "material": 1043,
-      "spiritRate": 360,
-      "spirit": 3754.8
+      "spiritRate": 569.254,
+      "spirit": 5937.31922
     },
     {
       "level": 79,
       "biological": 2.73,
       "material": 1053,
-      "spiritRate": 362,
-      "spirit": 3811.86
+      "spiritRate": 592.025,
+      "spirit": 6234.023249999999
     },
     {
       "level": 80,
       "biological": 2.74,
       "material": 1064,
-      "spiritRate": 364,
-      "spirit": 3872.96
+      "spiritRate": 615.706,
+      "spirit": 6551.1118400000005
     },
     {
       "level": 81,
       "biological": 2.76,
       "material": 1074,
-      "spiritRate": 366,
-      "spirit": 3930.84
+      "spiritRate": 640.334,
+      "spirit": 6877.187159999999
     },
     {
       "level": 82,
       "biological": 2.77,
       "material": 1085,
-      "spiritRate": 368,
-      "spirit": 3992.8
+      "spiritRate": 665.947,
+      "spirit": 7225.52495
     },
     {
       "level": 83,
       "biological": 2.79,
       "material": 1095,
-      "spiritRate": 370,
-      "spirit": 4051.5
+      "spiritRate": 692.585,
+      "spirit": 7583.80575
     },
     {
       "level": 84,
       "biological": 2.8,
       "material": 1106,
-      "spiritRate": 372,
-      "spirit": 4114.32
+      "spiritRate": 720.288,
+      "spirit": 7966.38528
     },
     {
       "level": 85,
       "biological": 2.81,
       "material": 1116,
-      "spiritRate": 374,
-      "spirit": 4173.84
+      "spiritRate": 749.1,
+      "spirit": 8359.956
     },
     {
       "level": 86,
       "biological": 2.83,
       "material": 1127,
-      "spiritRate": 376,
-      "spirit": 4237.52
+      "spiritRate": 779.064,
+      "spirit": 8780.05128
     },
     {
       "level": 87,
       "biological": 2.84,
       "material": 1137,
-      "spiritRate": 378,
-      "spirit": 4297.86
+      "spiritRate": 810.227,
+      "spirit": 9212.28099
     },
     {
       "level": 88,
       "biological": 2.86,
       "material": 1148,
-      "spiritRate": 380,
-      "spirit": 4362.4
+      "spiritRate": 842.636,
+      "spirit": 9673.46128
     },
     {
       "level": 89,
       "biological": 2.87,
       "material": 1158,
-      "spiritRate": 382,
-      "spirit": 4423.56
+      "spiritRate": 876.341,
+      "spirit": 10148.02878
     },
     {
       "level": 90,
       "biological": 2.89,
       "material": 1169,
-      "spiritRate": 384,
-      "spirit": 4488.96
+      "spiritRate": 911.395,
+      "spirit": 10654.20755
     },
     {
       "level": 91,
       "biological": 2.9,
       "material": 1179,
-      "spiritRate": 386,
-      "spirit": 4550.94
+      "spiritRate": 947.85,
+      "spirit": 11175.151500000002
     },
     {
       "level": 92,
       "biological": 2.92,
       "material": 1190,
-      "spiritRate": 388,
-      "spirit": 4617.2
+      "spiritRate": 985.765,
+      "spirit": 11730.603500000001
     },
     {
       "level": 93,
       "biological": 2.93,
       "material": 1200,
-      "spiritRate": 390,
-      "spirit": 4680
+      "spiritRate": 1025.195,
+      "spirit": 12302.34
     },
     {
       "level": 94,
       "biological": 2.94,
       "material": 1211,
-      "spiritRate": 392,
-      "spirit": 4747.12
+      "spiritRate": 1066.203,
+      "spirit": 12911.718329999998
     },
     {
       "level": 95,
       "biological": 2.96,
       "material": 1221,
-      "spiritRate": 394,
-      "spirit": 4810.74
+      "spiritRate": 1108.851,
+      "spirit": 13539.070710000002
     },
     {
       "level": 96,
       "biological": 2.97,
       "material": 1232,
-      "spiritRate": 396,
-      "spirit": 4878.72
+      "spiritRate": 1153.205,
+      "spirit": 14207.485599999998
     },
     {
       "level": 97,
       "biological": 2.99,
       "material": 1242,
-      "spiritRate": 398,
-      "spirit": 4943.16
+      "spiritRate": 1199.333,
+      "spirit": 14895.715860000002
     },
     {
       "level": 98,
       "biological": 3,
       "material": 1253,
-      "spiritRate": 400,
-      "spirit": 5012
+      "spiritRate": 1247.307,
+      "spirit": 15628.756710000001
     },
     {
       "level": 99,
       "biological": 3.02,
       "material": 1263,
-      "spiritRate": 402,
-      "spirit": 5077.26
+      "spiritRate": 1297.199,
+      "spirit": 16383.623370000001
     },
     {
       "level": 100,
       "biological": 3.03,
       "material": 1274,
-      "spiritRate": 404,
-      "spirit": 5146.96
+      "spiritRate": 1349.087,
+      "spirit": 17187.36838
     }
   ]
 }

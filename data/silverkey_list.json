@@ -19,12 +19,12 @@
       "spirit": false,
       "vitalIndirect": true,
       "formulas": [
-        "PlayerGrowth*0.1,PlayerGrowth*0.1,math.ceil(PlayerRole.max_hp*0.25)",
-        "PlayerRole.hp/PlayerRole.max_hp<=0.25"
+        "PlayerGrowth*0.1,PlayerGrowth*0.1,math.ceil(PlayerRole.max_hp*0.25)"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "쥐의 지혜",
@@ -44,10 +44,13 @@
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "3"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "순백의 첫 만남",
@@ -71,7 +74,8 @@
       "formulas": []
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "불평등한 교환",
@@ -94,12 +98,13 @@
       "formulas": []
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "불멸의 장례식",
     "english_name": "key_funeral",
-    "description": "모든 각성체가 광기를 15점 획득하고, 다음 턴 시작 시 최대 HP의 5%에 해당하는 희생을 획득한다.",
+    "description": "모든 각성체가 광기를 15점 획득하고, 다음 턴 시작 시 최대 HP의 5%만큼 헌신의 제사를 획득한다. 「머피」: 「나선 역류」 1장을 드로우한다.",
     "image_path": "images/client_art/key/key_funeral-40c973d522.webp",
     "tags": [
       "광기 획득",
@@ -108,20 +113,20 @@
     "source": "스토리 - 망각편 6장 클리어",
     "clientItemId": 9995,
     "clientSkillId": 4582,
-    "effectFormula": "모든 각성체가 광기를 15*chaostype2_ks_def_perpt 획득하고, 다음 턴 시작 시 최대 HP의 5%에 해당하는 희생을 획득한다.",
-    "rawEffect": "모든 각성체가 15의 광기를 획득하고, 다음 턴 시작 시 최대 HP의 5%만큼 희생을 획득한다.",
+    "effectFormula": "모든 각성체가 광기를 15*chaostype2_ks_def_perpt 획득하고, 다음 턴 시작 시 최대 HP의 5%만큼 헌신의 제사를 획득한다. 「머피」: 「나선 역류」 1장을 드로우한다.",
+    "rawEffect": "모든 각성체가 광기를 [Arg1]pt 획득하고, 다음 턴 시작 시 최대 HP의 5%만큼 헌신의 제사를 획득한다. 「머피」: 「나선 역류」 1장을 드로우한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_08.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": true,
       "formulas": [
-        "15*chaostype2_ks_def_per,5,math.ceil(PlayerRole.max_hp*0.05)",
-        "36013,Arg2*PlayerRole.max_hp*0.01"
+        "15*chaostype2_ks_def_per,5,math.ceil(PlayerRole.max_hp*0.05)"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "영원한 집착",
@@ -146,7 +151,8 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "머릿속의 목소리",
@@ -173,7 +179,8 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "작은 소원",
@@ -193,15 +200,18 @@
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "35*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "오레타의 보물",
     "english_name": "key_aureta",
-    "description": "덱에서 산출력 소모가 가장 낮은 카드 3장을 드로우한다. 현재 영역이 「심해」일 경우, 추가로 촉수 피해가 11점 증가한다.",
+    "description": "드로우 덱에서 행동력 소비가 가장 낮은 카드 3장을 드로우한다. 현재 영역이 「심해」라면, 추가로 촉수 피해가 11점 증가한다. 「오레타」: 이번 턴 다음 「샘 분열」이 추가 2회 발동한다.",
     "image_path": "images/client_art/key/key_aureta-89bd6bfbdd.webp",
     "tags": [
       "드로우",
@@ -210,8 +220,8 @@
     "source": "의식잠항 - 언제나처럼",
     "clientItemId": 36801,
     "clientSkillId": 36800,
-    "effectFormula": "덱에서 산출력 소모가 가장 낮은 카드 3장을 드로우한다. 현재 영역이 「심해」일 경우, 추가로 촉수 피해가 PlayerGrowth*0.01*chaostype2_ks_atk_perpt 증가한다.",
-    "rawEffect": "덱에서 행동력 소모pt가 가장 낮은 카드 [Arg1]장을 드로우한다. 현재 계역이 「심해」일 경우, 추가로 촉수 피해가 [Arg2]pt 증가한다.",
+    "effectFormula": "드로우 덱에서 행동력 소비가 가장 낮은 카드 3장을 드로우한다. 현재 영역이 「심해」라면, 추가로 촉수 피해가 PlayerGrowth*0.01*chaostype2_ks_atk_perpt 증가한다. 「오레타」: 이번 턴 다음 「샘 분열」이 추가 2회 발동한다.",
+    "rawEffect": "드로우 덱에서 행동력 소비가 가장 낮은 카드 [Arg1]장을 드로우한다. 현재 영역이 「심해」라면, 추가로 촉수 피해가 [Arg2]pt 증가한다. 「오레타」: 이번 턴 다음 「샘 분열」이 추가 2회 발동한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_10.png",
     "researchDependencies": {
       "material": true,
@@ -222,12 +232,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "포효하는 피와 모래",
     "english_name": "key_blood",
-    "description": "각성체 1명을 선택하여 광기를 20점 획득시킨다. 힘을 22점 획득한다. 현재 영역이 「혈육」일 경우, 배아 융합이 20 증가하지만 현재 HP의 10%를 잃는다.",
+    "description": "각성체 1명을 선택하여 광기를 20점 획득시킨다. 힘을 22점 획득한다. 현재 영역이 「혈육」일 경우, 배아 융합이 40 증가하지만 현재 HP의 10%를 잃는다. 「유우하시」: 이번 전투에서 이후 사용하는 「피와 모래의 찬가」의 힘 배율이 1배 증가한다.",
     "image_path": "images/client_art/key/key_blood-d6bfe94352.webp",
     "tags": [
       "힘 획득",
@@ -238,24 +249,25 @@
     "source": "의식잠항 - 피와 모래",
     "clientItemId": 36813,
     "clientSkillId": 36807,
-    "effectFormula": "각성체 1명을 선택하여 광기를 20*chaostype2_ks_def_perpt 획득시킨다. 힘을 PlayerGrowth*0.02*chaostype2_ks_atk_perpt 획득한다. 현재 영역이 「혈육」일 경우, 배아 융합이 20*chaostype2_ks_def_per 증가하지만 현재 HP의 10%를 잃는다.",
-    "rawEffect": "1 명의 웨이크업 바디를 선택하여 [Arg2] 점의 광기를 얻게 하고, [Arg3] 점의 힘을 얻습니다. 현재 경계역이 「혈육」인 경우, 배아 융합 + [Arg4]가 추가로 적용되지만, 현재 생명의 10%를 잃습니다.",
+    "effectFormula": "각성체 1명을 선택하여 광기를 20*chaostype2_ks_def_perpt 획득시킨다. 힘을 PlayerGrowth*0.02*chaostype2_ks_atk_perpt 획득한다. 현재 영역이 「혈육」일 경우, 배아 융합이 40*chaostype2_ks_def_per 증가하지만 현재 HP의 10%를 잃는다. 「유우하시」: 이번 전투에서 이후 사용하는 「피와 모래의 찬가」의 힘 배율이 1배 증가한다.",
+    "rawEffect": "각성체 1명을 선택해 광기를 [Arg2]pt 획득하고, 힘 [Arg3]pt를 획득한다. 현재 영역이 「혈육」일 경우, 추가로 배아 융합이 [Arg4] 증가하지만, 현재 HP의 10%를 잃는다. 「유우하시」: 이번 전투에서 이후 사용하는 「피와 모래의 찬가」의 힘 배율이 1배 증가한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_11.png",
     "researchDependencies": {
       "material": true,
       "spirit": false,
       "vitalIndirect": true,
       "formulas": [
-        "math.floor(PlayerRole.hp*0.1),20*chaostype2_ks_def_per,PlayerGrowth*0.02*chaostype2_ks_atk_per,20*chaostype2_ks_def_per"
+        "math.floor(PlayerRole.hp*0.1),20*chaostype2_ks_def_per,PlayerGrowth*0.02*chaostype2_ks_atk_per,40*chaostype2_ks_def_per"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "마지막 서약",
     "english_name": "key_last_pledge",
-    "description": "임시 크리티컬 확률 25%와 임시 힘 22점을 획득한다. 보스전이며 이번 턴에 아직 카드를 사용하지 않았다면, 죽음 저항을 1회 시도한다. 성공 시 방어막을 430점 획득하며, 이 방어막 획득 효과는 전투당 1회만 발동한다.",
+    "description": "임시 크리티컬 확률 25%와 임시 힘 65점을 획득한다. 보스전이며 이번 턴에 아직 카드를 사용하지 않았다면, 죽음 저항을 1회 시도한다. 성공 시 방어막을 860점 획득하며, 이 방어막 획득 효과는 전투당 1회만 발동한다. 「오지에」: 이번 턴 오지에의 명령 카드가 부여하는 방어막이 50% 증가한다.",
     "image_path": "images/client_art/key/key_last_pledge-1cd0cccf2f.webp",
     "tags": [
       "크리티컬 확률 증가",
@@ -266,24 +278,25 @@
     "source": "의식 잠항 - 기사의 소원",
     "clientItemId": 36814,
     "clientSkillId": 36809,
-    "effectFormula": "임시 크리티컬 확률 25*chaostype2_ks_def_per%와 임시 힘 PlayerGrowth*0.02*chaostype2_ks_atk_perpt를 획득한다. 보스전이며 이번 턴에 아직 카드를 사용하지 않았다면, 죽음 저항을 1회 시도한다. 성공 시 방어막을 [Block:PlayerGrowth*0.4]pt 획득하며, 이 방어막 획득 효과는 전투당 1회만 발동한다.",
-    "rawEffect": "임시 치명타율 [Arg1]%와 임시 힘 [Arg2]pt를 획득한다. 보스전이며 이번 턴에 아직 카드를 사용하지 않았다면, 죽음 저항을 [Arg3]회 시도한다. 성공 시 실드를 [Block:Arg4]pt 획득하며, 이 효과는 [Arg5]회만 발동한다.",
+    "effectFormula": "임시 크리티컬 확률 25*chaostype2_ks_def_per%와 임시 힘 PlayerGrowth*0.06*chaostype2_ks_atk_perpt를 획득한다. 보스전이며 이번 턴에 아직 카드를 사용하지 않았다면, 죽음 저항을 1회 시도한다. 성공 시 방어막을 [Block:PlayerGrowth*0.8]pt 획득하며, 이 방어막 획득 효과는 전투당 1회만 발동한다. 「오지에」: 이번 턴 오지에의 명령 카드가 부여하는 방어막이 50% 증가한다.",
+    "rawEffect": "임시 치명타율 [Arg1]%와 임시 힘 [Arg2]pt를 획득한다. 보스전이며 이번 턴에 아직 카드를 사용하지 않았다면, 죽음 저항을 [Arg3]회 시도한다. 성공 시 방어막 [Block:Arg4]pt를 획득하며, 이 효과는 [Arg5]회만 발동한다. 「오지에」: 이번 턴 오지에의 명령 카드가 부여하는 방어막이 [Arg6]% 증가한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_09.png",
     "researchDependencies": {
       "material": true,
       "spirit": false,
       "vitalIndirect": false,
       "formulas": [
-        "25*chaostype2_ks_def_per,PlayerGrowth*0.02*chaostype2_ks_atk_per,1,PlayerGrowth*0.4,1"
+        "25*chaostype2_ks_def_per,PlayerGrowth*0.06*chaostype2_ks_atk_per,1,PlayerGrowth*0.8,1,50"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "순간의 영원",
     "english_name": "key_moment",
-    "description": "산출력 1점을 획득한다. 각성체 1명을 선택하여, 그 각성체의 「타격」 1장과 「방어」 1장의 원본 복사본을 손에 넣고, 해당 카드들에게 소모와 허무를 부여한다. 현재 영역이 「초차원」일 경우, 추가로 임시 힘 22점과 임시 경계 6점을 획득한다.",
+    "description": "행동력 1점을 획득한다. 각성체 1명을 선택하여, 그 각성체의 「타격」 1장과 「방어」 1장의 기본 복제본을 손에 넣고, 해당 카드들에게 소모와 허무를 부여한다. 현재 영역이 「초차원」일 경우, 추가로 임시 힘 22점과 임시 경계 6점을 획득한다. 「에리카」: 이번 턴 다음 에리카의 「타격」과 「방어」가 추가 1회 발동한다.",
     "image_path": "images/client_art/key/key_moment-9936e5fd08.webp",
     "tags": [
       "카드 추가",
@@ -296,8 +309,8 @@
     "source": "의식잠항 - 뒤틀린 핵",
     "clientItemId": 36815,
     "clientSkillId": 36808,
-    "effectFormula": "산출력 1pt를 획득한다. 각성체 1명을 선택하여, 그 각성체의 「타격」 1장과 「방어」 1장의 원본 복사본을 손에 넣고, 해당 카드들에게 소모와 허무를 부여한다. 현재 영역이 「초차원」일 경우, 추가로 임시 힘 PlayerGrowth*0.02*chaostype2_ks_atk_perpt와 임시 경계 PlayerGrowth*0.005pt를 획득한다.",
-    "rawEffect": "행동력 [Arg4]pt를 획득한다. 각성체 1명을 선택하여, 그 각성체의 「타격」 [Arg1]장과 「방어」 [Arg1]장의 원본 복사본을 손에 넣고, 해당 카드들에게 소모와 허무를 부여한다. 현재 계역이 「초차원」일 경우, 추가로 임시 힘 [Arg2]pt와 임시 경계 [Arg3]pt를 획득한다.",
+    "effectFormula": "행동력 1pt를 획득한다. 각성체 1명을 선택하여, 그 각성체의 「타격」 1장과 「방어」 1장의 기본 복제본을 손에 넣고, 해당 카드들에게 소모와 허무를 부여한다. 현재 영역이 「초차원」일 경우, 추가로 임시 힘 PlayerGrowth*0.02*chaostype2_ks_atk_perpt와 임시 경계 PlayerGrowth*0.005pt를 획득한다. 「에리카」: 이번 턴 다음 에리카의 「타격」과 「방어」가 추가 1회 발동한다.",
+    "rawEffect": "행동력 [Arg4]pt를 획득한다. 각성체 1명을 선택하여, 그 각성체의 「타격」 [Arg1]장과 「방어」 [Arg1]장의 기본 복제본을 손에 넣고, 해당 카드들에게 소모와 허무를 부여한다. 현재 영역이 「초차원」일 경우, 추가로 임시 힘 [Arg2]pt와 임시 경계 [Arg3]pt를 획득한다. 「에리카」: 이번 턴 다음 에리카의 「타격」과 「방어」가 추가 1회 발동한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_12.png",
     "researchDependencies": {
       "material": true,
@@ -308,12 +321,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "뼈를 침식하는 포옹",
     "english_name": "key_born",
-    "description": "산출력 1점을 획득하고, 다음 턴 시작 시 방어막을 108점 획득한다. 현재 영역이 「심해」이고 「조수」 태세일 경우, 대신 촉수 1개를 생성한다.",
+    "description": "행동력 1점을 획득하고, 다음 턴 시작 시 방어막 108점을 획득한다. 현재 영역이 「심해」이고 「조수」 태세라면, 방어막을 획득하는 대신 촉수 1개를 생성한다. 「산」: 손에 있는 산의 명령 카드가 다음 사용 전까지 예비와 보존을 얻는다.",
     "image_path": "images/client_art/key/key_born-4bdd2852d7.webp",
     "tags": [
       "방어막 획득",
@@ -323,8 +337,8 @@
     "source": "의식잠항 - 노래처럼 조각된",
     "clientItemId": 36847,
     "clientSkillId": 36845,
-    "effectFormula": "산출력 1pt를 획득하고, 다음 턴 시작 시 방어막을 [Block:PlayerGrowth*0.1*chaostype2_ks_def_per]pt 획득한다. 현재 영역이 「심해」이고 「조수」 태세일 경우, 대신 촉수 1개를 생성한다.",
-    "rawEffect": "행동력을 [Arg1]pt 획득하고, 다음 턴 시작 시 실드를 [Block:Arg2]pt 획득한다. 현재 계역이 「심해」이며 「조수」 자세일 경우, 효과가 [Arg3]개의 촉수를 생성하는 것으로 변경된다.",
+    "effectFormula": "행동력 1pt를 획득하고, 다음 턴 시작 시 방어막 [Block:PlayerGrowth*0.1]pt를 획득한다. 현재 영역이 「심해」이고 「조수」 태세라면, 방어막을 획득하는 대신 촉수 1개를 생성한다. 「산」: 손에 있는 산의 명령 카드가 다음 사용 전까지 예비와 보존을 얻는다.",
+    "rawEffect": "행동력 [Arg1]pt를 획득하고, 다음 턴 시작 시 방어막 [Block:Arg2]pt를 획득한다. 현재 영역이 「심해」이고 「조수」 태세라면, 방어막을 획득하는 대신 촉수 [Arg3]개를 생성한다. 「산」: 손에 있는 산의 명령 카드가 다음 사용 전까지 예비와 보존을 얻는다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_14.png",
     "researchDependencies": {
       "material": true,
@@ -335,12 +349,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "호숫가의 회상",
     "english_name": "key_lakeside",
-    "description": "HP가 가장 높은 적에게 중독 551점을 부여하고, 방어막을 65점 획득한다. 이번 턴에 「포식」이 발동했다면, 방어막을 획득하는 대신 해당 적의 중독 절반을 발동시킨다.",
+    "description": "HP가 가장 높은 적에게 중독 963점을 부여하고, 방어막 65점을 획득한다. 이번 턴에 「포식」이 발동했다면, 해당 적의 중독 50%를 발동시킨다. 「아그리파」: 이번 턴 다음 「마지못한 자비」의 방어막 횟수 +2.",
     "image_path": "images/client_art/key/key_lakeside-a223f8d497.webp",
     "tags": [
       "중독 부여",
@@ -350,8 +365,8 @@
     "source": "의식잠항 - 창백한 후예",
     "clientItemId": 36848,
     "clientSkillId": 36844,
-    "effectFormula": "HP가 가장 높은 적에게 중독 InsightResearchDepth*0.14*chaostype2_ks_atk_perpt를 부여하고, 방어막을 [Block:PlayerGrowth*0.06]pt 획득한다. 이번 턴에 「포식」이 발동했다면, 방어막을 획득하는 대신 해당 적의 중독 절반을 발동시킨다.",
-    "rawEffect": "HP가 가장 높은 적에게 중독 [Arg2]pt를 부여하고, 실드를 [Block:Arg1]pt 획득한다. 이번 턴에 「포식」이 발동했다면, 실드를 획득하는 대신 해당 적의 중독 절반을 발동시킨다.",
+    "effectFormula": "HP가 가장 높은 적에게 중독 InsightResearchDepth*0.14*chaostype2_ks_atk_perpt를 부여하고, 방어막 [Block:PlayerGrowth*0.06]pt를 획득한다. 이번 턴에 「포식」이 발동했다면, 해당 적의 중독 50%를 발동시킨다. 「아그리파」: 이번 턴 다음 「마지못한 자비」의 방어막 횟수 +2.",
+    "rawEffect": "HP가 가장 높은 적에게 중독 [Arg2]pt를 부여하고, 방어막 [Block:Arg1]pt를 획득한다. 이번 턴에 「포식」이 발동했다면, 해당 적의 중독 50%를 발동시킨다. 「아그리파」: 이번 턴 다음 「마지못한 자비」의 방어막 횟수 +2.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_15.png",
     "researchDependencies": {
       "material": true,
@@ -362,12 +377,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "회귀의 문을 넘어",
     "english_name": "key_return",
-    "description": "덱에서 1장의 카드를 선택하여 손에 넣고, 그 카드들의 산출력 소모를 1 감소시킨다.",
+    "description": "드로우 덱에서 1장의 카드를 선택하여 손에 넣고, 그 카드들의 행동력 소모를 1 감소시킨다. 「회귀·라모나」: 음엔트로피 1스택을 획득한다.",
     "image_path": "images/client_art/key/key_return-c54c942f47.webp",
     "tags": [
       "카드 회수",
@@ -376,22 +392,25 @@
     "source": "의식 잠항 - 회귀 · 라모나",
     "clientItemId": 36849,
     "clientSkillId": 36843,
-    "effectFormula": "덱에서 1장의 카드를 선택하여 손에 넣고, 그 카드들의 산출력 소모를 1 감소시킨다.",
-    "rawEffect": "덱에서 [Arg1]장의 카드를 선택하여 손에 넣고, 그 카드들의 행동력 소모를 [Arg2] 감소시킨다.",
+    "effectFormula": "드로우 덱에서 1장의 카드를 선택하여 손에 넣고, 그 카드들의 행동력 소모를 1 감소시킨다. 「회귀·라모나」: 음엔트로피 1스택을 획득한다.",
+    "rawEffect": "드로우 덱에서 [Arg1]장의 카드를 선택하여 손에 넣고, 그 카드들의 행동력 소모를 [Arg2] 감소시킨다. 「회귀·라모나」: 음엔트로피 1스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_16.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "1,1"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "부패의 연회",
     "english_name": "key_rotten_party",
-    "description": "236점 반격을 획득하고, 모든 적의 힘을 임시로 33점 감소시킵니다. 현재 「초차원 턴」 상태라면, 임시 힘을 더 이상 감소시키지 않고, 모든 적에게 100% 반격을 발동합니다.",
+    "description": "반격 413점을 획득하고, 모든 적의 임시 힘을 33점 감소시킨다. 현재 「초차원 턴」일 경우, 임시 힘을 감소시키는 대신 모든 적에게 100% 반격을 발동한다. 「완다」: 꿈의 인도 2스택을 획득한다.",
     "image_path": "images/client_art/key/key_rotten_party-53f4d9a71b.webp",
     "tags": [
       "초차원 턴",
@@ -402,8 +421,8 @@
     "source": "의식잠항 - 불꽃의 항연",
     "clientItemId": 36850,
     "clientSkillId": 36846,
-    "effectFormula": "InsightResearchDepth*0.06*chaostype2_ks_atk_per 점 반격을 획득하고, 모든 적의 힘을 임시로 PlayerGrowth*0.03*chaostype2_ks_def_per 점 감소시킵니다. 현재 「초차원 턴」 상태라면, 임시 힘을 더 이상 감소시키지 않고, 모든 적에게 100% 반격을 발동합니다.",
-    "rawEffect": "[Arg1] 점 반격을 획득하고, 모든 적의 힘을 임시로 [Arg2] 점 감소시킵니다. 현재 「초차원 턴」 상태라면, 임시 힘을 더 이상 감소시키지 않고, 모든 적에게 100% 반격을 발동합니다.",
+    "effectFormula": "반격 InsightResearchDepth*0.06*chaostype2_ks_atk_perpt를 획득하고, 모든 적의 임시 힘을 PlayerGrowth*0.03*chaostype2_ks_def_perpt 감소시킨다. 현재 「초차원 턴」일 경우, 임시 힘을 감소시키는 대신 모든 적에게 100% 반격을 발동한다. 「완다」: 꿈의 인도 2스택을 획득한다.",
+    "rawEffect": "반격 [Arg1]pt를 획득하고, 모든 적의 임시 힘을 [Arg2]pt 감소시킨다. 현재 「초차원 턴」일 경우, 임시 힘을 감소시키는 대신 모든 적에게 100% 반격을 발동한다. 「완다」: 꿈의 인도 2스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_13.png",
     "researchDependencies": {
       "material": true,
@@ -414,12 +433,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "기적의 강림",
     "english_name": "key_miracle",
-    "description": "힘을 22점 획득한다. 다음 턴 시작 전까지 능동 또는 촉수 피해를 받을 때마다, 다음 턴 시작 시 받은 피해의 10%에 해당하는 방어막을 획득한다. 현재 영역이 「혈육」일 경우, 지연 방어막을 획득하는 대신 받은 피해의 10%를 핏빛 용광로에 축적한다.",
+    "description": "힘을 22점 획득한다. 다음 턴 시작 전까지 능동 또는 촉수 피해를 받을 때마다, 다음 턴 시작 시 받은 피해의 10%에 해당하는 방어막을 획득한다. 현재 영역이 「혈육」일 경우, 지연 방어막을 획득하는 대신 받은 피해의 10%를 핏빛 용광로에 축적한다. 「살바도르」: 이번 턴 다음 「고통의 해소」가 추가 1회 발동한다.",
     "image_path": "images/client_art/key/key_miracle-db59d238f8.webp",
     "tags": [
       "힘 획득",
@@ -429,25 +449,25 @@
     "source": "특파기록 - 피의 색",
     "clientItemId": 36857,
     "clientSkillId": 36853,
-    "effectFormula": "힘을 PlayerGrowth*0.02*chaostype2_ks_atk_perpt 획득한다. 다음 턴 시작 전까지 능동 또는 촉수 피해를 받을 때마다, 다음 턴 시작 시 받은 피해의 10%에 해당하는 방어막을 획득한다. 현재 영역이 「혈육」일 경우, 지연 방어막을 획득하는 대신 받은 피해의 10%를 핏빛 용광로에 축적한다.",
-    "rawEffect": "힘을 [Arg1]pt 획득한다. 공격 피해를 받을 때, 다음 턴 시작 시 받은 피해의 [Arg2]%만큼 방어막으로 획득한다. 현재 계역이 「혈육」일 경우, 지연 방어막을 획득하는 대신 피해량의 10%를 회복량으로 핏빛 용광로에 적립한다.",
+    "effectFormula": "힘을 PlayerGrowth*0.02*chaostype2_ks_atk_perpt 획득한다. 다음 턴 시작 전까지 능동 또는 촉수 피해를 받을 때마다, 다음 턴 시작 시 받은 피해의 10%에 해당하는 방어막을 획득한다. 현재 영역이 「혈육」일 경우, 지연 방어막을 획득하는 대신 받은 피해의 10%를 핏빛 용광로에 축적한다. 「살바도르」: 이번 턴 다음 「고통의 해소」가 추가 1회 발동한다.",
+    "rawEffect": "힘 [Arg1]pt를 획득한다. 공격 피해를 받을 때, 다음 턴 시작 시 받은 피해의 [Arg2]%만큼 방어막을 획득한다. 현재 영역이 「혈육」일 경우, 지연 방어막을 획득하는 대신 피해량의 10%를 회복량으로 핏빛 용광로에 적립한다. 「살바도르」: 이번 턴 다음 「고통의 해소」가 추가 1회 발동한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_20.png",
     "researchDependencies": {
       "material": true,
       "spirit": false,
       "vitalIndirect": true,
       "formulas": [
-        "PlayerGrowth*0.02*chaostype2_ks_atk_per,10",
-        "math.ceil((PlayerRole.max_hp*0.05*10+PlayerRole.GetStateLayer(57343))*(1+PlayerRole.GetStateLayer(44823)/100))*PlayerRole.GetStateLayer(131769)+\nmath.ceil((PlayerRole.max_hp*0.05*5+PlayerRole.GetStateLayer(57343))*(1+PlayerRole.GetStateLayer(44823)/100))*(1-PlayerRole.GetStateLayer(131769))"
+        "PlayerGrowth*0.02*chaostype2_ks_atk_per,10"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "거인의 패도",
     "english_name": "key_giant",
-    "description": "산출력 1점과 힘 17점을 획득하고, 각성체 1명을 선택하여 광기를 15점 획득시킨다. 「노도」 태세일 경우, 이 효과 대신 임시 크리티컬 확률과 임시 크리티컬 피해가 각각 15% 증가한다.",
+    "description": "산출력 1점과 힘 17점을 획득하고, 각성체 1명을 선택하여 광기를 15점 획득시킨다. 「노도」 태세일 경우, 이 효과 대신 임시 크리티컬 확률과 임시 크리티컬 피해가 각각 30% 증가한다. 「골리아」: 이번 턴 골리아가 능동 피해를 줄 때 출혈 30%를 부여한다.",
     "image_path": "images/client_art/key/key_giant-271d995464.webp",
     "tags": [
       "힘 획득",
@@ -459,24 +479,25 @@
     "source": "의식잠항 - 거인의 몰락",
     "clientItemId": 36858,
     "clientSkillId": 36854,
-    "effectFormula": "산출력 1pt와 힘 PlayerGrowth*0.015*chaostype2_ks_atk_perpt를 획득하고, 각성체 1명을 선택하여 광기를 15*chaostype2_ks_def_perpt 획득시킨다. 「노도」 태세일 경우, 이 효과 대신 임시 크리티컬 확률과 임시 크리티컬 피해가 각각 15*chaostype2_ks_def_per% 증가한다.",
-    "rawEffect": "행동력 1pt와 힘 [Arg1]pt를 획득하고, 각성체 1명을 선택하여 [Arg2]pt의 광기를 획득한다. 현재 계역이 「심해」이며 「노도」 자세일 경우, 효과가 임시 치명타율과 임시 치명타 피해 15% 증가로 변경된다.",
+    "effectFormula": "산출력 1pt와 힘 PlayerGrowth*0.015*chaostype2_ks_atk_perpt를 획득하고, 각성체 1명을 선택하여 광기를 15*chaostype2_ks_def_perpt 획득시킨다. 「노도」 태세일 경우, 이 효과 대신 임시 크리티컬 확률과 임시 크리티컬 피해가 각각 30*chaostype2_ks_def_per% 증가한다. 「골리아」: 이번 턴 골리아가 능동 피해를 줄 때 출혈 30%를 부여한다.",
+    "rawEffect": "행동력 1pt와 힘 [Arg1]pt를 획득하고, 각성체 1명을 선택하여 광기 [Energy:Arg2]pt를 획득하게 한다. 현재 영역이 「심해」이며 「노도」 자세일 경우, 효과가 임시 치명타율 [Arg3]%와 임시 치명타 피해를 획득하는 것으로 변경된다. 「골리아」: 이번 턴 골리아가 능동 피해를 줄 때 출혈 30%를 부여한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_21.png",
     "researchDependencies": {
       "material": true,
       "spirit": false,
       "vitalIndirect": false,
       "formulas": [
-        "PlayerGrowth*0.015*chaostype2_ks_atk_per,15*chaostype2_ks_def_per,15*chaostype2_ks_def_per"
+        "PlayerGrowth*0.015*chaostype2_ks_atk_per,15*chaostype2_ks_def_per,30*chaostype2_ks_def_per"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "그녀의 전부",
     "english_name": "key_all_of_her",
-    "description": "영역 숙련이 24 증가한다. 각성체 1명을 선택하여 24의 광기를 획득한다.",
+    "description": "영역 숙련이 24 증가한다. 각성체 1명을 선택하여 광기 24점을 획득하게 한다. 「24」: 「24」의 명령 카드 2장을 드로우한다.",
     "image_path": "images/client_art/key/key_all_of_her-b7692630dc.webp",
     "tags": [
       "영역 숙련",
@@ -485,22 +506,25 @@
     "source": "특파 기록 - 고요한 분열",
     "clientItemId": 36859,
     "clientSkillId": 36855,
-    "effectFormula": "영역 숙련이 24*chaostype2_ks_def_per 증가한다. 각성체 1명을 선택하여 [Energy:24*chaostype2_ks_def_per]의 광기를 획득한다.",
-    "rawEffect": "영역 숙련도가 [Arg1] 증가한다. 각성체 1명을 선택하여 [Energy:Arg2]의 광기를 획득한다.",
+    "effectFormula": "영역 숙련이 24*chaostype2_ks_def_per 증가한다. 각성체 1명을 선택하여 광기 [Energy:24*chaostype2_ks_def_per]pt를 획득하게 한다. 「24」: 「24」의 명령 카드 2장을 드로우한다.",
+    "rawEffect": "영역 숙련이 [Arg1] 증가한다. 각성체 1명을 선택하여 광기 [Energy:Arg2]pt를 획득하게 한다. 「24」: 「24」의 명령 카드 2장을 드로우한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_22.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "24*chaostype2_ks_def_per,24*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "장미의 승리",
     "english_name": "key_rose",
-    "description": "임시 힘을 49점 획득하고, 카드 2장을 뽑는다. 현재 영역이 「혈육」일 경우, 현재 HP의 10%를 잃고 임시 힘을 17점 추가로 획득한다. 이 추가 획득량은 손패의 「배아」 1장당 100%, 「성결의 자식」 1장당 150% 증가한다.",
+    "description": "임시 힘을 54점 획득하고, 카드 2장을 뽑는다. 현재 영역이 「혈육」일 경우, 현재 HP의 10%를 잃고 임시 힘을 27점 추가로 획득한다. 이 추가 획득량은 손패의 「배아」 1장당 100%, 「성결의 자식」 1장당 150% 증가한다. 「소렐」: 이번 턴 다음 「장미의 아름다움」의 피해 횟수 +4.",
     "image_path": "images/client_art/key/key_rose-c18dc3b05c.webp",
     "tags": [
       "힘 획득",
@@ -510,24 +534,25 @@
     "source": "특파 기록 - 장미의 찬가",
     "clientItemId": 36860,
     "clientSkillId": 36856,
-    "effectFormula": "임시 힘을 PlayerGrowth*0.045*chaostype2_ks_atk_perpt 획득하고, 카드 2장을 뽑는다. 현재 영역이 「혈육」일 경우, 현재 HP의 10%를 잃고 임시 힘을 PlayerGrowth*0.015*chaostype2_ks_atk_perpt 추가로 획득한다. 이 추가 획득량은 손패의 「배아」 1장당 100%, 「성결의 자식」 1장당 150% 증가한다.",
-    "rawEffect": "임시 힘 [Arg1]pt를 획득하고, 카드를 2장 드로우한다. 현재 계역이 「혈육」일 경우, 현재 HP의 10%를 잃고 추가로 임시 힘 [Arg2]pt를 획득하며, 손에 있는 「배아」 1장당 추가로 임시 힘 [Arg2]pt를 획득한다.",
+    "effectFormula": "임시 힘을 PlayerGrowth*0.05*chaostype2_ks_atk_perpt 획득하고, 카드 2장을 뽑는다. 현재 영역이 「혈육」일 경우, 현재 HP의 10%를 잃고 임시 힘을 PlayerGrowth*0.025*chaostype2_ks_atk_perpt 추가로 획득한다. 이 추가 획득량은 손패의 「배아」 1장당 100%, 「성결의 자식」 1장당 150% 증가한다. 「소렐」: 이번 턴 다음 「장미의 아름다움」의 피해 횟수 +4.",
+    "rawEffect": "임시 힘 [Arg1]pt를 획득하고, 카드를 2장 드로우한다. 현재 영역이 「혈육」일 경우, 현재 HP의 10%를 잃고 추가로 임시 힘 [Arg2]pt를 획득하며, 손에 있는 「배아」 1장당 추가로 임시 힘 [Arg2]pt를 획득한다. 「소렐」: 이번 턴 다음 「장미의 아름다움」의 피해 횟수 +4.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_19.png",
     "researchDependencies": {
       "material": true,
       "spirit": false,
       "vitalIndirect": true,
       "formulas": [
-        "PlayerGrowth*0.045*chaostype2_ks_atk_per,PlayerGrowth*0.015*chaostype2_ks_atk_per,math.floor(PlayerRole.hp*0.1)"
+        "PlayerGrowth*0.05*chaostype2_ks_atk_per,PlayerGrowth*0.025*chaostype2_ks_atk_per,math.floor(PlayerRole.hp*0.1)"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "회색 안개의 진상",
     "english_name": "key_grey_fog",
-    "description": "힘 17점을 획득하고, 「영감」 1장을 손에 넣는다. 현재 초차원 턴일 경우, 효과가 「영감」 2장을 손에 넣는 것으로 변경된다.",
+    "description": "힘 17점을 획득하고, 「영감」 1장을 손에 넣는다. 현재 초차원 턴일 경우, 효과가 「영감」 2장을 손에 넣는 것으로 변경된다. 「다포딜」: 이번 턴 다음 「목을 자르는 일격」의 최종 피해가 100% 증가한다.",
     "image_path": "images/client_art/key/key_grey_fog-2907328350.webp",
     "tags": [
       "힘 획득",
@@ -537,24 +562,25 @@
     "source": "특파기록 - 비 내리는 마을의 유령",
     "clientItemId": 36861,
     "clientSkillId": 36851,
-    "effectFormula": "힘 PlayerGrowth*0.015*chaostype2_ks_atk_perpt를 획득하고, 「영감」 1장을 손에 넣는다. 현재 초차원 턴일 경우, 효과가 「영감」 2장을 손에 넣는 것으로 변경된다.",
-    "rawEffect": "힘 [Arg1]pt를 획득하고, 「영감」 [Arg2]장을 손에 넣는다. 현재 초차원 턴일 경우, 효과가 「영감」 [Arg3]장을 손에 넣는 것으로 변경된다.",
+    "effectFormula": "힘 PlayerGrowth*0.015*chaostype2_ks_atk_perpt를 획득하고, 「영감」 1장을 손에 넣는다. 현재 초차원 턴일 경우, 효과가 「영감」 2장을 손에 넣는 것으로 변경된다. 「다포딜」: 이번 턴 다음 「목을 자르는 일격」의 최종 피해가 100% 증가한다.",
+    "rawEffect": "힘 [Arg1]pt를 획득하고, 「영감」 [Arg2]장을 손에 넣는다. 현재 초차원 턴일 경우, 효과가 「영감」 [Arg3]장을 손에 넣는 것으로 변경된다. 「다포딜」: 이번 턴 다음 「목을 자르는 일격」의 최종 피해가 [Arg4]% 증가한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_17.png",
     "researchDependencies": {
       "material": true,
       "spirit": false,
       "vitalIndirect": false,
       "formulas": [
-        "PlayerGrowth*0.015*chaostype2_ks_atk_per,1,2"
+        "PlayerGrowth*0.015*chaostype2_ks_atk_per,1,2,100"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "한여름의 꿈",
     "english_name": "key_summer_dream",
-    "description": "카드를 1장 드로우한다. 명령 카드 혹은 영지 각성을 드로우했다면, 그 카드의 산출력 소모를 0으로 만들고, 그 카드의 소유자가 광기를 20점 획득한다. 그렇지 않을 경우에는 그 카드를 버리고 해당 효과를 반복한다.",
+    "description": "카드를 1장 드로우한다. 명령 카드 혹은 영지 각성을 드로우했다면, 그 카드의 행동력 소비를 0으로 만들고, 그 카드의 소유자가 광기를 20점 획득한다. 그렇지 않을 경우에는 그 카드를 버리고 해당 효과를 반복한다. 「릴리」: 최대 HP의 20%만큼 인내를 획득한다.",
     "image_path": "images/client_art/key/key_summer_dream-0561876af3.webp",
     "tags": [
       "드로우",
@@ -565,22 +591,25 @@
     "source": "특파기록 - 이야기의 마법",
     "clientItemId": 36862,
     "clientSkillId": 36852,
-    "effectFormula": "카드를 1장 드로우한다. 명령 카드 혹은 영지 각성을 드로우했다면, 그 카드의 산출력 소모를 0으로 만들고, 그 카드의 소유자가 광기를 20*chaostype2_ks_def_perpt 획득한다. 그렇지 않을 경우에는 그 카드를 버리고 해당 효과를 반복한다.",
-    "rawEffect": "카드를 1장 드로우한다. 명령 카드 혹은 영지 각성을 드로우했다면, 그 카드의 행동력 소모를 0으로 만들고, 그 카드의 소유자가 광기를 [Arg1]pt 획득한다. 그렇지 않을 경우에는 그 카드를 버리고 해당 효과를 반복한다.",
+    "effectFormula": "카드를 1장 드로우한다. 명령 카드 혹은 영지 각성을 드로우했다면, 그 카드의 행동력 소비를 0으로 만들고, 그 카드의 소유자가 광기를 20*chaostype2_ks_def_perpt 획득한다. 그렇지 않을 경우에는 그 카드를 버리고 해당 효과를 반복한다. 「릴리」: 최대 HP의 20%만큼 인내를 획득한다.",
+    "rawEffect": "카드를 1장 드로우한다. 명령 카드 혹은 영지 각성을 드로우했다면, 그 카드의 행동력 소비를 0으로 만들고, 그 카드의 소유자가 광기를 [Arg1]pt 획득한다. 그렇지 않을 경우에는 그 카드를 버리고 해당 효과를 반복한다. 「릴리」: 최대 HP의 20%만큼 인내를 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_18.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "20*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "봄의 현시",
     "english_name": "key_spring",
-    "description": "4개의 시편 중 하나를 선택하고, 선택한 시편을 선택지에서 제거한다. 모든 시편을 선택하면 초기화된다.\n- 비의 찬가: HP를 129점 회복한다.\n- 바람의 찬가: 힘을 38점 획득한다.\n- 꽃의 찬가: 모든 각성체가 광기를 10점 획득한다.\n- 달의 찬가: 임시 크리티컬 확률이 30% 증가한다.",
+    "description": "4개의 시편 중 하나를 선택하고, 선택한 시편을 선택지에서 제거한다. 모든 시편을 선택하면 초기화된다.\n- 비의 찬가: HP를 129점 회복한다.\n- 바람의 찬가: 힘을 38점 획득한다.\n- 꽃의 찬가: 모든 각성체가 광기를 10점 획득한다.\n- 달의 찬가: 임시 크리티컬 확률이 30% 증가한다. 「오를라」: 현재 감정에 따라 지정된 시편 효과를 추가로 1회 발동한다. 달의 찬양가-분노; 비의 예찬가-슬픔; 꽃의 찬미가-기쁨; 바람의 송가-두려움.",
     "image_path": "images/client_art/key/key_spring-868bc73934.webp",
     "tags": [
       "HP 회복",
@@ -591,8 +620,8 @@
     "source": "특파기록 - 장미의 거처",
     "clientItemId": 45298,
     "clientSkillId": 56202,
-    "effectFormula": "4개의 시편 중 하나를 선택하고, 선택한 시편을 선택지에서 제거한다. 모든 시편을 선택하면 초기화된다.\n- 비의 찬가: HP를 [Heal:PlayerGrowth*0.12*chaostype2_ks_def_per]pt 회복한다.\n- 바람의 찬가: 힘을 PlayerGrowth*0.035*chaostype2_ks_atk_perpt 획득한다.\n- 꽃의 찬가: 모든 각성체가 광기를 10*chaostype2_ks_def_perpt 획득한다.\n- 달의 찬가: 임시 크리티컬 확률이 30*chaostype2_ks_def_per% 증가한다.",
-    "rawEffect": "4개의 시편 중 하나를 선택하고, 해당 선택지를 제거한다. 모든 시편이 선택되면 초기화된다.",
+    "effectFormula": "4개의 시편 중 하나를 선택하고, 선택한 시편을 선택지에서 제거한다. 모든 시편을 선택하면 초기화된다.\n- 비의 찬가: HP를 [Heal:PlayerGrowth*0.12*chaostype2_ks_def_per]pt 회복한다.\n- 바람의 찬가: 힘을 PlayerGrowth*0.035*chaostype2_ks_atk_perpt 획득한다.\n- 꽃의 찬가: 모든 각성체가 광기를 10*chaostype2_ks_def_perpt 획득한다.\n- 달의 찬가: 임시 크리티컬 확률이 30*chaostype2_ks_def_per% 증가한다. 「오를라」: 현재 감정에 따라 지정된 시편 효과를 추가로 1회 발동한다. 달의 찬양가-분노; 비의 예찬가-슬픔; 꽃의 찬미가-기쁨; 바람의 송가-두려움.",
+    "rawEffect": "4개의 시편 중 하나를 선택하고, 해당 선택지를 제거한다. 모든 시편이 선택되면 초기화된다. 「오를라」: 현재 감정에 따라 지정된 시편 효과를 추가로 1회 발동한다. 달의 찬양가-분노; 비의 예찬가-슬픔; 꽃의 찬미가-기쁨; 바람의 송가-두려움.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_26.png",
     "researchDependencies": {
       "material": true,
@@ -606,7 +635,8 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "검은 백조의 춤사위",
@@ -624,25 +654,28 @@
     "clientItemId": 45299,
     "clientSkillId": 70827,
     "effectFormula": "각성체 1명을 선택하여, 그 각성체의 명령 카드 크리티컬 확률과 크리티컬 피해를 임시로 15*chaostype2_ks_def_per% 증가시키고, 15*chaostype2_ks_def_perpt의 광기를 획득한다. 리즈가 팀에 있을 경우, 추가로 「소모」가 부여된 「부패 녹염」 1장을 손에 넣는다.",
-    "rawEffect": "각성체 1명을 선택하여, 그 각성체의 명령 카드 치명타율과 치명타 피해를 임시로 [Arg1]% 증가시키고, [Arg2]pt의 광기를 획득한다. 리즈가 팀에 있을 경우, 추가로 「소모」가 부여된 「부패한 푸른 불꽃」 1장을 손에 넣는다.",
+    "rawEffect": "각성체 1명을 선택하여, 그 각성체의 명령 카드 크리티컬률과 크리티컬 피해를 임시로 [Arg1]% 증가시키고, [Energy:Arg2]pt의 광기를 획득한다. 리즈가 팀에 있을 경우, 추가로 「소모」가 부여된 「부패의 녹색 불꽃」 1장을 손에 넣는다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_32.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "25*chaostype2_ks_def_per,15*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [
       "liz"
     ],
     "owner_character_ids": [
       "liz"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "바다의 의식",
     "english_name": "key_sea",
-    "description": "카드를 2장 뽑고 산출력 2점을 획득하지만, 모든 각성체가 광기 5점을 잃는다. 현재 「정해」 태세일 경우, 모든 적에게 중독 315스택을 부여한다. 보스전에서는 3배의 효과를 발휘한다.",
+    "description": "카드를 2장 뽑고 행동력 2점을 획득하지만, 모든 각성체가 광기 5점을 잃는다. 현재 「정해」 자세일 경우, 모든 적에게 중독 551스택을 부여한다. 보스전에서는 3배의 효과를 발휘한다. 「미리암」: 「집착」 1장을 손에 넣는다.",
     "image_path": "images/client_art/key/key_sea-a6dfb6c461.webp",
     "tags": [
       "드로우",
@@ -653,8 +686,8 @@
     "source": "이몽의 세계 - 모독",
     "clientItemId": 45300,
     "clientSkillId": 52698,
-    "effectFormula": "카드를 2장 뽑고 산출력 2pt를 획득하지만, 모든 각성체가 광기 5pt를 잃는다. 현재 「정해」 태세일 경우, 모든 적에게 중독 InsightResearchDepth*0.08*chaostype2_ks_atk_per스택을 부여한다. 보스전에서는 3배의 효과를 발휘한다.",
-    "rawEffect": "카드를 2장 뽑고 행동력 2pt를 획득하지만, 모든 각성체가 광기 5pt를 잃는다. 현재 「정해」 자세일 경우, 모든 적에게 중독 [Arg1]스택을 부여한다. 보스전에서는 3배의 효과를 발휘한다.",
+    "effectFormula": "카드를 2장 뽑고 행동력 2pt를 획득하지만, 모든 각성체가 광기 5pt를 잃는다. 현재 「정해」 자세일 경우, 모든 적에게 중독 InsightResearchDepth*0.08*chaostype2_ks_atk_per스택을 부여한다. 보스전에서는 3배의 효과를 발휘한다. 「미리암」: 「집착」 1장을 손에 넣는다.",
+    "rawEffect": "카드를 2장 뽑고 행동력 2pt를 획득하지만, 모든 각성체가 광기 5pt를 잃는다. 현재 「정해」 자세일 경우, 모든 적에게 중독 [Arg1]스택을 부여한다. 보스전에서는 3배의 효과를 발휘한다. 「미리암」: 「집착」 1장을 손에 넣는다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_25.png",
     "researchDependencies": {
       "material": false,
@@ -665,12 +698,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "한 발의 총성",
     "english_name": "key_gun_sound",
-    "description": "빛나는 속임수 주사위 1장을 손에 넣고, 임시 크리티컬 확률 15%를 획득한다.",
+    "description": "빛나는 속임수 주사위 1장을 손에 넣고, 임시 크리티컬 확률 15%를 획득한다. 「라이커」: 다음 「올인!」의 주사위 눈 합계와 피해 횟수 +1, 최대 3회 중첩.",
     "image_path": "images/client_art/key/key_gun_sound-f02900e83a.webp",
     "tags": [
       "카드 추가",
@@ -679,22 +713,25 @@
     "source": "특파기록 - 즐거운 사냥!",
     "clientItemId": 45301,
     "clientSkillId": 58288,
-    "effectFormula": "빛나는 속임수 주사위 1장을 손에 넣고, 임시 크리티컬 확률 15*chaostype2_ks_def_per%를 획득한다.",
-    "rawEffect": "빛나는 편방 주사위 1장을 손에 넣고, 임시 치명타율 [Arg1]%를 획득한다.",
+    "effectFormula": "빛나는 속임수 주사위 1장을 손에 넣고, 임시 크리티컬 확률 15*chaostype2_ks_def_per%를 획득한다. 「라이커」: 다음 「올인!」의 주사위 눈 합계와 피해 횟수 +1, 최대 3회 중첩.",
+    "rawEffect": "빛나는 속임수 주사위 1장을 손에 넣고, 임시 치명타율 [Arg1]%를 획득한다. 「라이커」: 다음 「올인!」의 주사위 눈 합계와 피해 횟수 +1, 최대 3회 중첩.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_27.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "25*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "산맥의 각오",
     "english_name": "key_mt_blessing",
-    "description": "각성체 1명을 선택하여, 해당 각성체의 명령 카드를 2장 드로우한다.",
+    "description": "각성체 1명을 선택하여, 해당 각성체의 명령 카드 2장을 드로우한다. 「히로」&「블러드 체인 · 히로」: 손에 있는 「피에 굶주린 철구」와 「사슬 부수기」 1장에 35중첩의 임시 강화를 부여한다.",
     "image_path": "images/client_art/key/key_mt_blessing-52d62c706f.webp",
     "tags": [
       "드로우"
@@ -702,22 +739,25 @@
     "source": "특파기록 - 엘워스의 귀환자",
     "clientItemId": 45302,
     "clientSkillId": 65357,
-    "effectFormula": "각성체 1명을 선택하여, 해당 각성체의 명령 카드를 2장 드로우한다.",
-    "rawEffect": "각성체 1명을 선택하여, 해당 각성체의 명령 카드를 2장 드로우한다.",
+    "effectFormula": "각성체 1명을 선택하여, 해당 각성체의 명령 카드 2장을 드로우한다. 「히로」&「블러드 체인 · 히로」: 손에 있는 「피에 굶주린 철구」와 「사슬 부수기」 1장에 35중첩의 임시 강화를 부여한다.",
+    "rawEffect": "각성체 1명을 선택하여, 해당 각성체의 명령 카드 2장을 드로우한다. 「히로」&「블러드 체인 · 히로」: 손에 있는 「피에 굶주린 철구」와 「사슬 부수기」 1장에 [Arg1]중첩의 임시 강화를 부여한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_24.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "35"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "유일한 씨앗",
     "english_name": "key_seed",
-    "description": "손에 있는 비파생한 명령 카드 1장을 선택해, 소모가 부여된 원본의 복사본을 획득하면 그 명령 카드의 소유자가 광기를 15 획득한다.",
+    "description": "손에 있는 비파생한 명령 카드 1장을 선택해, 소모가 부여된 원본의 복사본을 획득하며, 그 명령 카드의 소유자가 광기를 15 획득한다. 「타이스」: 타이스가 진홍빛 광열 30스택을 획득한다.",
     "image_path": "images/client_art/key/key_seed-47a8a32e2c.webp",
     "tags": [
       "카드 추가",
@@ -727,22 +767,25 @@
     "source": "스토리 - 망각편 7장 클리어",
     "clientItemId": 49204,
     "clientSkillId": 49416,
-    "effectFormula": "손에 있는 비파생한 명령 카드 1장을 선택해, 소모가 부여된 원본의 복사본을 획득하면 그 명령 카드의 소유자가 광기를 15*chaostype2_ks_def_per 획득한다.",
-    "rawEffect": "손에 있는 비파생한 명령 카드 1장을 선택해, 소모가 부여된 원본의 복사본을 획득하면 그 명령 카드의 소유자가 광기를 [Arg1] 획득한다.",
+    "effectFormula": "손에 있는 비파생한 명령 카드 1장을 선택해, 소모가 부여된 원본의 복사본을 획득하며, 그 명령 카드의 소유자가 광기를 15*chaostype2_ks_def_per 획득한다. 「타이스」: 타이스가 진홍빛 광열 30스택을 획득한다.",
+    "rawEffect": "손에 있는 비파생한 명령 카드 1장을 선택해, 소모가 부여된 원본의 복사본을 획득하며, 그 명령 카드의 소유자가 광기를 [Arg1] 획득한다. 「타이스」: 타이스가 진홍빛 광열 [Arg2]스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_23.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "15*chaostype2_ks_def_per,30"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "문을 여는 답",
     "english_name": "key_open_door",
-    "description": "무작위 열쇠 지령 3개를 발견하고, 그 중 1개를 선택하여 효과를 발동하며 200점의 은열쇠 에너지를 획득한다.",
+    "description": "발견 무작위 열쇠 지령 3개를 확인하고, 그중 1개를 선택하여 효과를 발동하고 은열쇠 에너지 200점을 획득한다. 「타비」: 다음 「만물귀일」에서 발견하는 「스킬」 수 +5, 최대 3회 중첩.",
     "image_path": "images/client_art/key/key_open_door-603b8cce6a.webp",
     "tags": [
       "은열쇠 에너지 회복",
@@ -751,22 +794,25 @@
     "source": "스토리 - 망각편 9-3 클리어",
     "clientItemId": 56636,
     "clientSkillId": 66499,
-    "effectFormula": "무작위 열쇠 지령 3개를 발견하고, 그 중 1개를 선택하여 효과를 발동하며 200*chaostype2_ks_def_perpt의 은열쇠 에너지를 획득한다.",
-    "rawEffect": "무작위 열쇠 지령 3개를 발견하고, 그 중 1개를 선택하여 효과를 발동하며 [Arg1]pt의 열쇠 에너지를 획득한다.",
+    "effectFormula": "발견 무작위 열쇠 지령 3개를 확인하고, 그중 1개를 선택하여 효과를 발동하고 은열쇠 에너지 200*chaostype2_ks_def_perpt를 획득한다. 「타비」: 다음 「만물귀일」에서 발견하는 「스킬」 수 +5, 최대 3회 중첩.",
+    "rawEffect": "발견 무작위 열쇠 지령 3개를 확인하고, 그중 1개를 선택하여 효과를 발동하고 은열쇠 에너지 [Arg1]pt를 획득한다. 「타비」: 다음 「만물귀일」에서 발견하는 「스킬」 수 +5, 최대 3회 중첩.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_29.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "200*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "네 번째 악장",
     "english_name": "key_4th_music",
-    "description": "이번 턴에 다음으로 사용하는 카드의 산출력 소모가 3 이상이면 산출력 2점을 획득하고, 그렇지 않으면 카드 2장을 뽑습니다. 이번 전투에서 4번째로 발동되는 경우, 대신 \"영감\" 4장을 직접 획득한다.",
+    "description": "이번 턴에 다음으로 사용하는 카드의 행동력 소모가 3 이상일 경우 행동력 2점을 획득하고, 그렇지 않을 경우 카드를 2장 드로우한다. 이번 전투에서 4번째로 효과가 발동할 경우, 대신 「영감」 4장을 획득한다. 「하멜른」: 「협주의 교향곡」을 1회 발동한다.",
     "image_path": "images/client_art/key/key_4th_music-130e09b244.webp",
     "tags": [
       "드로우",
@@ -776,22 +822,25 @@
     "source": "스토리 - 망각편 8장 클리어",
     "clientItemId": 56638,
     "clientSkillId": 60590,
-    "effectFormula": "이번 턴에 다음으로 사용하는 카드의 산출력 소모가 3 이상이면 산출력 2점을 획득하고, 그렇지 않으면 카드 2장을 뽑습니다. 이번 전투에서 4번째로 발동되는 경우, 대신 \"영감\" 4장을 직접 획득한다.",
-    "rawEffect": "이번 턴에 다음으로 사용하는 카드의 행동력 소모가 3 이상이면 행동력 2점을 획득하고, 그렇지 않으면 카드 2장을 뽑습니다. 이번 전투에서 4번째로 발동되는 경우, 대신 \"영감\" 4장을 직접 획득합니다.",
+    "effectFormula": "이번 턴에 다음으로 사용하는 카드의 행동력 소모가 3 이상일 경우 행동력 2pt를 획득하고, 그렇지 않을 경우 카드를 2장 드로우한다. 이번 전투에서 4번째로 효과가 발동할 경우, 대신 「영감」 4장을 획득한다. 「하멜른」: 「협주의 교향곡」을 1회 발동한다.",
+    "rawEffect": "이번 턴에 다음으로 사용하는 카드의 행동력 소모가 3 이상일 경우 행동력 2pt를 획득하고, 그렇지 않을 경우 카드를 2장 드로우한다. 이번 전투에서 4번째로 효과가 발동할 경우, 대신 「영감」 4장을 획득한다. 「하멜른」: 「협주의 교향곡」을 1회 발동한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_28.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "math.min(PlayerRole.GetStateLayer(60591),4)"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "허무의 역병",
     "english_name": "key_void",
-    "description": "각성체 1명을 선택하여 20점의 광기를 획득하고, 모든 적에게 중독 177점을 부여한다. 대상이 잃은 HP 1%당 추가로 1%의 중독을 발동시키며, 최대 50%까지 발동한다.",
+    "description": "각성체 1명을 선택하여 광기 20점을 획득하게 하고, 모든 적에게 중독 310중첩을 부여한다. 대상이 HP를 1% 잃을 때마다 중독 1%를 추가로 발동시키며, 최대 중독 50%까지 발동한다. 「융해·돌」: 다음 「종점, 진리와 심연의 문」에서 획득하는 임시 피해 증폭 +50%, 최대 3회 중첩.",
     "image_path": "images/client_art/key/key_void-9ce8caebf3.webp",
     "tags": [
       "광기 획득",
@@ -801,24 +850,25 @@
     "source": "스토리 - 성신편 1장 클리어",
     "clientItemId": 56643,
     "clientSkillId": 70828,
-    "effectFormula": "각성체 1명을 선택하여 20*chaostype2_ks_def_perpt의 광기를 획득하고, 모든 적에게 중독 InsightResearchDepth*0.045*chaostype2_ks_atk_perpt를 부여한다. 대상이 잃은 HP 1%당 추가로 1%의 중독을 발동시키며, 최대 50%까지 발동한다.",
-    "rawEffect": "각성체 1명을 선택하여 [Arg1]pt의 광기를 획득하고, 모든 적에게 중독 [Arg2]pt를 부여한다. 대상이 잃은 HP 1%당 추가로 1%의 중독을 발동시키며, 최대 50%까지 발동한다.",
+    "effectFormula": "각성체 1명을 선택하여 광기 [Energy:20*chaostype2_ks_def_per]pt를 획득하게 하고, 모든 적에게 중독 InsightResearchDepth*0.045*chaostype2_ks_atk_per중첩을 부여한다. 대상이 HP를 1% 잃을 때마다 중독 1%를 추가로 발동시키며, 최대 중독 50%까지 발동한다. 「융해·돌」: 다음 「종점, 진리와 심연의 문」에서 획득하는 임시 피해 증폭 +50*chaostype2_ks_def_per%, 최대 3회 중첩.",
+    "rawEffect": "각성체 1명을 선택하여 광기 [Energy:Arg1]pt를 획득하게 하고, 모든 적에게 중독 [Arg2]중첩을 부여한다. 대상이 HP를 1% 잃을 때마다 중독 1%를 추가로 발동시키며, 최대 중독 50%까지 발동한다. 「융해·돌」: 다음 「종점, 진리와 심연의 문」에서 획득하는 임시 피해 증폭 +[Arg3]%, 최대 3회 중첩.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_30.png",
     "researchDependencies": {
       "material": false,
       "spirit": true,
       "vitalIndirect": false,
       "formulas": [
-        "20*chaostype2_ks_def_per,InsightResearchDepth*0.045*chaostype2_ks_atk_per"
+        "20*chaostype2_ks_def_per,InsightResearchDepth*0.045*chaostype2_ks_atk_per,50*chaostype2_ks_def_per"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "별들의 가호",
     "english_name": "key_star_protect",
-    "description": "「잠」 또는 「깨어남」 중 하나를 선택한다.\n- 잠: 방어막을 65점 획득하고, 「별빛 보호」 1스택을 획득한다. 최대 5스택이며, 전투가 끝나도 사라지지 않는다.\n- 깨어남: 모든 각성체가 광기를 8점 획득한다. 「별빛 보호」를 모두 소모하고 소모한 스택만큼 산출력을 획득한다. 현재 영역이 「심해」일 경우, 소모한 스택만큼 임시 촉수를 추가로 생성한다.",
+    "description": "「잠」 또는 「깨어남」 중 하나를 선택한다.\n- 잠: 방어막을 65점 획득하고, 「별빛 보호」 1스택을 획득한다. 최대 5스택이며, 전투가 끝나도 사라지지 않는다.\n- 깨어남: 모든 각성체가 광기를 8점 획득한다. 「별빛 보호」를 모두 소모하고 소모한 스택만큼 산출력을 획득한다. 현재 영역이 「심해」일 경우, 소모한 스택만큼 임시 촉수를 추가로 생성한다. 「투루」: 「각성」을 선택할 때 「별빛의 보호」 1중첩을 소비할 때마다 이번 턴 다음 「심연의 호령」의 촉수 호령 배율 +50%, 최대 5회 중첩.",
     "image_path": "images/client_art/key/key_star_protect-114b9de323.webp",
     "tags": [
       "방어막 획득",
@@ -829,8 +879,8 @@
     "source": "의식 잠항 - 대관의 날",
     "clientItemId": 70919,
     "clientSkillId": 70829,
-    "effectFormula": "「잠」 또는 「깨어남」 중 하나를 선택한다.\n- 잠: 방어막을 [Block:PlayerGrowth*0.06*chaostype2_ks_def_per]pt 획득하고, 「별빛 보호」 1스택을 획득한다. 최대 5스택이며, 전투가 끝나도 사라지지 않는다.\n- 깨어남: 모든 각성체가 광기를 8*chaostype2_ks_def_perpt 획득한다. 「별빛 보호」를 모두 소모하고 소모한 스택만큼 산출력을 획득한다. 현재 영역이 「심해」일 경우, 소모한 스택만큼 임시 촉수를 추가로 생성한다.",
-    "rawEffect": "「깊은 잠」 또는 「각성」 중 하나를 선택한다.",
+    "effectFormula": "「잠」 또는 「깨어남」 중 하나를 선택한다.\n- 잠: 방어막을 [Block:PlayerGrowth*0.06*chaostype2_ks_def_per]pt 획득하고, 「별빛 보호」 1스택을 획득한다. 최대 5스택이며, 전투가 끝나도 사라지지 않는다.\n- 깨어남: 모든 각성체가 광기를 8*chaostype2_ks_def_perpt 획득한다. 「별빛 보호」를 모두 소모하고 소모한 스택만큼 산출력을 획득한다. 현재 영역이 「심해」일 경우, 소모한 스택만큼 임시 촉수를 추가로 생성한다. 「투루」: 「각성」을 선택할 때 「별빛의 보호」 1중첩을 소비할 때마다 이번 턴 다음 「심연의 호령」의 촉수 호령 배율 +50%, 최대 5회 중첩.",
+    "rawEffect": "「깊은 잠」 또는 「각성」 중 하나를 선택한다. 「투루」: 「각성」을 선택할 때 「별빛의 보호」 1중첩을 소비할 때마다 이번 턴 다음 「심연의 호령」의 촉수 호령 배율 +50%, 최대 5회 중첩.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_31.png",
     "researchDependencies": {
       "material": true,
@@ -842,7 +892,8 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "주점의 문",
@@ -869,12 +920,13 @@
       "formulas": []
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "특별 치료",
     "english_name": "key_special",
-    "description": "HP를 76점 회복하고, 힘 22점을 획득한다. 클레멘타인이 팀에 있을 경우, 그녀가 이번 턴에 다음으로 사용하는 명령 카드의 피해, 방어막, HP 회복, 광기 획득, 은열쇠 에너지 획득 효과의 적용 횟수가 1회 증가한다.",
+    "description": "HP 76점 회복, 22점힘을 얻습니다. 「클레멘타인」: 이번 턴에 다음으로 사용하는 명령 카드의 피해, 방어막, HP 회복, 광기 획득, 은열쇠 에너지 획득 효과 발동 횟수가 2 증가합니다.",
     "image_path": "images/client_art/key/key_special-dee3ebdbc8.webp",
     "tags": [
       "HP 회복",
@@ -887,8 +939,8 @@
     "source": "스토리 - 성신편 2장 클리어",
     "clientItemId": 80191,
     "clientSkillId": 80194,
-    "effectFormula": "HP를 [Heal:PlayerGrowth*0.07]pt 회복하고, 힘 PlayerGrowth*0.02*chaostype2_ks_atk_perpt를 획득한다. 클레멘타인이 팀에 있을 경우, 그녀가 이번 턴에 다음으로 사용하는 명령 카드의 피해, 방어막, HP 회복, 광기 획득, 은열쇠 에너지 획득 효과의 적용 횟수가 1회 증가한다.",
-    "rawEffect": "[Heal:Arg1]의 HP를 회복하고, 힘 [Arg2]pt를 획득한다. 클레멘타인이 팀에 있을 경우, 그녀가 이번 턴에 다음으로 사용하는 명령 카드의 피해, 실드, HP 회복, 광기 획득, 열쇠 에너지 획득 효과의 적용 횟수가 1회 증가한다.",
+    "effectFormula": "HP [Heal:PlayerGrowth*0.07]점 회복, PlayerGrowth*0.02*chaostype2_ks_atk_per점힘을 얻습니다. 「클레멘타인」: 이번 턴에 다음으로 사용하는 명령 카드의 피해, 방어막, HP 회복, 광기 획득, 은열쇠 에너지 획득 효과 발동 횟수가 2 증가합니다.",
+    "rawEffect": "HP [Heal:Arg1]점 회복, [Arg2]점힘을 얻습니다. 「클레멘타인」: 이번 턴에 다음으로 사용하는 명령 카드의 피해, 방어막, HP 회복, 광기 획득, 은열쇠 에너지 획득 효과 발동 횟수가 2 증가합니다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_34.png",
     "researchDependencies": {
       "material": true,
@@ -903,7 +955,8 @@
     ],
     "owner_character_ids": [
       "clementine"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "사라지지 않는 번개",
@@ -919,7 +972,7 @@
     "clientItemId": 81756,
     "clientSkillId": 84378,
     "effectFormula": "방어막을 [Block:PlayerGrowth*0.06]pt 획득하고 카드를 2장 드로우한다. 코퍼산트가 파티에 있을 경우, 「항해」 1장을 손에 넣는다.",
-    "rawEffect": "방어막을 [Block:Arg1]pt 획득하고 카드를 [Arg2]장 드로우한다. 코퍼산트가 파티에 있을 경우, 「파일럿」 1장을 손에 넣는다.",
+    "rawEffect": "방어막을 [Block:Arg1]pt 획득하고 카드를 [Arg2]장 드로우한다. 코퍼산트가 파티에 있을 경우, 「항로 인도」 1장을 손에 넣는다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_35.png",
     "researchDependencies": {
       "material": true,
@@ -934,12 +987,13 @@
     ],
     "owner_character_ids": [
       "coporsant"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "어긋난 운명",
     "english_name": "key_twisted_fate",
-    "description": "각성체 1명을 선택하여 15의 광기를 획득하고, 덱에서 산출력 소모가 가장 낮은 카드 2장을 드로우한다. 카스토르가 팀에 있을 경우, 카스토르의 피해 증폭를 임시로 30% 증가시킨다.",
+    "description": "각성체 1명을 선택하여 광기 15점을 획득하게 하고, 드로우 덱에서 행동력 소비가 가장 낮은 카드 2장을 드로우한다. 「카스토르」: 카스토르의 피해 증폭이 임시로 30% 증가하고, 다음 「검은 깃털」이 특성 「정화하는 깃털」을 발동할 수 있다.",
     "image_path": "images/client_art/key/key_twisted_fate-cca24474ed.webp",
     "tags": [
       "광기 획득",
@@ -949,26 +1003,29 @@
     "source": "이몽의 세계 - 하늘의 저편 · 상",
     "clientItemId": 88873,
     "clientSkillId": 90212,
-    "effectFormula": "각성체 1명을 선택하여 [Energy:15*chaostype2_ks_def_per]의 광기를 획득하고, 덱에서 산출력 소모가 가장 낮은 카드 2장을 드로우한다. 카스토르가 팀에 있을 경우, 카스토르의 피해 증폭를 임시로 30*chaostype2_ks_def_per% 증가시킨다.",
-    "rawEffect": "각성체 1명을 선택하여 [Energy:Arg3]의 광기를 획득하고, 덱에서 행동력 소모가 가장 낮은 카드 [Arg2]장을 드로우한다. 카스토르가 팀에 있을 경우, 카스토르의 피해 강효를 임시로 [Arg1]% 증가시킨다.",
+    "effectFormula": "각성체 1명을 선택하여 광기 [Energy:15*chaostype2_ks_def_per]pt를 획득하게 하고, 드로우 덱에서 행동력 소비가 가장 낮은 카드 2장을 드로우한다. 「카스토르」: 카스토르의 피해 증폭이 임시로 30*chaostype2_ks_def_per% 증가하고, 다음 「검은 깃털」이 특성 「정화하는 깃털」을 발동할 수 있다.",
+    "rawEffect": "각성체 1명을 선택하여 광기 [Energy:Arg3]pt를 획득하게 하고, 드로우 덱에서 행동력 소비가 가장 낮은 카드 [Arg2]장을 드로우한다. 「카스토르」: 카스토르의 피해 증폭이 임시로 [Arg1]% 증가하고, 다음 「검은 깃털」이 특성 「정화하는 깃털」을 발동할 수 있다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_36.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "30*chaostype2_ks_def_per,2,15*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [
       "castor"
     ],
     "owner_character_ids": [
       "castor"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "사냥의 결의",
     "english_name": "key_hungry",
-    "description": "출전 각성체의 스킬 카드 중에서 발견으로 3장을 확인하고, 1장을 선택하여 그 임시 복사본을 손에 넣으며, 그 카드의 산출력 소모를 1 감소시킨다. 현재 영역이 「혈육」일 경우, 「다 먹어치워!」를 선택할 수 있다.",
+    "description": "출전 각성체의 스킬 카드 중 3장을 발견하고, 1장을 선택하여 임시 복사본을 손에 추가하고 행동력 소모를 1 감소시킨다. 현재 영역이 「혈육」이라면, 「다 먹어치워!」를 선택할 수 있다.",
     "image_path": "images/client_art/key/key_hungry-a51523eaa3.webp",
     "tags": [
       "카드 추가",
@@ -978,8 +1035,8 @@
     "source": "이몽의 세계 - 주방 정복기",
     "clientItemId": 94559,
     "clientSkillId": 94560,
-    "effectFormula": "출전 각성체의 스킬 카드 중에서 발견으로 3장을 확인하고, 1장을 선택하여 그 임시 복사본을 손에 넣으며, 그 카드의 산출력 소모를 1 감소시킨다. 현재 영역이 「혈육」일 경우, 「다 먹어치워!」를 선택할 수 있다.",
-    "rawEffect": "출전 각성체의 스킬 카드 중에서 발견으로 3장을 확인하고, 1장을 선택하여 그 임시 복사본을 손에 넣으며, 그 카드의 행동력 소모를 1 감소시킨다. 현재 계역이 「혈육」일 경우, 「다 먹어치워!」를 선택할 수 있다.",
+    "effectFormula": "출전 각성체의 스킬 카드 중 3장을 발견하고, 1장을 선택하여 임시 복사본을 손에 추가하고 행동력 소모를 1 감소시킨다. 현재 영역이 「혈육」이라면, 「다 먹어치워!」를 선택할 수 있다.",
+    "rawEffect": "출전 각성체의 스킬 카드 중 3장을 발견하고, 1장을 선택하여 임시 복사본을 손에 추가하고 행동력 소모를 1 감소시킨다. 현재 영역이 「혈육」이라면, 「다 먹어치워!」를 선택할 수 있다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_42.png",
     "researchDependencies": {
       "material": false,
@@ -988,12 +1045,13 @@
       "formulas": []
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "꺼지지 않는 태양",
     "english_name": "key_never_falling_sun",
-    "description": "산출력 1점을 획득하고, 임시 피해 증폭 30%를 획득한다. 카티구라가 파티에 있을 경우, 카티구라의 명령 카드 1장을 드로우하고 해당 카드에 「활염」 1스택을 부여한다.",
+    "description": "행동력 1점을 획득하고, 임시 증폭 효과 30%를 획득한다. 카티구라가 파티에 있을 경우, 카티구라의 명령 카드 1장을 드로우하고 해당 카드에 「불길」 1스택을 부여한다.",
     "image_path": "images/client_art/key/key_never_falling_sun-b1675e3d62.webp",
     "tags": [
       "산출력 획득",
@@ -1004,26 +1062,29 @@
     "source": "의식잠항 - 불멸의 백야",
     "clientItemId": 95548,
     "clientSkillId": 97917,
-    "effectFormula": "산출력 1pt를 획득하고, 임시 피해 증폭 30*chaostype2_ks_def_per%를 획득한다. 카티구라가 파티에 있을 경우, 카티구라의 명령 카드 1장을 드로우하고 해당 카드에 「활염」 1스택을 부여한다.",
-    "rawEffect": "행동력 1pt를 획득하고, 임시 증폭 효과 [Arg1]%를 획득한다. 카티구라가 파티에 있을 경우, 카티구라의 명령 카드 1장을 드로우하고 해당 카드에 「활염」 1스택을 부여한다.",
+    "effectFormula": "행동력 1pt를 획득하고, 임시 증폭 효과 30*chaostype2_ks_def_per%를 획득한다. 카티구라가 파티에 있을 경우, 카티구라의 명령 카드 1장을 드로우하고 해당 카드에 「불길」 1스택을 부여한다.",
+    "rawEffect": "행동력 1pt를 획득하고, 임시 증폭 효과 [Arg1]%를 획득한다. 카티구라가 파티에 있을 경우, 카티구라의 명령 카드 1장을 드로우하고 해당 카드에 「불길」 1스택을 부여한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_40.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "30*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [
       "kathigu-ra"
     ],
     "owner_character_ids": [
       "kathigu-ra"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "잔혹한 인사",
     "english_name": "key_keirei",
-    "description": "모든 적의 힘을 임시로 43점 감소시키고, 적 1명당 43점의 임시 힘을 획득한다. 도어세인이 파티에 편성될 경우, 「잔해」 1개를 획득한다.",
+    "description": "모든 적에게서 힘 43점을 탈취한다. 「도어세인」: 도어세인이 잔해 1개를 획득한다.",
     "image_path": "images/client_art/key/key_keirei-1c4bcb272a.webp",
     "tags": [
       "힘 탈취",
@@ -1032,8 +1093,8 @@
     "source": "스토리 - 성신편 3장 클리어",
     "clientItemId": 95691,
     "clientSkillId": 94561,
-    "effectFormula": "모든 적의 힘을 임시로 PlayerGrowth*0.04*chaostype2_ks_def_perpt 감소시키고, 적 1명당 PlayerGrowth*0.04*chaostype2_ks_atk_perpt의 임시 힘을 획득한다. 도어세인이 파티에 편성될 경우, 「잔해」 1개를 획득한다.",
-    "rawEffect": "모든 적에게서 힘 [Arg1]pt를 탈취한다. 도어세인이 파티에 있을 경우, 「잔해」 1개를 획득한다.",
+    "effectFormula": "모든 적에게서 힘 PlayerGrowth*0.04pt를 탈취한다. 「도어세인」: 도어세인이 잔해 1개를 획득한다.",
+    "rawEffect": "모든 적에게서 힘 [Arg1]pt를 탈취한다. 「도어세인」: 도어세인이 잔해 1개를 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_39.png",
     "researchDependencies": {
       "material": true,
@@ -1048,12 +1109,13 @@
     ],
     "owner_character_ids": [
       "doresain"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "정지된 한여름의 추억",
     "english_name": "key_summer_time",
-    "description": "각성체 1명을 선택하여, 산출력 소모가 0인 임시 「타격」 1장을 손에 넣는다. 3번째 발동 시마다, 「아름다운 순간」 1장을 손에 넣고, 모든 각성체의 임시 크리티컬 확률을 20% 증가시킨다.",
+    "description": "각성체 1명을 선택하여, 행동력 소모가 0인 임시 「타격」 1장을 손에 추가한다. 3번째 사용할 때마다, 대신 「아름다운 순간」 1장을 손에 추가하고 모든 각성체의 임시 크리티컬률을 50% 증가시킨다.",
     "image_path": "images/client_art/key/key_summer_time-76152cc8ee.webp",
     "tags": [
       "카드 추가",
@@ -1062,22 +1124,25 @@
     "source": "이몽의 세계 - 안녕, 네버랜드",
     "clientItemId": 97737,
     "clientSkillId": 97919,
-    "effectFormula": "각성체 1명을 선택하여, 산출력 소모가 0인 임시 「타격」 1장을 손에 넣는다. 3번째 발동 시마다, 「아름다운 순간」 1장을 손에 넣고, 모든 각성체의 임시 크리티컬 확률을 20*chaostype2_ks_def_per% 증가시킨다.",
-    "rawEffect": "각성체 1명을 선택하여, 행동력 소모가 0인 임시 「타격」 1장을 손에 넣는다. 3번째 발동 시마다, 「아름다운 순간」 1장을 손에 넣고, 모든 각성체의 임시 치명타율을 [Arg1]% 증가시킨다.",
+    "effectFormula": "각성체 1명을 선택하여, 행동력 소모가 0인 임시 「타격」 1장을 손에 추가한다. 3번째 사용할 때마다, 대신 「아름다운 순간」 1장을 손에 추가하고 모든 각성체의 임시 크리티컬률을 50*chaostype2_ks_def_per% 증가시킨다.",
+    "rawEffect": "각성체 1명을 선택하여, 행동력 소모가 0인 임시 「타격」 1장을 손에 추가한다. 3번째 사용할 때마다, 대신 「아름다운 순간」 1장을 손에 추가하고 모든 각성체의 임시 크리티컬률을 [Arg1]% 증가시킨다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_43.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "50*chaostype2_ks_def_per,PlayerRole.GetStateLayer(98075)"
+      ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "허세의 색채색",
     "english_name": "key_paint",
-    "description": "각성체 1명을 선택하여 20점의 광기를 획득하고, 덱에 「영감」 1장을 섞어 넣는다. 픽맨이 팀에 있을 경우, 그에게 「창의」 1스택을 부여한다.",
+    "description": "각성체 1명을 선택하여 20점의 광기를 획득하고, 「영감」 1장을 드로우 덱에 섞어 넣는다. 픽맨이 팀에 있을 경우, 픽맨이 발견한 창의의 이미지 1장을 드로우 덱에 섞어 넣는다.",
     "image_path": "images/client_art/key/key_paint-c1da162d0c.webp",
     "tags": [
       "광기 획득",
@@ -1087,26 +1152,29 @@
     "source": "의식잠항 - 변이세화",
     "clientItemId": 99102,
     "clientSkillId": 100304,
-    "effectFormula": "각성체 1명을 선택하여 20*chaostype2_ks_def_perpt의 광기를 획득하고, 덱에 「영감」 1장을 섞어 넣는다. 픽맨이 팀에 있을 경우, 그에게 「창의」 1스택을 부여한다.",
-    "rawEffect": "각성체 1명을 선택하여 [Arg1]pt의 광기를 획득하고, 덱에 「영감」 1장을 섞어 넣는다. 픽맨이 팀에 있을 경우, 그에게 「창의」 1스택을 부여한다.",
+    "effectFormula": "각성체 1명을 선택하여 [Energy:20*chaostype2_ks_def_per]pt의 광기를 획득하고, 「영감」 1장을 드로우 덱에 섞어 넣는다. 픽맨이 팀에 있을 경우, 픽맨이 발견한 창의의 이미지 1장을 드로우 덱에 섞어 넣는다.",
+    "rawEffect": "각성체 1명을 선택하여 [Energy:Arg1]pt의 광기를 획득하고, 「영감」 1장을 드로우 덱에 섞어 넣는다. 픽맨이 팀에 있을 경우, 픽맨이 발견한 창의의 이미지 1장을 드로우 덱에 섞어 넣는다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_44.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "20*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [
       "pickman"
     ],
     "owner_character_ids": [
       "pickman"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "피눈물의 성심",
     "english_name": "key_bloodtear",
-    "description": "카드를 1장 뽑고 그 카드의 산출력 소모를 1 감소시킨다. 명령 카드를 뽑았다면, 그 카드의 소유자가 임시 크리티컬 피해 25%를 획득한다. 폴룩스가 팀에 있을 경우, 죄의 낙인 5스택을 획득한다.",
+    "description": "카드를 1장 뽑고 그 카드의 행동력 소모를 1 감소시킨다. 명령 카드를 뽑았다면, 그 카드의 소유자가 임시 크리티컬 피해 25%를 획득한다. 폴룩스가 팀에 있을 경우, 죄인 5스택을 획득한다.",
     "image_path": "images/client_art/key/key_bloodtear-0cef29a0ce.webp",
     "tags": [
       "드로우",
@@ -1117,21 +1185,24 @@
     "source": "이몽의 세계 - 하늘의 저편 · 하",
     "clientItemId": 99724,
     "clientSkillId": 117757,
-    "effectFormula": "카드를 1장 뽑고 그 카드의 산출력 소모를 1 감소시킨다. 명령 카드를 뽑았다면, 그 카드의 소유자가 임시 크리티컬 피해 25*chaostype2_ks_def_per%를 획득한다. 폴룩스가 팀에 있을 경우, 죄의 낙인 5스택을 획득한다.",
-    "rawEffect": "카드를 1장 뽑고 그 카드의 행동력 소모를 1 감소시킨다. 명령 카드를 뽑았다면, 그 카드의 소유자가 임시 치명타 피해 [Arg1]%를 획득한다. 폴룩스가 팀에 있을 경우, 죄인 [Arg2]스택을 획득한다.",
+    "effectFormula": "카드를 1장 뽑고 그 카드의 행동력 소모를 1 감소시킨다. 명령 카드를 뽑았다면, 그 카드의 소유자가 임시 크리티컬 피해 25*chaostype2_ks_def_per%를 획득한다. 폴룩스가 팀에 있을 경우, 죄인 5스택을 획득한다.",
+    "rawEffect": "카드를 1장 뽑고 그 카드의 행동력 소모를 1 감소시킨다. 명령 카드를 뽑았다면, 그 카드의 소유자가 임시 크리티컬 피해 [Arg1]%를 획득한다. 폴룩스가 팀에 있을 경우, 죄인 [Arg2]스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_41.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "25*chaostype2_ks_def_per,5"
+      ]
     },
     "related_character_ids": [
       "pollux"
     ],
     "owner_character_ids": [
       "pollux"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "아름다운 꿈의 순간",
@@ -1157,12 +1228,13 @@
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "기울어진 배",
     "english_name": "key_ship",
-    "description": "산출력 1점을 획득하고, 모든 적에게 강림 의식 5스택을 부여한다. 「탄망·머피」가 팀에 있을 경우, 「레무리아의 왈츠」 1장을 드로우한다.",
+    "description": "행동력 1점을 획득하고, 모든 적에게 강탄의 의식 5스택을 부여한다. 「탄망·머피」가 팀에 있을 경우, 「레무리아의 왈츠」 1장을 드로우한다.",
     "image_path": "images/client_art/key/key_ship-f18956160b.webp",
     "tags": [
       "강생 의식",
@@ -1172,8 +1244,8 @@
     "source": "스토리 - 성신편 4장 클리어",
     "clientItemId": 118128,
     "clientSkillId": 120314,
-    "effectFormula": "산출력 1pt를 획득하고, 모든 적에게 강림 의식 5스택을 부여한다. 「탄망·머피」가 팀에 있을 경우, 「레무리아의 왈츠」 1장을 드로우한다.",
-    "rawEffect": "행동력 1pt를 획득하고, 모든 적에게 강림 의식 5스택을 부여한다. 「탄망·머피」가 팀에 있을 경우, 「레무리아 왈츠」 1장을 드로우한다.",
+    "effectFormula": "행동력 1pt를 획득하고, 모든 적에게 강탄의 의식 5스택을 부여한다. 「탄망·머피」가 팀에 있을 경우, 「레무리아의 왈츠」 1장을 드로우한다.",
+    "rawEffect": "행동력 1pt를 획득하고, 모든 적에게 강탄의 의식 5스택을 부여한다. 「탄망·머피」가 팀에 있을 경우, 「레무리아의 왈츠」 1장을 드로우한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_46.png",
     "researchDependencies": {
       "material": false,
@@ -1186,12 +1258,13 @@
     ],
     "owner_character_ids": [
       "Murphy_Fauxborn"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "소원을 다시 만나다",
     "english_name": "key_wish_again",
-    "description": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌린다. 「라모나」가 팀에 있을 경우, 그녀가 이번 턴에 사용하는 다음 명령 카드가 2회 발동한다.",
+    "description": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌리고, 해당 카드가 10스택의 임시 강화를 획득하게 한다. 「라모나」가 팀에 있을 경우, 이번 턴에 사용하는 다음 명령 카드가 2회 발동하게 한다.",
     "image_path": "images/client_art/key/key_wish_again-c645121564.webp",
     "tags": [
       "카드 회수",
@@ -1200,26 +1273,29 @@
     "source": "특파기록 - 별빛의 찬가",
     "clientItemId": 119952,
     "clientSkillId": 119835,
-    "effectFormula": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌린다. 「라모나」가 팀에 있을 경우, 그녀가 이번 턴에 사용하는 다음 명령 카드가 2회 발동한다.",
-    "rawEffect": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌린다. 「라모나」가 팀에 있을 경우, 그녀가 이번 턴에 사용하는 다음 명령 카드가 [Arg1]회 발동한다.",
+    "effectFormula": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌리고, 해당 카드가 10스택의 임시 강화를 획득하게 한다. 「라모나」가 팀에 있을 경우, 이번 턴에 사용하는 다음 명령 카드가 2회 발동하게 한다.",
+    "rawEffect": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌리고, 해당 카드가 [Arg2]스택의 임시 강화를 획득하게 한다. 「라모나」가 팀에 있을 경우, 이번 턴에 사용하는 다음 명령 카드가 [Arg1]회 발동하게 한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_47.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "2,10"
+      ]
     },
     "related_character_ids": [
       "ramona"
     ],
     "owner_character_ids": [
       "ramona"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "안개 경계에서 온",
     "english_name": "key_from_fog",
-    "description": "「타격」 2장을 드로우한다. 「무셰트」가 팀에 있을 경우, 그 카드들의 산출력 소모를 1 감소시킨다.",
+    "description": "「타격」 2장을 드로우한다. 「무셰트」가 파티에 편성되어 있다면, 그 카드들의 행동력 소비를 1 감소시킨다.",
     "image_path": "images/client_art/key/key_from_fog-b8e4675194.webp",
     "tags": [
       "드로우",
@@ -1231,8 +1307,8 @@
     "source": "다차원 연결 - 은과 피의 세례",
     "clientItemId": 120491,
     "clientSkillId": 123509,
-    "effectFormula": "「타격」 2장을 드로우한다. 「무셰트」가 팀에 있을 경우, 그 카드들의 산출력 소모를 1 감소시킨다.",
-    "rawEffect": "「타격」 2장을 드로우한다. 「무셰트」가 팀에 있을 경우, 그 카드들의 행동력 소모를 1 감소시킨다.",
+    "effectFormula": "「타격」 2장을 드로우한다. 「무셰트」가 파티에 편성되어 있다면, 그 카드들의 행동력 소비를 1 감소시킨다.",
+    "rawEffect": "「타격」 2장을 드로우한다. 「무셰트」가 파티에 편성되어 있다면, 그 카드들의 행동력 소비를 1 감소시킨다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_48.png",
     "researchDependencies": {
       "material": false,
@@ -1242,12 +1318,13 @@
     },
     "related_character_ids": [
       "mouchette"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "운명의 궤도",
     "english_name": "key_arachne",
-    "description": "방어막을 86점 획득하고, 임시 피해 증폭 효과를 50% 획득한다. 「아라크네」가 파티에 있을 경우, 「영겁의 베틀」 1장을 드로우해 그 카드의 산출력 소모를 1 감소시킨다.",
+    "description": "86점의 방어막을 획득하고, 50%의 임시 피해 증폭을 획득한다. 「아라크네」가 파티에 있을 경우, 「영원한 직조」 1장을 드로우해 그 카드의 행동력 소비를 1 감소시킨다.",
     "image_path": "images/client_art/key/key_arachne-1498847c3f.webp",
     "tags": [
       "방어막 획득",
@@ -1258,8 +1335,8 @@
     "source": "스토리 - 성신편 5장 클리어",
     "clientItemId": 124899,
     "clientSkillId": 134212,
-    "effectFormula": "방어막을 [Block:PlayerGrowth*0.08]pt 획득하고, 임시 피해 증폭 효과를 50*chaostype2_ks_def_per% 획득한다. 「아라크네」가 파티에 있을 경우, 「영겁의 베틀」 1장을 드로우해 그 카드의 산출력 소모를 1 감소시킨다.",
-    "rawEffect": "방어막을 [Block:Arg1]pt 획득하고, 임시 피해 증폭 효과를 [Arg2]% 획득한다. 「아라크네」가 파티에 있을 경우, 「영원한 직조」 1장을 드로우해 그 카드의 행동력 소모를 1 감소시킨다.",
+    "effectFormula": "[Block:PlayerGrowth*0.08]pt의 방어막을 획득하고, 50*chaostype2_ks_def_per%의 임시 피해 증폭을 획득한다. 「아라크네」가 파티에 있을 경우, 「영원한 직조」 1장을 드로우해 그 카드의 행동력 소비를 1 감소시킨다.",
+    "rawEffect": "[Block:Arg1]pt의 방어막을 획득하고, [Arg2]%의 임시 피해 증폭을 획득한다. 「아라크네」가 파티에 있을 경우, 「영원한 직조」 1장을 드로우해 그 카드의 행동력 소비를 1 감소시킨다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_52.png",
     "researchDependencies": {
       "material": true,
@@ -1274,12 +1351,13 @@
     ],
     "owner_character_ids": [
       "arachne"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "심집순이의 옛이야기",
     "english_name": "key_homegirl_story",
-    "description": "산출력 1점을 획득하고, 모든 적의 힘을 임시로 45점 감소시킨다. 「서」가 파티에 편성될 경우, 모든 적에게 「도취」 1스택을 부여한다.",
+    "description": "행동력을 1점 획득하고, 모든 적의 힘을 임시로 45점 감소시킨다. 「서」가 파티에 있을 경우, 모든 적에게 도취 1스택을 부여한다.",
     "image_path": "images/client_art/key/key_homegirl_story-05bb18c0b5.webp",
     "tags": [
       "힘 감소",
@@ -1289,8 +1367,8 @@
     "source": "의식잠항 - 부채 아래 밤담화",
     "clientItemId": 125190,
     "clientSkillId": 126793,
-    "effectFormula": "산출력 1pt를 획득하고, 모든 적의 힘을 임시로 [Exhaustion:PlayerGrowth*0.041*chaostype2_ks_def_per]pt 감소시킨다. 「서」가 파티에 편성될 경우, 모든 적에게 「도취」 1스택을 부여한다.",
-    "rawEffect": "행동력 1pt를 획득하고, 모든 적의 임시 힘을 [Exhaustion:Arg1]pt 감소시킨다. 「서」가 팀에 있을 경우, 모든 적에게 치취 1스택을 부여한다.",
+    "effectFormula": "행동력을 1pt 획득하고, 모든 적의 힘을 임시로 [Exhaustion:PlayerGrowth*0.041]pt 감소시킨다. 「서」가 파티에 있을 경우, 모든 적에게 도취 1스택을 부여한다.",
+    "rawEffect": "행동력을 1pt 획득하고, 모든 적의 힘을 임시로 [Exhaustion:Arg1]pt 감소시킨다. 「서」가 파티에 있을 경우, 모든 적에게 도취 1스택을 부여한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_49.png",
     "researchDependencies": {
       "material": true,
@@ -1305,12 +1383,13 @@
     ],
     "owner_character_ids": [
       "xu"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "세말 불꽃놀이",
     "english_name": "key_fireworks",
-    "description": "임시 크리티컬 확률 +15%, 산출력 1점을 획득한다. 이번 전투에서 처음 발동 시 모든 적에게 1180점 옛날 잔재를 부여한다.",
+    "description": "임시 크리티컬 확률 +15%, 행동력 2점을 획득한다. 이번 전투에서 처음 발동 시, 모든 적에게 2064점의 옛날 잔재 피해를 준다.",
     "image_path": "images/client_art/key/key_fireworks-a3785a94e1.webp",
     "tags": [
       "크리티컬 확률 증가",
@@ -1320,24 +1399,25 @@
     "source": "특파기록 - 기도의 해를 향한 기차",
     "clientItemId": 129499,
     "clientSkillId": 128689,
-    "effectFormula": "임시 크리티컬 확률 +15*chaostype2_ks_def_per%, 산출력 1 포인트를 획득한다. 이번 전투에서 처음 발동 시 모든 적에게 InsightResearchDepth*0.30*chaostype2_ks_atk_per 포인트 옛날 잔재를 부여한다.",
-    "rawEffect": "임시 크리티컬 확률 +[Arg1]%, 행동력 1 포인트를 획득합니다. 이번 전투에서 처음 발동 시 모든 적에게 [Arg3] 포인트 옛날 잔재를 부여합니다.",
+    "effectFormula": "임시 크리티컬 확률 +15*chaostype2_ks_def_per%, 행동력 2pt를 획득한다. 이번 전투에서 처음 발동 시, 모든 적에게 InsightResearchDepth*0.30*chaostype2_ks_atk_perpt의 옛날 잔재 피해를 준다.",
+    "rawEffect": "임시 크리티컬 확률 +[Arg1]%, 행동력 [Arg2]pt를 획득한다. 이번 전투에서 처음 발동 시, 모든 적에게 [Arg3]pt의 옛날 잔재 피해를 준다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_50.png",
     "researchDependencies": {
       "material": false,
       "spirit": true,
       "vitalIndirect": false,
       "formulas": [
-        "15*chaostype2_ks_def_per,1,InsightResearchDepth*0.30*chaostype2_ks_atk_per"
+        "15*chaostype2_ks_def_per,2,InsightResearchDepth*0.30*chaostype2_ks_atk_per"
       ]
     },
     "related_character_ids": [],
-    "owner_character_ids": []
+    "owner_character_ids": [],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "신세계를 위하여",
     "english_name": "key_saya",
-    "description": "방어막을 65점 획득하고, 「스킬」 카드 2장을 드로우해 인지 착란을 부여한다. 사야가 파티에 있을 경우 우종 1스택을 획득한다.",
+    "description": "65점의 방어막을 획득하고, 「스킬」 카드 2장을 드로우해 인지 착란을 부여한다. 「사야」가 파티에 있을 경우, 깃종 1스택을 획득한다.",
     "image_path": "images/client_art/key/key_saya-0e8cb3f2c6.webp",
     "tags": [
       "방어막 획득",
@@ -1351,8 +1431,8 @@
     "source": "다차원 연결 - 잊혀진 사랑의 씨앗",
     "clientItemId": 130063,
     "clientSkillId": 139862,
-    "effectFormula": "방어막을 [Block:PlayerGrowth*0.06]pt 획득하고, 「스킬」 카드 2장을 드로우해 인지 착란을 부여한다. 사야가 파티에 있을 경우 우종 1스택을 획득한다.",
-    "rawEffect": "방어막을 [Block:Arg1]pt 획득하고, 「스킬」 카드 2장을 드로우해 인지 혼란을 부여한다. 사야가 파티에 있을 경우 우종 1스택을 획득한다.",
+    "effectFormula": "[Block:PlayerGrowth*0.06]pt의 방어막을 획득하고, 「스킬」 카드 2장을 드로우해 인지 착란을 부여한다. 「사야」가 파티에 있을 경우, 깃종 1스택을 획득한다.",
+    "rawEffect": "[Block:Arg1]pt의 방어막을 획득하고, 「스킬」 카드 2장을 드로우해 인지 착란을 부여한다. 「사야」가 파티에 있을 경우, 깃종 1스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_53.png",
     "researchDependencies": {
       "material": true,
@@ -1364,12 +1444,13 @@
     },
     "related_character_ids": [
       "saya"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "익사한 순수",
     "english_name": "key_mosk",
-    "description": "각성체 1명을 선택하여 15점의 광기를 획득하고, 다른 각성체들은 5점의 광기를 획득한다. 「모스」가 팀에 있을 경우, 즉시 「소용돌이! 급류! 발사!」를 발동하여 추격한다.",
+    "description": "각성체 1명을 선택하여 15점의 광기를 획득하고, 다른 각성체들은 5점의 광기를 획득한다. 「모스」가 팀에 있을 경우, 즉시 「소용돌이! 발사!」를 발동하여 추격한다.",
     "image_path": "images/client_art/key/key_mosk-f0e0555230.webp",
     "tags": [
       "광기 획득",
@@ -1378,26 +1459,29 @@
     "source": "의식잠항 - 중독",
     "clientItemId": 130703,
     "clientSkillId": 130240,
-    "effectFormula": "각성체 1명을 선택하여 15*chaostype2_ks_def_perpt의 광기를 획득하고, 다른 각성체들은 5*chaostype2_ks_def_perpt의 광기를 획득한다. 「모스」가 팀에 있을 경우, 즉시 「소용돌이! 급류! 발사!」를 발동하여 추격한다.",
-    "rawEffect": "각성체 1명을 선택하여 [Arg1]pt의 광기를 획득하고, 다른 각성체들은 [Arg2]pt의 광기를 획득한다. 「모스」가 팀에 있을 경우, 즉시 「소용돌이! 유동! 포!」를 발동하여 추격한다.",
+    "effectFormula": "각성체 1명을 선택하여 [Energy:15*chaostype2_ks_def_per]pt의 광기를 획득하고, 다른 각성체들은 [Energy:5*chaostype2_ks_def_per]pt의 광기를 획득한다. 「모스」가 팀에 있을 경우, 즉시 「소용돌이! 발사!」를 발동하여 추격한다.",
+    "rawEffect": "각성체 1명을 선택하여 [Energy:Arg1]pt의 광기를 획득하고, 다른 각성체들은 [Energy:Arg2]pt의 광기를 획득한다. 「모스」가 팀에 있을 경우, 즉시 「소용돌이! 발사!」를 발동하여 추격한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_51.png",
     "researchDependencies": {
       "material": false,
       "spirit": false,
       "vitalIndirect": false,
-      "formulas": []
+      "formulas": [
+        "15*chaostype2_ks_def_per,5*chaostype2_ks_def_per"
+      ]
     },
     "related_character_ids": [
       "vortice"
     ],
     "owner_character_ids": [
       "vortice"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "마음이 허한 사람",
     "english_name": "key_pontos",
-    "description": "임시 크리티컬 피해를 30% 증가시키고, 모든 적의 힘을 임시로 49점 감소한다. 폰토스가 파티에 있으면 사냥 1스택을 획득한다.",
+    "description": "임시 크리티컬 피해 +30%, 모든 적의 힘을 임시로 49점 감소시킨다. 「폰토스」가 파티에 있으면 포위 사냥 1스택을 획득한다.",
     "image_path": "images/client_art/key/key_pontos-0abb1fb19e.webp",
     "tags": [
       "크리티컬 피해 증가",
@@ -1410,8 +1494,8 @@
     "source": "의식 잠항 - 영원한 에뷔노스",
     "clientItemId": 141174,
     "clientSkillId": 143604,
-    "effectFormula": "임시 크리티컬 피해를 30*chaostype2_ks_def_per% 증가시키고, 모든 적의 힘을 임시로 PlayerGrowth*0.045*chaostype2_ks_def_perpt 감소한다. 폰토스가 파티에 있으면 사냥 1스택을 획득한다.",
-    "rawEffect": "임시 크리티컬 피해를 [Arg1]% 증가시키고, 모든 적의 힘을 임시로 [Arg2]pt 감소한다. 폰토스가 파티에 있으면 사냥 1스택을 획득한다.",
+    "effectFormula": "임시 크리티컬 피해 +30*chaostype2_ks_def_per%, 모든 적의 힘을 임시로 PlayerGrowth*0.045*chaostype2_ks_def_perpt 감소시킨다. 「폰토스」가 파티에 있으면 포위 사냥 1스택을 획득한다.",
+    "rawEffect": "임시 크리티컬 피해 +[Arg1]%, 모든 적의 힘을 임시로 [Arg2]pt 감소시킨다. 「폰토스」가 파티에 있으면 포위 사냥 1스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_54.png",
     "researchDependencies": {
       "material": true,
@@ -1423,7 +1507,8 @@
     },
     "related_character_ids": [
       "pontos"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "고래를 삼킨 폭풍",
@@ -1442,7 +1527,7 @@
     "clientItemId": 145281,
     "clientSkillId": 146648,
     "effectFormula": "힘을 PlayerGrowth*0.03*chaostype2_ks_atk_perpt 획득하고, 각성체 1명을 선택하여 다른 각성체 각각에게서 광기를 최대 10pt씩 탈취한다. 침식·로탄이 파티에 편성될 경우, 침식·로탄이 다음에 사용하는 「타격」 1장이 추가로 1회 발동한다.",
-    "rawEffect": "[Arg2]점의 힘을 획득하고, 각성체 1명을 선택해 다른 각성체의 광기를 최대 [Arg1]점 탈취합니다. 침식·로탄이 파티에 있을 경우, 다음 침식·로탄의 「타격」이 추가 1회 발동합니다.",
+    "rawEffect": "[Arg2]pt의 힘을 획득하고, 각성체 1명을 선택해 다른 각성체의 광기를 최대 [Arg1]pt 탈취한다. 「침식·로탄」이 파티에 있을 경우, 다음 침식·로탄의 「타격」이 추가 1회 발동한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_55.png",
     "researchDependencies": {
       "material": true,
@@ -1454,12 +1539,13 @@
     },
     "related_character_ids": [
       "lotan_cetarchon"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "거짓이 아닌 것",
     "english_name": "key_caraboo",
-    "description": "방어막을 112점 획득하고, 영역 숙련이 20 증가한다. 카라부가 파티에 있을 경우, 다음 「축복」 1회는 「대가」를 발동하지 않는다.",
+    "description": "112점의 방어막을 획득하고, 영역 숙련이 20 증가한다. 「카라부」가 파티에 편성될 경우, 카라부의 다음 「축복」 1회는 대가를 발동하지 않는다.",
     "image_path": "images/client_art/key/key_caraboo-db127b0e0f.webp",
     "tags": [
       "방어막 획득",
@@ -1472,8 +1558,8 @@
     "source": "스토리 - 성신편 6장 클리어",
     "clientItemId": 145970,
     "clientSkillId": 146647,
-    "effectFormula": "방어막을 [Block:PlayerGrowth*0.104]pt 획득하고, 영역 숙련이 20*chaostype2_ks_def_per 증가한다. 카라부가 파티에 있을 경우, 다음 「축복」 1회는 「대가」를 발동하지 않는다.",
-    "rawEffect": "",
+    "effectFormula": "[Block:PlayerGrowth*0.104]pt의 방어막을 획득하고, 영역 숙련이 20*chaostype2_ks_def_per 증가한다. 「카라부」가 파티에 편성될 경우, 카라부의 다음 「축복」 1회는 대가를 발동하지 않는다.",
+    "rawEffect": "[Block:Arg1]pt의 방어막을 획득하고, 영역 숙련이 [Arg2] 증가한다. 「카라부」가 파티에 편성될 경우, 카라부의 다음 「축복」 1회는 대가를 발동하지 않는다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_56.png",
     "researchDependencies": {
       "material": true,
@@ -1485,12 +1571,13 @@
     },
     "related_character_ids": [
       "caraboo"
-    ]
+    ],
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "끝없이 쓰여지는 새 장",
     "english_name": "key_GOgier",
-    "description": "방어막을 92점 획득하고, 힘을 22점 획득한다. 서약·오지에가 파티에 편성될 경우, 서약·오지에가 광기를 20점 획득하고 「암류」 1스택을 획득한다.",
+    "description": "92점의 방어막을 획득하고, 22점의 힘을 획득한다. 「서약·오지에」가 파티에 편성될 경우, 서약·오지에가 20점의 광기를 획득하고, 암류 1스택을 획득한다.",
     "image_path": "images/client_art/key/key_GOgier-6fa5d3bc8d.webp",
     "tags": [
       "방어막 획득",
@@ -1506,7 +1593,7 @@
     ],
     "clientItemId": 148671,
     "clientSkillId": 149333,
-    "rawEffect": "방어막을 <Block:[Block:Arg1]>pt 획득하고, <PowerIconKeywords:힘>을 [Arg2]pt 획득한다. 서약·오지에가 파티에 편성될 경우, 서약·오지에가 광기를 [Arg3]pt 획득하고, <AnYong:암류>를 1스택 획득한다.",
+    "rawEffect": "[Block:Arg1]pt의 방어막을 획득하고, [Arg2]pt의 힘을 획득한다. 「서약·오지에」가 파티에 편성될 경우, 서약·오지에가 [Energy:Arg3]pt의 광기를 획득하고, 암류 1스택을 획득한다.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_57.png",
     "researchDependencies": {
       "material": true,
@@ -1516,7 +1603,8 @@
         "PlayerGrowth*0.085,PlayerGrowth*0.02*chaostype2_ks_atk_per,20*chaostype2_ks_def_per"
       ]
     },
-    "effectFormula": "방어막을 [Block:PlayerGrowth*0.085]pt 획득하고, 힘을 PlayerGrowth*0.02*chaostype2_ks_atk_perpt 획득한다. 서약·오지에가 파티에 편성될 경우, 서약·오지에가 광기를 20*chaostype2_ks_def_perpt 획득하고 「암류」 1스택을 획득한다."
+    "effectFormula": "[Block:PlayerGrowth*0.085]pt의 방어막을 획득하고, PlayerGrowth*0.02*chaostype2_ks_atk_perpt의 힘을 획득한다. 「서약·오지에」가 파티에 편성될 경우, 서약·오지에가 [Energy:20*chaostype2_ks_def_per]pt의 광기를 획득하고, 암류 1스택을 획득한다.",
+    "sourceResourceVersion": 29
   },
   {
     "korean_name": "밤에서 태어난 알",
@@ -1537,7 +1625,7 @@
     ],
     "clientItemId": 151695,
     "clientSkillId": 154015,
-    "rawEffect": "회복 <Heal:[Heal:Arg1]> HP, 각성체 한 명을 선택해 광기 [Arg2] 획득. 비비안이 파티에 있다면 <DerivativeCardKeywords_166:마법 물약 가마솥> 카운트다운 -1.",
+    "rawEffect": "[Heal:Arg1] 포인트의 HP를 회복하고, 각성체 1명을 선택해 [Energy:Arg2] 포인트의 광기를 획득한다. 「비비안」: 마법 물약 가마솥 카운트다운 -1.",
     "sourceIcon": "Icon/KeyToken_Props/KeyToken_Props_59.png",
     "researchDependencies": {
       "material": true,
@@ -1547,12 +1635,13 @@
         "PlayerGrowth*0.06,20*chaostype2_ks_def_per"
       ]
     },
-    "effectFormula": "HP를 [Heal:PlayerGrowth*0.06]pt 회복하고, 각성체 1명을 선택하여 광기를 20*chaostype2_ks_def_perpt 획득시킨다. 비비안이 파티에 편성될 경우, 「가마술」의 카운트다운이 1 감소한다."
+    "effectFormula": "HP를 [Heal:PlayerGrowth*0.06]pt 회복하고, 각성체 1명을 선택하여 광기를 20*chaostype2_ks_def_perpt 획득시킨다. 비비안이 파티에 편성될 경우, 「가마술」의 카운트다운이 1 감소한다.",
+    "sourceResourceVersion": 29
   },
   {
     "english_name": "key_tulu_godking",
     "korean_name": "무너지지 않은 왕좌",
-    "description": "손패에서 비파생 명령 카드 1장을 선택해 행동력 소비를 -1하고, 다음 사용 전까지 <RetainIconKeywords:보존> 및 <PrepareKeypvewords:예비1>를 얻는다. 「신왕·툴루」: 전장에 있을 때: 신왕·툴루가 <Energy:15>점의 광기를 얻고, 이번 턴 신왕·툴루의 다음 1회 <ResonanceKeywords:공명> 효과가 두 배가 된다. 퇴장 시: 다음 「별의 물결이 솟구치다」 피해 횟수 +3.",
+    "description": "손패에서 비파생 명령 카드 1장을 선택해 행동력 소비를 -1하고, 다음 사용 전까지 보존 및 예비1를 얻는다. 「신왕·툴루」: 전장에 있을 때: 신왕·툴루가 15점의 광기를 얻고, 이번 턴 신왕·툴루의 다음 1회 공명 효과가 두 배가 된다. 퇴장 시: 다음 「별의 물결이 솟구치다」 피해 횟수 +3.",
     "clientItemId": 152378,
     "clientSkillId": 158554,
     "clientCmdId": 156779,
@@ -1571,6 +1660,14 @@
       "공명"
     ],
     "sourceItemGetsId": 158585,
-    "sourceStageId": 156448
+    "sourceStageId": 156448,
+    "rawEffect": "손패에서 비파생 명령 카드 1장을 선택해 행동력 소비를 -[Arg1]하고, 다음 사용 전까지 보존 및 예비1를 얻는다. 「신왕·툴루」: 전장에 있을 때: 신왕·툴루가 [Arg4]점의 광기를 얻고, 이번 턴 신왕·툴루의 다음 [Arg2]회 공명 효과가 두 배가 된다. 퇴장 시: 다음 「별의 물결이 솟구치다」 피해 횟수 +3.",
+    "effectFormula": "손패에서 비파생 명령 카드 1장을 선택해 행동력 소비를 -1하고, 다음 사용 전까지 보존 및 예비1를 얻는다. 「신왕·툴루」: 전장에 있을 때: 신왕·툴루가 15점의 광기를 얻고, 이번 턴 신왕·툴루의 다음 1회 공명 효과가 두 배가 된다. 퇴장 시: 다음 「별의 물결이 솟구치다」 피해 횟수 +3.",
+    "sourceResourceVersion": 29,
+    "researchDependencies": {
+      "formulas": [
+        "1,1,100,15"
+      ]
+    }
   }
 ]

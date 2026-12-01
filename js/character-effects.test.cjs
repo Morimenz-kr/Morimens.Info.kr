@@ -675,7 +675,8 @@ test('확정된 혈쇄·히로 1~3돌은 실제로 변경되는 카드에만 표
     assert.equal(defense.breakthroughs.some(item => item.stage === 3), false);
     assert.match(resentment.effect, /현재 HP가 50% 미만이면 획득하는 힘이 2배/);
     assert.match(flail.effect, /유지\. 준비2\.$/);
-    assert.match(chain.effect, /목표의 방어막을 제거한다.*다음 턴에 방어막을 획득할 수 없다/s);
+    assert.match(chain.effect, /대상의 방어막을 파괴.*방어막을 획득할 수 없게.*1턴/s);
+    assert.match(chain.effect, /진홍빛 광열 1중첩마다.*0\.25/s);
     assert.match(helot.enlighten[2].effect, /전투 시작 시 「불규칙한 형태·혈쇄」 1장/);
 });
 
@@ -725,8 +726,8 @@ test('확정된 다포딜 1돌은 기본 카드에 표시하고 2·3돌은 계�
 test('확정된 리즈 1~3돌은 실제 효과가 변하는 카드에만 표시한다', () => {
     const liz = effectsData.liz;
     const greenFlame = liz.skills.find(skill => skill.name === '녹염');
-    const decayed = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '부패 녹염'), 1);
-    const extinct = liz.skills.find(skill => skill.name === '사멸 녹염');
+    const decayed = characterEffects.getBreakthroughVariant(liz.derivedCards.find(skill => skill.sourceId === 4824), 1);
+    const extinct = liz.derivedCards.find(skill => skill.sourceId === 4367);
     const attack = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '타격'), 2);
     const defense = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '방어'), 2);
     const dance = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '죽음을 고하는 춤'), 3);

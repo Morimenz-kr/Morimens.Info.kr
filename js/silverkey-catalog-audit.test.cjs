@@ -49,8 +49,8 @@ test('56개 은열쇠는 연구 등급 1~100에서 계산 토큰 없이 표시�
 
 test('서약·오지에와 비비안 은열쇠도 연구 등급에 따라 수치가 변한다', async () => {
     await ready;
-    assert.match(effect('key_GOgier', 1), /방어막을 6점.*힘을 2점/s);
-    assert.match(effect('key_GOgier', 100), /방어막을 109점.*힘을 26점/s);
+    assert.match(effect('key_GOgier', 1), /6점의 방어막.*2점의 힘/s);
+    assert.match(effect('key_GOgier', 100), /109점의 방어막.*26점의 힘/s);
     assert.match(effect('key_vivian', 1), /HP를 4점/);
     assert.match(effect('key_vivian', 100), /HP를 77점/);
     assert.match(effect('key_vivian'), /「가마술」의 카운트다운이 1 감소/);
