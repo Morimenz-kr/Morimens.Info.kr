@@ -80,15 +80,6 @@ export async function mountCurrentEvents(container) {
     if (!response.ok) throw new Error(`Event data unavailable (${response.status})`);
     const { events } = await response.json();
 
-    const meta = document.createElement('p');
-    meta.className = 'current-events-meta';
-    const schedule = document.createElement('a');
-    schedule.href = 'rerun_schedule.html';
-    schedule.textContent = '픽업 일정 보기';
-    const timezone = document.createElement('span');
-    timezone.textContent = '한국 시간 (KST)';
-    meta.append(timezone, schedule);
-
     const list = document.createElement('ul');
     list.className = 'current-event-list';
     const cards = events.map(createCard);
@@ -96,7 +87,7 @@ export async function mountCurrentEvents(container) {
     const empty = document.createElement('p');
     empty.className = 'no-data';
     empty.textContent = '진행 중이거나 시작 예정인 이벤트가 없습니다.';
-    container.replaceChildren(meta, list, empty);
+    container.replaceChildren(list, empty);
 
     function updateStatuses() {
         const now = Date.now();

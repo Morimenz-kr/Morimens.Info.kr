@@ -1762,27 +1762,38 @@ body:has(.dictionary-filter-panel.show) .floating-report-btn {
     transform: none;
 }
 
-.current-events-meta {
+.current-events-heading {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: .25rem 1rem;
-    margin: 0 0 .75rem;
-    color: var(--color-text-muted);
-    font-size: .875rem;
+    gap: 0 1rem;
+    margin-bottom: .75rem;
+    padding-bottom: .25rem;
+    border-bottom: 2px solid var(--color-border-light);
 }
 
-.current-events-meta a {
+.current-events-heading .category-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.current-events-heading a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     color: var(--color-accent);
+    font-size: .875rem;
 }
 
-.current-events-meta a:focus-visible {
+.current-events-heading a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: .2rem;
+}
+
+.current-events-page #tab-content-links {
+    padding-top: 0;
 }
 
 .current-event-list {

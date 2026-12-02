@@ -1086,10 +1086,18 @@ const initializeLinksPage = async () => {
 
     if (category === 'event') {
         titleEl.textContent = '이벤트';
+        linkContainer.classList.add('current-events-page');
+        const heading = document.createElement('div');
+        heading.className = 'current-events-heading';
+        const schedule = document.createElement('a');
+        schedule.href = 'rerun_schedule.html';
+        schedule.textContent = '픽업 일정 보기';
+        titleEl.before(heading);
+        heading.append(titleEl, schedule);
         setLinksDocumentTitle('이벤트');
         switchTab('links');
         try {
-            const { mountCurrentEvents } = await import('./current-events.mjs?v=res30-date-range');
+            const { mountCurrentEvents } = await import('./current-events.mjs?v=res30-compact-heading');
             await mountCurrentEvents(listEl);
         } catch (error) {
             console.error('이벤트 정보를 불러오지 못했습니다.', error);
