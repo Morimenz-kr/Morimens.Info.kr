@@ -1739,3 +1739,114 @@ body:has(.dictionary-filter-panel.show) .floating-report-btn {
         width: 100%;
     }
 }
+
+/* 인게임 이벤트 */
+.links-page-shell:has(.current-event-list) .links-page-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 20px;
+}
+
+.links-page-shell:has(.current-event-list) .back-link {
+    margin-bottom: 0;
+}
+
+.links-page-shell:has(.current-event-list) #floating-report-btn {
+    position: static;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    transform: none;
+}
+
+.current-events-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin: 0 0 .75rem;
+    color: var(--color-text-muted);
+    font-size: .875rem;
+}
+
+.current-events-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-accent);
+}
+
+.current-events-meta a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: .2rem;
+}
+
+.current-event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.current-event-card {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: .6rem;
+    background: var(--color-bg-card);
+    overflow: hidden;
+}
+
+.current-event-card > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.current-event-content {
+    padding: .875rem 1rem 1rem;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+.current-event-content h3 {
+    margin: 0 0 .35rem;
+    color: var(--color-text-primary);
+    font-size: 1.125rem;
+}
+
+.current-event-content p {
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.current-event-content .current-event-status {
+    margin-bottom: .5rem;
+    color: var(--color-text-muted);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.current-event-status[data-state="upcoming"] {
+    color: var(--color-accent);
+}
+
+.current-event-content .current-event-dates {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin-top: .75rem;
+    color: var(--color-text-muted);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.current-event-dates time {
+    white-space: nowrap;
+}

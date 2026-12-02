@@ -1126,6 +1126,21 @@ const initializeLinksPage = async () => {
         }
     }
 
+    if (category === 'event') {
+        titleEl.textContent = '이벤트';
+        setLinksDocumentTitle('이벤트');
+        switchTab('links');
+        try {
+            const { mountCurrentEvents } = await import('./current-events.mjs?v=res30-date-range');
+            await mountCurrentEvents(listEl);
+        } catch (error) {
+            console.error('이벤트 정보를 불러오지 못했습니다.', error);
+            listEl.textContent = '이벤트 정보를 불러오지 못했습니다.';
+        }
+        trackLinksPageView();
+        return;
+    }
+
     try {
         const ts = new Date().getTime();
         const [manifest, linksDB, wheelList, covList, settingsDB, keyList, characterEffectsDB, tooltipDB, wheelRecommendationsDB, gachaTypes, characterGrowthDB] = await Promise.all([
