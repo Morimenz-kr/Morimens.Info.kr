@@ -10,7 +10,7 @@
   "images": {
     "thumb": "images/client_art/thumb/tulu_godking.webp",
     "full": "images/client_art/tide/tulu_godking.webp",
-    "card_art": "images/client_art/tide/tulu_godking.webp"
+    "card_art": "images/client_art/tide/tulu_godking-card.webp"
   },
   "skill_kit_ids": {
     "command_cards": [

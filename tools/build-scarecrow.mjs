@@ -35,8 +35,9 @@ if (process.env.SCARECROW_ENGINE_PACK) {
 }
 
 // These are the site's actual shared renderers. Do not freeze copied pickers.
-for (const relative of ['css/common.css','css/toast.css','js/toast.js','css/components.css','css/party_builder.css','css/character-effects.css','css/responsive.css','css/pages/info_tools.css','css/pages/relic-info.css','css/pages/covenant_simulator.css','js/party_builder.js','js/covenant-picker.js','js/covenant-parts.mjs','js/covenant-bound-material.mjs','js/relic-info.js','js/research-depth.js','js/search_utils.js','js/character-effects.js','js/character-identity.js','css/pages/dzone-info.css','js/dzone-info.js','js/dzone-season.js','js/dzone-richtext.js']) await copy(path.join(root,relative),path.join(output,relative));
-const dataFiles = ['character_manifest', 'wheel_list', 'silverkey_list', 'party_builder_rules', 'db_tooltips', 'relic_catalog', 'research_depth_levels', 'covenant_list','covenant_editor','covenant_bound_material','dzone_current','dzone_season68','dzone_season69','dzone_season70','dzone_season71','dzone_season72','dzone_maps','dzone_maps_season68','dzone_maps_season69','dzone_maps_season70','dzone_maps_season71','dzone_maps_season72'];
+for (const relative of ['css/common.css','css/toast.css','js/toast.js','css/components.css','css/party_builder.css','css/party-share.css','js/party-share-ui.mjs','js/ingame-party-code.mjs','css/character-effects.css','css/responsive.css','css/pages/info_tools.css','css/pages/relic-info.css','css/pages/covenant_simulator.css','js/party_builder.js','js/covenant-picker.js','js/covenant-parts.mjs','js/covenant-bound-material.mjs','js/relic-info.js','js/research-depth.js','js/search_utils.js','js/character-effects.js','js/character-identity.js','css/pages/dzone-info.css','js/dzone-info.js','js/dzone-season.js','js/dzone-richtext.js']) await copy(path.join(root,relative),path.join(output,relative));
+const dataFiles = ['character_manifest', 'wheel_list', 'silverkey_list', 'party_builder_rules', 'party_share_catalog', 'db_tooltips', 'relic_catalog', 'research_depth_levels', 'covenant_list','covenant_editor','covenant_bound_material','dzone_current','dzone_season68','dzone_season69','dzone_season70','dzone_season71','dzone_season72','dzone_maps','dzone_maps_season68','dzone_maps_season69','dzone_maps_season70','dzone_maps_season71','dzone_maps_season72'];
+await copy(path.join(root, 'css/party-card.css'), path.join(output, 'css/party-card.css'));
 const data = {};
 for (const name of dataFiles) { data[name] = await json(`data/${name}.json`); }
 const wheelMap = await json('scarecrow/runtime/site-equipment-map.json');
@@ -151,15 +152,17 @@ await copy(path.join(root,'data/covenant_roll_rates.json'),path.join(output,'dat
 await copy(path.join(root,'images/covenant-ui'),path.join(output,'images/covenant-ui'));
 await copy(path.join(source, 'damage-screen.html'), path.join(output, 'battle.html'));
 let html = await read('party_builder.html');
-html = html.replace(/<script src="config\/config.js[^>]*><\/script>[\s\S]*?<\/script>/, ['css/common.css','css/components.css','css/character-effects.css','css/party_builder.css'].map(p => `<link rel="stylesheet" href="${p}">`).join('') + '<script defer src="js/search_utils.js"></script><script defer src="js/character-effects.js"></script>');
+html = html.replace(/<script src="config\/config.js[^>]*><\/script>[\s\S]*?<\/script>/, ['css/common.css','css/components.css','css/character-effects.css','css/party_builder.css','css/party-share.css'].map(p => `<link rel="stylesheet" href="${p}">`).join('') + '<script defer src="js/search_utils.js"></script><script defer src="js/character-effects.js"></script>');
 html = html.replace(/<title>[^<]*<\/title>/, '<title>허수아비 · 카드 피해 계산</title>')
+    .replace('<body', '<body data-party-builder="calculator"')
+    .replace(/<script src="js\/scarecrow\/(?:growth-presentation|prefab-party-card)\.js[^>]*><\/script>/g, '')
     .replace(/<link[^>]+href="css\/pages\/account\.css[^"]*"[^>]*>/, '')
     .replace(/<script[^>]+src="(?:config\/firebase-client\.js|js\/account-(?:store\.js|ui\.mjs))[^"]*"[^>]*><\/script>/g, '')
     .replace('</head>', '<link rel="stylesheet" href="original-ui.css"></head>')
     .replace('</body>', '<script src="js/dzone-season.js"></script><script src="growth-presentation.js"></script><script src="prefab-party-card.js"></script><script src="original-ui-adapter.js"></script></body>');
 await writeFile(path.join(output, 'index.html'), html);
 let contract = await read('js/scarecrow/contract-picker.html');
-contract = contract.replace('<script type="module"', '<script src="js/covenant-picker.js"></script><script type="module"');
+contract = contract.replace('<base href="../../">', '').replace('src="js/scarecrow/contract-picker.js"', 'src="contract-picker.js"');
 await writeFile(path.join(output, 'contract-picker.html'), contract);
 let relic = await read('relic_info.html');
 relic = relic.replace(/<script src="config\/config.js[^>]*><\/script>[\s\S]*?<\/script>/, ['css/common.css','css/components.css','css/character-effects.css','css/pages/info_tools.css','css/pages/relic-info.css','css/responsive.css'].map(p => `<link rel="stylesheet" href="${p}">`).join(''));

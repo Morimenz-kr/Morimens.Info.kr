@@ -55,6 +55,7 @@ let currentPageIdx = 0;
 let currentTeamIdx = 0;
 
 let DB = { chars: [], wheels: [], keys: [] };
+let gamePartySharing = null;
 let PARTY_BUILDER_RULES = { ...DEFAULT_PARTY_BUILDER_RULES };
 let TOOLTIP_DICTIONARY = {};
 let renderUsagePlanSource = () => {};
@@ -226,6 +227,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateBackButtonLabel();
     try {
     await loadExternalData();
+    try { await initializeGamePartySharing(); } catch (error) { console.warn('인게임 파티 공유를 준비하지 못했습니다.', error); }
     assignTagsToWheels();
     assignTagsToKeys();
     const { readPlan } = await import('./usage-plan.mjs');
@@ -408,11 +410,12 @@ function saveAllData(silent = false) {
             const saved=window.MorimensAccountStore.store.write('parties',allPages);
             allPages.splice(0,allPages.length,...saved);
             if(!silent)showToast('이 기기에 저장됨 ✓');
-        }catch(error){showToast(error.message);loadFromLocalStorage();renderAll();}
-        return;
+            return true;
+        }catch(error){showToast(error.message);loadFromLocalStorage();renderAll();return false;}
     }
     localStorage.setItem('morimens_v2_pages', JSON.stringify(allPages));
     if (!silent) showToast('저장됨 ✓');
+    return true;
 }
 
 function showToast(msg) {
@@ -807,6 +810,7 @@ function renderMain() {
     document.getElementById('key-icon').innerHTML = kInfo ? `<img src="${kInfo.image_path}">` : '+';
     document.getElementById('key-name').textContent = kInfo ? kInfo.korean_name : '장착 안 함';
     document.getElementById('key-name').style.color = kInfo ? '#fff' : '#777';
+    gamePartySharing?.decorate();
 }
 
 function getActiveDomains(team) {
@@ -1480,6 +1484,11 @@ function normalizeSavedTeam(savedTeam, teamIndex) {
         ? savedTeam.supportIdx
         : -1;
 
+    for (const field of ['gameContracts', 'scarecrowContracts', 'scarecrowGrowth', 'scarecrowContext']) {
+        const value = savedTeam[field];
+        if (value && typeof value === 'object' && !Array.isArray(value)) team[field] = JSON.parse(JSON.stringify(value));
+    }
+
     if (savedTeam.usageSource) {
         try {
             const raw = { version: 1, period: 1, zones: { [savedTeam.usageSource.row.wave]: savedTeam.usageSource } };
@@ -1824,48 +1833,35 @@ function updateBackButtonLabel() {
         : '⬅ 홈으로 돌아가기';
 }
 
-function copyTeamToClipboard() {
-    const team = allPages[currentPageIdx].teams[currentTeamIdx];
-
-    // 슬롯 번호와 이름은 제외하고 순수 데이터 구성만 복사
-    const teamData = {
-        chars: team.chars,
-        wheels: team.wheels,
-        key: team.key,
-        supportIdx: team.supportIdx
-    };
-
-    navigator.clipboard.writeText(JSON.stringify(teamData)).then(() => {
-        openSystemAlert("복사 완료", "현재 팀 구성 정보가 클립보드에 저장되었습니다.");
+async function initializeGamePartySharing() {
+    if (gamePartySharing) return gamePartySharing;
+    const { connectGamePartySharing } = await import('./party-share-ui.mjs?v=ingame-20261203');
+    gamePartySharing = await connectGamePartySharing({ database: DB,
+        currentTeam: () => allPages[currentPageIdx].teams[currentTeamIdx],
+        currentPage: () => allPages[currentPageIdx], account: () => window.MorimensAccountStore?.store.uid || null,
+        alert: openSystemAlert, toast: showToast,
+        apply: incoming => {
+            const backup = JSON.parse(JSON.stringify(allPages));
+            try {
+                allPages[currentPageIdx].teams[currentTeamIdx] = incoming;
+                if (saveAllData(true) === false) throw Error('파티를 저장하지 못했습니다. 기존 편성을 유지합니다.');
+                renderAll();
+            } catch (error) {
+                allPages.splice(0, allPages.length, ...backup); renderAll(); throw error;
+            }
+        }
     });
+    return gamePartySharing;
 }
 
-async function pasteTeamFromClipboard() {
-    try {
-        const text = await navigator.clipboard.readText();
-        const data = JSON.parse(text);
+function copyTeamToClipboard() {
+    if (gamePartySharing) return gamePartySharing.copy();
+    initializeGamePartySharing().then(sharing => sharing.copy()).catch(error => openSystemAlert('파티 복사', error.message));
+}
 
-        // 필수 데이터 필드 검증 (무결성 체크)
-        if (!data.chars || !data.wheels || data.supportIdx === undefined) {
-            throw new Error("Invalid team data");
-        }
-
-        openSystemConfirm("팀 붙여넣기", "현재 팀 정보를 클립보드 데이터로 덮어쓰시겠습니까?", () => {
-            const team = allPages[currentPageIdx].teams[currentTeamIdx];
-
-            // 데이터 할당 (깊은 복사 적용)
-            team.chars = [...data.chars];
-            team.wheels = JSON.parse(JSON.stringify(data.wheels));
-            team.key = data.key;
-            team.supportIdx = data.supportIdx;
-
-            renderAll();
-            saveAllData(true);
-            openSystemAlert("완료", "팀 정보를 성공적으로 붙여넣었습니다.");
-        });
-    } catch (e) {
-        openSystemAlert("오류", "클립보드에 유효한 팀 데이터가 없거나 형식이 잘못되었습니다.");
-    }
+function pasteTeamFromClipboard() {
+    if (gamePartySharing) return gamePartySharing.paste();
+    initializeGamePartySharing().then(sharing => sharing.paste()).catch(error => openSystemAlert('파티 가져오기', error.message));
 }
 
 // =========================================

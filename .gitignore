@@ -59,6 +59,7 @@ ui-debug.log
 /repomix-output*
 
 !/tools/build-scarecrow.mjs
+!/tools/build-party-card-catalog.mjs
 !/tools/serve-scarecrow.mjs
 !/tools/test-scarecrow.mjs
 !/tools/test-scarecrow-keeper.mjs

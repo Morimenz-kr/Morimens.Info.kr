@@ -1,0 +1,2716 @@
+{
+  "24": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4193,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4172,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4035,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 3983,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4397,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 3979,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "nautila": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4716,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4234,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4198,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4018,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4585,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4214,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "nymphaea": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4075,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4541,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4113,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4375,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4233,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4154,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "ryker": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4398,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 3961,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4244,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4800,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4102,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4618,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "lily": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4334,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4046,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4438,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4315,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4144,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4703,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "mouchette": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 122486,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 122488,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 122487,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 122485,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 122484,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 122483,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 123159,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "vivian": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 152500,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 152506,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 152505,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 152501,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 152584,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 152503,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "GOgier": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 148899,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 148896,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 148897,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 148900,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 148892,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 148893,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "alva": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4455,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 3971,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4434,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4413,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4284,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4808,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "doll_inferno": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 70299,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 70301,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 70300,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 70302,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 70304,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 70305,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 70303,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 70333,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 70332,
+          "slot": "Slot_Extend3"
+        },
+        {
+          "id": 71522,
+          "slot": "Slot_Extend4"
+        },
+        {
+          "id": 71523,
+          "slot": "Slot_Extend5"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "lotan_cetarchon": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 146015,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 146011,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 146013,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 146016,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 146014,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 146017,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 146012,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 146018,
+          "slot": "Slot_Extend2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "karen": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4660,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4427,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4240,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4421,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4715,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 3973,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "kathigu-ra": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 97918,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 97911,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 97914,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 97915,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 97912,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 97913,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 97916,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "tawil": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 66356,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 66354,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 66352,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 66350,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 66349,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 66357,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 66351,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 66355,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 66353,
+          "slot": "Slot_Extend3"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "pandia": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4384,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4525,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4360,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4776,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4412,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4694,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "hameln": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 59477,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 58939,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 58933,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 59476,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 59478,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 59479,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 59490,
+          "slot": "Other"
+        },
+        {
+          "id": 59491,
+          "slot": "Other"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "ramona_timeworn": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4019,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4587,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4578,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4388,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4017,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4295,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "goliath": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4668,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4325,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4343,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4458,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4229,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4278,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 4638,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "murphy": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4635,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4666,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4169,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4701,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4840,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4428,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "vortice": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 130931,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 130935,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 130938,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 130929,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 130942,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 130932,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 130934,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "miryam": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4239,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4721,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4755,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4306,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4845,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4152,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 52055,
+          "slot": "Slot_Extend5"
+        },
+        {
+          "id": 51902,
+          "slot": "Slot_Extend6"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "sanga": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4575,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4121,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4400,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4601,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4643,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4160,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "celeste": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4055,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4197,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4457,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4476,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4109,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4617,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "tulu_godking": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 153840,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 153834,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 153836,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 153839,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 153838,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 153835,
+          "slot": "Slot_Super"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "aurita": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4655,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4203,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4231,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4858,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4759,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4748,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "caecus": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 3981,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4753,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4122,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4381,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4844,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4728,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "coporsant": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 83780,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 83782,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 83781,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 83779,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 83784,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 83783,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 84357,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "Murphy_Fauxborn": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 119764,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 119762,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 119767,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 119766,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 119765,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 119763,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "tulu": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4288,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4714,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4238,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4250,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4077,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4729,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "faros": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4410,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4377,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4570,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4492,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4644,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4740,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "pontos": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 142695,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 142696,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 142699,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 142700,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 142847,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 142846,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 143559,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 143557,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 143558,
+          "slot": "Slot_Extend3"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "doresain": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 95820,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 95813,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 95809,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 95811,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 95817,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 95814,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 96188,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "leigh": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4627,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4297,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4009,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4516,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4068,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4407,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "saya": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 131858,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 131857,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 131860,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 131856,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 141058,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 138810,
+          "slot": "Slot_Skill1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "salvador": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4581,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4686,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4134,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4664,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4460,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4529,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 44722,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 44723,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 45007,
+          "slot": "Slot_Extend3"
+        },
+        {
+          "id": 44817,
+          "slot": "Slot_Extend4"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "xu": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 125376,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 125381,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 125383,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 125373,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 125380,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 125371,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 126767,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 126768,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 126880,
+          "slot": "Slot_Extend3"
+        },
+        {
+          "id": 126881,
+          "slot": "Slot_Extend4"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "sorel": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4770,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4178,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4114,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4167,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4662,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4281,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "agrippa": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4667,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4061,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4001,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4680,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4120,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4821,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "aigis": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 3967,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4376,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4056,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4339,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4789,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4760,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "uvhash": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4579,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4678,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4767,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4290,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4287,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4285,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "caraboo": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 144486,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 144490,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 144488,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 144491,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 144492,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 144487,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 144489,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 145540,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 145536,
+          "slot": "Slot_Extend3"
+        },
+        {
+          "id": 145541,
+          "slot": "Slot_Extend4"
+        },
+        {
+          "id": 145537,
+          "slot": "Slot_Extend5"
+        },
+        {
+          "id": 145539,
+          "slot": "Slot_Extend6"
+        },
+        {
+          "id": 145538,
+          "slot": "Slot_Extend7"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "thais": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4314,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4429,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4404,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4750,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4311,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4155,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "faint": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4361,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4778,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4785,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4615,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4827,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 3994,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "pickman": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 98984,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 98988,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 98986,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 98989,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 98990,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 98985,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "helot_catena": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 61124,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 61120,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 61126,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 61123,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 61119,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 61121,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 61122,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 61125,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "helot": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4443,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4163,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4744,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4848,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4515,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4010,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 4794,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "dafoodil": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4506,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4111,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 3972,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4842,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4576,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4825,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 4607,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 4763,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 4764,
+          "slot": "Slot_Extend3"
+        },
+        {
+          "id": 4301,
+          "slot": "Slot_Extend4"
+        },
+        {
+          "id": 4299,
+          "slot": "Slot_Extend5"
+        },
+        {
+          "id": 4300,
+          "slot": "Slot_Extend6"
+        },
+        {
+          "id": 4304,
+          "slot": "Slot_Extend7"
+        },
+        {
+          "id": 4305,
+          "slot": "Slot_Extend8"
+        },
+        {
+          "id": 4302,
+          "slot": "Slot_Extend9"
+        },
+        {
+          "id": 4303,
+          "slot": "Slot_Extend10"
+        },
+        {
+          "id": 4552,
+          "slot": "Slot_Extend11"
+        },
+        {
+          "id": 4551,
+          "slot": "Slot_Extend12"
+        },
+        {
+          "id": 4550,
+          "slot": "Slot_Extend13"
+        },
+        {
+          "id": 4549,
+          "slot": "Slot_Extend14"
+        },
+        {
+          "id": 4548,
+          "slot": "Slot_Extend15"
+        },
+        {
+          "id": 4547,
+          "slot": "Slot_Extend16"
+        },
+        {
+          "id": 4851,
+          "slot": "Slot_Extend17"
+        },
+        {
+          "id": 4809,
+          "slot": "Slot_Extend18"
+        },
+        {
+          "id": 4271,
+          "slot": "Slot_Extend19"
+        },
+        {
+          "id": 4112,
+          "slot": "Slot_Extend20"
+        },
+        {
+          "id": 4812,
+          "slot": "Slot_Extend21"
+        },
+        {
+          "id": 4571,
+          "slot": "Slot_Extend22"
+        },
+        {
+          "id": 4814,
+          "slot": "Slot_Extend23"
+        },
+        {
+          "id": 4815,
+          "slot": "Slot_Extend24"
+        },
+        {
+          "id": 4854,
+          "slot": "Slot_Extend25"
+        },
+        {
+          "id": 4857,
+          "slot": "Slot_Extend26"
+        },
+        {
+          "id": 4185,
+          "slot": "Slot_Extend27"
+        },
+        {
+          "id": 4415,
+          "slot": "Slot_Extend28"
+        },
+        {
+          "id": 4850,
+          "slot": "Slot_Extend29"
+        },
+        {
+          "id": 4775,
+          "slot": "Slot_Extend30"
+        },
+        {
+          "id": 4852,
+          "slot": "Slot_Extend31"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "liz": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4379,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4603,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 3951,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4804,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4322,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4023,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 4824,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 4367,
+          "slot": "Slot_Extend2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "arachne": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 126486,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 126484,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 126485,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 126490,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 133366,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 133365,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 133381,
+          "slot": "Slot_Extend1"
+        },
+        {
+          "id": 126488,
+          "slot": "Slot_Extend3"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "erica": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4745,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4165,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4069,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4403,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4663,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4125,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 4065,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "horla": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4856,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4243,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4156,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4669,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4393,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4758,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "wanda": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4769,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4291,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4793,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4481,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4774,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4076,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "winkle": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4784,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4777,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4869,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4591,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4093,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4329,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "jenkin": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4342,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4275,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4545,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4349,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4811,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4533,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 4641,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "castor": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 89778,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 89777,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 89780,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 89776,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 89782,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 89781,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "casiah": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4751,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4130,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4264,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4658,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 3977,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4177,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "clementine": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 78785,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 78783,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 78787,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 78789,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 78786,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 78782,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 78788,
+          "slot": "Slot_Extend2"
+        },
+        {
+          "id": 78784,
+          "slot": "Slot_Extend1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "tinct": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4408,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4366,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4344,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4822,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4027,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4241,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "pollux": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 117317,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 117313,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 117316,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 117318,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 117314,
+          "slot": "Slot_Skill2"
+        },
+        {
+          "id": 117312,
+          "slot": "Slot_Skill1"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "doll": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 21620,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4036,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4501,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4463,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4365,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4277,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "ramona": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4137,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4337,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4847,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4864,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4138,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4558,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "lotan": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 4373,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4646,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4659,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4722,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4719,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4509,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  },
+  "ogier": {
+    "growthUi": {
+      "passive": 3,
+      "start": 4,
+      "skills": [
+        {
+          "id": 21615,
+          "slot": "Slot_Super"
+        },
+        {
+          "id": 4323,
+          "slot": "Slot_Strike"
+        },
+        {
+          "id": 4176,
+          "slot": "Slot_Defend"
+        },
+        {
+          "id": 4604,
+          "slot": "Slot_Awake"
+        },
+        {
+          "id": 4195,
+          "slot": "Slot_Skill1"
+        },
+        {
+          "id": 4836,
+          "slot": "Slot_Skill2"
+        }
+      ]
+    },
+    "potencyMax": 15,
+    "talentMax": {
+      "madness": 12,
+      "soul-training": 10,
+      "talent": 5
+    }
+  }
+}

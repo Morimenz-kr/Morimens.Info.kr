@@ -1,0 +1,45 @@
+.party-share-dialog {
+    box-sizing: border-box;
+    margin: auto;
+    inline-size: min(46rem, calc(100vw - 2rem));
+    max-inline-size: calc(100vw - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    padding: 1.25rem;
+    overflow: auto;
+    color: var(--color-text-main, #eee);
+    background: #242428;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font: inherit;
+    overflow-wrap: anywhere;
+}
+.party-share-dialog::backdrop { background: #000b; }
+.party-paste-dialog { inline-size: min(32rem, calc(100vw - 2rem)); }
+.party-covenant-dialog { inline-size: min(1080px, calc(100vw - 2rem)); }
+.party-covenant-picker { inline-size: min(1100px, calc(100vw - 2rem)); }
+.party-covenant-picker iframe { display: block; inline-size: 100%; block-size: 34rem; max-block-size: calc(100dvh - 9rem); border: 0; }
+.party-share-header, .party-share-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.party-share-header { justify-content: space-between; margin-block-end: 1rem; }
+.party-share-header h2 { margin: 0; font-size: 1.2rem; }
+.party-share-actions { justify-content: flex-end; margin-block-start: 1rem; }
+.party-share-dialog .btn { min-block-size: 44px; max-inline-size: 100%; white-space: normal; }
+.party-share-close { background: #3a3a40; color: #eee; }
+.party-share-dialog label { display: block; margin-block-end: .4rem; }
+.party-share-code {
+    box-sizing: border-box; display: block; inline-size: 100%; min-block-size: 7rem;
+    padding: .65rem; resize: vertical; border: 1px solid #666; border-radius: 4px;
+    background: #18181b; color: #eee; font: inherit; line-height: 1.5; overflow-wrap: anywhere;
+}
+.party-share-note { font-size: .875rem; line-height: 1.6; color: #bbb; }
+.party-share-status { line-height: 1.5; color: #f3d071; }
+.party-share-status:empty { margin: 0; }
+.party-growth-form { display: grid; gap: 1rem; margin-block-end: 1rem; }
+.party-growth-label { display: flex; justify-content: space-between; gap: .5rem; }
+.party-growth-form input[type=range] { inline-size: 100%; min-block-size: 44px; accent-color: #d5bd84; }
+.party-growth-skill { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.party-growth-levels { display: flex; flex-wrap: wrap; gap: .35rem; }
+.party-growth-levels .btn { min-inline-size: 2.25rem; padding: .3rem .5rem; background: #171719; color: #ccc; border: 1px solid #666; border-radius: .3rem; }
+.party-growth-levels [aria-pressed=true] { color: #ffd700; border-color: #ffd700; }
+.party-share-dialog :is(button, textarea):focus-visible, .party-contract-button:focus-visible { outline: 2px solid #ffd700; outline-offset: 2px; }
+.header-right .btn { white-space: normal; overflow-wrap: anywhere; min-block-size: 44px; }
+@media (max-width: 36rem) { .party-share-dialog { padding: .8rem; } }
