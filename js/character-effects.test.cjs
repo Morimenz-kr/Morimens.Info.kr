@@ -502,16 +502,18 @@ test('확정된 폰토스 1~3돌은 레벨 수치와 건트 여파를 누적한�
     assert.match(attack.effect, /「건트」 1장을 뽑는다/);
 });
 
-test('도어세인 1·2돌은 계령에만 표시하고 3돌 파생 카드의 조사를 교정한다', () => {
+test('도어세인의 파생 카드는 2돌 HP 연동과 3돌 피해 배율을 반영한다', () => {
     const doresain = effectsData.doresain;
     const feast = doresain.derivedCards.find(card => card.name === '영원한 밤의 향연');
+    const feastAtTwo = characterEffects.getBreakthroughVariant(feast, 2);
     const feastAtThree = characterEffects.getBreakthroughVariant(feast, 3);
 
     assert.equal(doresain.skills.some(skill => skill.breakthroughs?.some(item => item.stage <= 3)), false);
     assert.match(doresain.enlighten[0].effect, /도어세인의 크리티컬 확률이 0\.1% 증가한다/);
     assert.match(doresain.enlighten[1].effect, /방어막 획득량 및 광기 획득량/);
     assert.match(feast.effect, /공격력의 40%에 해당하는 관통 피해/);
-    assert.match(feastAtThree.effect, /공격력의 120%에 해당하는 관통 피해/);
+    assert.match(feastAtTwo.effect, /공격력의 40%.*잃은 HP 비율/);
+    assert.match(feastAtThree.effect, /공격력의 160%.*잃은 HP 비율/);
 });
 
 test('확정된 레이아 1~3돌은 레벨별 피해와 포식 힘을 표시한다', () => {
@@ -549,7 +551,11 @@ test('확정된 살바도르 1~3돌과 고통의 해소 명칭을 반영한다',
 
 test('확정된 서 1~3돌과 승인된 카드·선택지 명칭을 반영한다', () => {
     const xu = effectsData.xu;
-    const longing = characterEffects.getBreakthroughVariant(xu.skills.find(skill => skill.name === '잊지 못할 그리움'), 1);
+    const longingSkill = xu.skills.find(skill => skill.name === '잊지 못할 그리움');
+    const longing = characterEffects.getBreakthroughVariant(longingSkill, 1);
+    for (const breakthrough of [0, 1]) {
+        assert.match(characterEffects.renderEffectBody(longingSkill, breakthrough, 6), /반드시 크리티컬로 적중/);
+    }
     const attack = characterEffects.getBreakthroughVariant(xu.skills.find(skill => skill.name === '타격'), 2);
     const vow = characterEffects.getBreakthroughVariant(xu.skills.find(skill => skill.name === '밤안개 속의 서약'), 3);
 
@@ -571,7 +577,7 @@ test('확정된 소렐 1~3돌은 카드 전문과 계령 전용 효과를 구분
     assert.equal(rose.levels[0].피해, '20%');
     assert.equal(rose.levels[5].피해, '40%');
     assert.match(rose.effect, /피해를 입힐 때마다 임시 크리티컬 확률이 5% 증가/);
-    assert.match(sorel.enlighten[2].effect, /공격력의 4%만큼 증가/);
+    assert.match(sorel.enlighten[2].effect, /상한의 50%.*능동 피해.*공격력의 6%만큼 증가/);
 });
 
 test('확정된 아그리파 1~3돌은 카드 전문과 레벨 수치를 반영한다', () => {
@@ -1574,4 +1580,41 @@ test('카라부 특성은 번식 혈육, 광기의 징조, 성신편 영혼 단�
     assert.match(training.effect, /^이 특성은 \[성신편\] 스테이지에서만 유효하다/);
     assert.match(training.effect, /처음으로 영지 각성을 사용한 후 50 ~ 500 은열쇠 에너지를 획득한다/);
     assert.match(training.effect, /「빙역」지형에서 「흩날리는 눈의 저주」/);
+});
+
+test('RES30에서 확인한 캐릭터 효과의 누락 문구와 조건을 표시한다', () => {
+    const cases = [
+        ['pickman', 'skills', '침식하는 색채', 0, /확정 크리티컬 피해/],
+        ['xu', 'skills', '꿈 없는 땅의 주인', 0, /각 명령 카드 종류가 매 턴 처음으로/],
+        ['dafoodil', 'skills', '차원 투영', 0, /임시 「목을 자르는 일격」 1장을 생성하여 손패에 추가/],
+        ['dafoodil', 'skills', '차원 투영', 15, /초차원 공간에도 추가/],
+        ['lily', 'skills', '점액 응집', 0, /최대 HP의 15%.*모든 적에게/],
+        ['lily', 'skills', '보복의 일격', 0, /중독을 100%.*발동 배율이 0\.5%p/],
+        ['lily', 'skills', '보복의 일격', 3, /인내를 절반 제거/],
+        ['lily', 'enlighten', '소원을 들어줄게', 0, /인내 상한이 100%.*「보복의 일격」 2장/],
+        ['lily', 'enlighten', '소원을 들어줄게', 3, /인내를 절반 제거.*「보복의 일격」 2장/],
+        ['doll_inferno', 'derivedCards', '허무의 종언', 0, /대상 최대 HP의 25%와 아군 최대 HP의 500% 중 큰 값/],
+        ['doll_inferno', 'derivedCards', '허무의 종언', 3, /대상 최대 HP의 30%와 아군 최대 HP의 500% 중 큰 값/],
+        ['liz', 'derivedCards', '부패 녹염', 0, /턴 종료 시 손패 또는 초차원 공간/],
+        ['thais', 'derivedCards', '성결의 자식', 0, /광기 45.*임시 크리티컬 확률을 15%/],
+        ['wanda', 'traits', '영혼 단련', 0, /「방황의 수호자」.*50회 중첩/s],
+    ];
+    for (const [character, section, name, stage, expected] of cases) {
+        const item = effectsData[character][section].find(entry => entry.name === name);
+        const entry = characterEffects.getBreakthroughVariant(item, stage);
+        const low = characterEffects.interpolateEffect(entry.effect, entry.levels, 1);
+        const high = characterEffects.interpolateEffect(entry.effect, entry.levels, 6);
+        assert.match(low, expected, `${character} ${name} ${stage}돌 1레벨`);
+        assert.match(high, expected, `${character} ${name} ${stage}돌 6레벨`);
+    }
+});
+
+test('천면환상은 비용별 원본 스킬의 피해 배율을 레벨에 맞춰 표시한다', () => {
+    const illusion = effectsData.dafoodil.derivedCards.find(card => card.name === '천면환상');
+    const cases = [[62.5, 125], [100, 200], [300, 600]];
+    for (const [index, variant] of illusion.variants.entries()) {
+        const [lowest, highest] = cases[index];
+        assert.ok(characterEffects.interpolateEffect(variant.effect, variant.levels, 1).includes(`공격력의 ${lowest}%`));
+        assert.ok(characterEffects.interpolateEffect(variant.effect, variant.levels, 6).includes(`공격력의 ${highest}%`));
+    }
 });
