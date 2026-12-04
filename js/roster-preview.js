@@ -344,7 +344,7 @@ async function shareImage(mode){
     }catch(error){const loading=$('share-image-stage')?.querySelector('.share-loading');if(loading)loading.textContent=error.message;$('share-image-stage')?.setAttribute('aria-busy','false');notice(error.message);}
     }finally{state.shareBusy=false;actions.forEach(button=>button.disabled=false);}
 }
-window.MorimensAccountStore?.store.subscribe(event=>{
+function reloadRoster(event){
     if(event.reason==='local'||event.reason==='status'||!state.chars.length||event.kind&&event.kind!=='roster')return;
     try {
         if(event.reason==='account')state.account=M.empty();
@@ -354,6 +354,10 @@ window.MorimensAccountStore?.store.subscribe(event=>{
         for(const dialog of document.querySelectorAll('dialog[open]:not(.account-dialog)'))dialog.close();
         render();
     }catch(error){notice(error.message,'error');}
+}
+window.MorimensAccountStore?.store.subscribe(reloadRoster);
+window.addEventListener('storage',event=>{
+    if(!window.MorimensAccountStore?.store.uid&&(event.key===M.KEY||event.key===null))reloadRoster({kind:'roster',reason:'peer'});
 });
 load();
 })();

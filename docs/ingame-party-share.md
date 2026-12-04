@@ -50,7 +50,11 @@ Pages는 정적 파일로 제공하고, 허수아비 빌드는 `tools/build-scar
 
 일반 편성창과 허수아비는 `css/party-card.css`, `js/scarecrow/prefab-party-card.js`, `js/scarecrow/growth-presentation.js`의 실제 배치·게임 폰트·성장 아이콘을 공유한다. 허수아비의 `original-ui.css`는 공통 CSS를 가져오는 진입점이다. 일반 편성의 클릭 동작은 `js/party-card-view.mjs`에서 연결한다. 계산 화면과 엔진은 일반 편성창에 로드하지 않는다.
 
-`node tools/build-party-card-catalog.mjs`는 검증된 허수아비 카탈로그에서 공개 각성체의 성장 UI 메타데이터만 `data/party_card_growth.json`으로 만든다. 각성체를 추가하거나 성장 UI의 스킬 ID·돌파 단계가 바뀌면 함께 갱신한다. 일반 편성창의 성장 설정은 기존 `scarecrowGrowth` 필드로 저장하므로 허수아비와 함께 유지되며 인게임 공유 코드에는 포함되지 않는다.
+`node tools/build-party-card-catalog.mjs`는 검증된 허수아비 카탈로그에서 공개 각성체의 성장 UI 메타데이터와 `character_growth.json`의 최대 레벨을 `data/party_card_growth.json`으로 만든다. 각성체를 추가하거나 성장 UI의 스킬 ID·돌파 단계가 바뀌면 함께 갱신한다.
+
+융재금구 일반 편성창의 성장값은 보유 현황의 `roster.characters`를 기준으로 한다. `js/party-roster-growth.mjs`에서 슬롯 기준 스킬6종을 실제 카드 ID로, 특성 타입1/2/3을 광기의 징조/영혼 단련/내재영격으로 연결한다. 화면을 그릴 때 모든 팀의 `scarecrowGrowth` 캐시에 반영하고, 보유 현황이 바뀌면 다시 읽는다. 성장창의 적용은 보유 현황에 저장하므로 다른 팀·다른 탭·새로고침에도 같은 값이 보인다. 렌더링만으로 보유 현황을 쓰거나 보유 여부를 바꾸지 않는다. 미등록 값과 한정 각성체의 내재영격5 고정은 `RosterModel`의 기본 규칙을 공유한다. 라모나 두 형태가 모두 보유 상태인 경우 돌파 동기화도 기존 보유 현황과 같다.
+
+편집 중 보유 현황·팀·계정이 바뀌면 오래된 값의 적용을 차단한다. 장비·귀속·주옵션/부옵션은 성장 연동에서 변경하지 않으며, 성장 변경으로 무효화된 최종 능력치 캐시만 제거한다. 이 성장값들은 인게임 파티 공유 코드에 포함되지 않는다.
 
 비밀계약 문양은 기존 `renderCovenantEditor`의 육각형 부위·능력치·주옵션/부옵션 편집 화면을 연다. 세트 변경은 허수아비와 같은 `js/scarecrow/contract-picker.html`과 선택 스크립트를 사용한다. 일반 편성 호스트는 `js/party-covenant-editor.mjs`에서 저장과 창 전환만 담당한다. 옵션 변경은 즉시 저장되며, 혼합 세트와 변경하지 않은 부위의 옵션을 보존한다.
 

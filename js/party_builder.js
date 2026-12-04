@@ -1837,6 +1837,7 @@ async function initializeGamePartySharing() {
     if (gamePartySharing) return gamePartySharing;
     const { connectGamePartySharing } = await import('./party-share-ui.mjs?v=ingame-20261203');
     gamePartySharing = await connectGamePartySharing({ database: DB,
+        teams: () => allPages.flatMap(page => page.teams), render: () => renderAll(),
         currentTeam: () => allPages[currentPageIdx].teams[currentTeamIdx],
         currentPage: () => allPages[currentPageIdx], account: () => window.MorimensAccountStore?.store.uid || null,
         alert: openSystemAlert, toast: showToast,

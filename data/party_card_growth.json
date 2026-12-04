@@ -1,5 +1,6 @@
 {
   "24": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -38,6 +39,7 @@
     }
   },
   "nautila": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -76,6 +78,7 @@
     }
   },
   "nymphaea": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -114,6 +117,7 @@
     }
   },
   "ryker": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -152,6 +156,7 @@
     }
   },
   "lily": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -190,6 +195,7 @@
     }
   },
   "mouchette": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -232,6 +238,7 @@
     }
   },
   "vivian": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -270,6 +277,7 @@
     }
   },
   "GOgier": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -308,6 +316,7 @@
     }
   },
   "alva": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -346,6 +355,7 @@
     }
   },
   "doll_inferno": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -404,6 +414,7 @@
     }
   },
   "lotan_cetarchon": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -450,6 +461,7 @@
     }
   },
   "karen": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -488,6 +500,7 @@
     }
   },
   "kathigu-ra": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -530,6 +543,7 @@
     }
   },
   "tawil": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -580,6 +594,7 @@
     }
   },
   "pandia": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -618,6 +633,7 @@
     }
   },
   "hameln": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -664,6 +680,7 @@
     }
   },
   "ramona_timeworn": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -702,6 +719,7 @@
     }
   },
   "goliath": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -744,6 +762,7 @@
     }
   },
   "murphy": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -782,6 +801,7 @@
     }
   },
   "vortice": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -824,6 +844,7 @@
     }
   },
   "miryam": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -870,6 +891,7 @@
     }
   },
   "sanga": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -908,6 +930,7 @@
     }
   },
   "celeste": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -946,6 +969,7 @@
     }
   },
   "tulu_godking": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -984,6 +1008,7 @@
     }
   },
   "aurita": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1022,6 +1047,7 @@
     }
   },
   "caecus": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1060,6 +1086,7 @@
     }
   },
   "coporsant": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1102,6 +1129,7 @@
     }
   },
   "Murphy_Fauxborn": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1140,6 +1168,7 @@
     }
   },
   "tulu": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1178,6 +1207,7 @@
     }
   },
   "faros": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1216,6 +1246,7 @@
     }
   },
   "pontos": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1266,6 +1297,7 @@
     }
   },
   "doresain": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1308,6 +1340,7 @@
     }
   },
   "leigh": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1346,6 +1379,7 @@
     }
   },
   "saya": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1384,6 +1418,7 @@
     }
   },
   "salvador": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1438,6 +1473,7 @@
     }
   },
   "xu": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1492,6 +1528,7 @@
     }
   },
   "sorel": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1530,6 +1567,7 @@
     }
   },
   "agrippa": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1568,6 +1606,7 @@
     }
   },
   "aigis": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1606,6 +1645,7 @@
     }
   },
   "uvhash": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1644,6 +1684,7 @@
     }
   },
   "caraboo": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1710,6 +1751,7 @@
     }
   },
   "thais": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1748,6 +1790,7 @@
     }
   },
   "faint": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1786,6 +1829,7 @@
     }
   },
   "pickman": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1824,6 +1868,7 @@
     }
   },
   "helot_catena": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1870,6 +1915,7 @@
     }
   },
   "helot": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -1912,6 +1958,7 @@
     }
   },
   "dafoodil": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2074,6 +2121,7 @@
     }
   },
   "liz": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2120,6 +2168,7 @@
     }
   },
   "arachne": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2166,6 +2215,7 @@
     }
   },
   "erica": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2208,6 +2258,7 @@
     }
   },
   "horla": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2246,6 +2297,7 @@
     }
   },
   "wanda": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2284,6 +2336,7 @@
     }
   },
   "winkle": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2322,6 +2375,7 @@
     }
   },
   "jenkin": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2364,6 +2418,7 @@
     }
   },
   "castor": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2402,6 +2457,7 @@
     }
   },
   "casiah": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2440,6 +2496,7 @@
     }
   },
   "clementine": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2486,6 +2543,7 @@
     }
   },
   "tinct": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2524,6 +2582,7 @@
     }
   },
   "pollux": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2562,6 +2621,7 @@
     }
   },
   "doll": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2600,6 +2660,7 @@
     }
   },
   "ramona": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2638,6 +2699,7 @@
     }
   },
   "lotan": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,
@@ -2676,6 +2738,7 @@
     }
   },
   "ogier": {
+    "maxLevel": 90,
     "growthUi": {
       "passive": 3,
       "start": 4,

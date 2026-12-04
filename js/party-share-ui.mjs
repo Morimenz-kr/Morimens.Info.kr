@@ -1,4 +1,5 @@
 import { createSitePartyBridge } from './ingame-party-code.mjs';
+import { createPartyRosterGrowth } from './party-roster-growth.mjs';
 
 export async function connectGamePartySharing(adapter) {
     const response = await fetch('data/party_share_catalog.json');
@@ -70,17 +71,20 @@ export async function connectGamePartySharing(adapter) {
             await openPartyCovenantEditor({ id, name: byChar(id).name, adapter, bridge, dialog, context, unchanged });
         } catch (error) { adapter.alert('비밀계약 설정', error.message); }
     }
-    let cardView = null, growthMetadata;
+    let cardView = null, growthMetadata, rosterGrowth;
+    const readRoster = () => window.MorimensAccountStore ? window.MorimensAccountStore.store.read('roster') : JSON.parse(localStorage.getItem(window.RosterModel.KEY) || 'null');
+    const rosterStamp = id => JSON.stringify(rosterGrowth.row(readRoster(), id));
     function editGrowth(id) {
-        const start = context(), previous = structuredClone(adapter.currentTeam()), fields = { ...previous.scarecrowGrowth?.[id] };
+        const start = context(), savedRoster = rosterStamp(id), fields = rosterGrowth.fields(readRoster(), id);
         const meta = growthMetadata[id], node = dialog(`${byChar(id).name} · 성장`), form = create('div', 'party-growth-form'), status = create('p', 'party-share-status'); status.setAttribute('role', 'status');
         function range(labelText, key, min, max, fallback) {
             const label = create('label'), heading = create('span', 'party-growth-label'), value = create('output'), input = create('input');
             input.type = 'range'; input.min = min; input.max = max; input.step = 1; input.value = Math.min(max, Math.max(min, Number(fields[key] ?? fallback)));
+            input.setAttribute('aria-label', labelText);
             heading.append(create('span', '', labelText), value); label.append(heading, input); form.append(label);
             const update = () => { fields[key] = input.value; value.textContent = input.value; }; input.addEventListener('input', update); update();
         }
-        range('레벨', 'level', 1, 60, 60); range('돌파', 'potency', 0, meta.potencyMax, 0);
+        range('레벨', 'level', 1, meta.maxLevel, 1); range('돌파', 'potency', 0, meta.potencyMax, 0);
         const slots = [['Slot_Super', '광기 폭발'], ['Slot_Strike', '타격'], ['Slot_Defend', '방어'], ['Slot_Awake', '영지 각성'], ['Slot_Skill1', '스킬 1'], ['Slot_Skill2', '스킬 2']];
         for (const [slot, label] of slots) {
             const skill = meta.growthUi.skills.find(s => s.slot === slot); if (!skill) continue;
@@ -92,21 +96,39 @@ export async function connectGamePartySharing(adapter) {
                 for (let n = 1; n <= 6; n++) { const pick = button(String(n), () => { level = n; fields[key] = String(n); render(); }, 'btn'); pick.setAttribute('aria-pressed', String(level === n)); buttons.append(pick); }
             }; render();
         }
-        for (const [key, label] of [['madness', '광기의 징조'], ['soul-training', '영혼 단련'], ['talent', '내재영격']]) if (meta.talentMax[key]) range(label, key, 0, meta.talentMax[key], 0);
+        for (const [key, label] of [['madness', '광기의 징조'], ['soul-training', '영혼 단련'], ['talent', '내재영격']]) if (meta.talentMax[key]) {
+            range(label, key, 0, meta.talentMax[key], 0);
+            if (key === 'talent' && rosterGrowth.isLimited(id)) form.lastElementChild.querySelector('input').disabled = true;
+        }
         const apply = button('적용', () => {
             try {
                 if (!unchanged(start)) throw Error('편성이 바뀌었습니다. 창을 닫고 다시 선택하세요.');
-                for (const key of Object.keys(fields)) if (key.startsWith('final-') || key === 'properties' || key === '_liveFinalAttributes') delete fields[key];
-                const next = structuredClone(previous); next.scarecrowGrowth ??= {}; next.scarecrowGrowth[id] = fields; adapter.apply(next); node.close();
+                if (savedRoster !== rosterStamp(id)) throw Error('보유 현황이 변경되었습니다. 창을 닫고 다시 선택하세요.');
+                const roster = rosterGrowth.update(readRoster(), id, fields);
+                if (window.MorimensAccountStore) window.MorimensAccountStore.store.write('roster', roster);
+                else localStorage.setItem(window.RosterModel.KEY, JSON.stringify(roster));
+                adapter.render(); node.close();
             } catch (error) { status.textContent = error.message; }
         }, 'btn btn-yellow');
         node.append(form, status, apply); node.showModal();
     }
     if (document.body.dataset.partyBuilder !== 'calculator') {
-        const response = await fetch('data/party_card_growth.json'); if (!response.ok) throw Error('편성 카드 정보를 불러오지 못했습니다.');
-        growthMetadata = await response.json();
+        const responses = await Promise.all(['data/party_card_growth.json', 'data/gachatype.json'].map(async url => {
+            const response = await fetch(url); if (!response.ok) throw Error('편성 성장 정보를 불러오지 못했습니다.'); return response.json();
+        }));
+        const [metadata, groups] = responses; growthMetadata = metadata;
+        rosterGrowth = createPartyRosterGrowth({ model: window.RosterModel, metadata, limitedIds: [...(groups.forgotten || []), ...(groups.celestial || [])] });
+        window.MorimensAccountStore?.store.subscribe(event => {
+            if (event.kind === 'roster') adapter.render();
+        });
+        window.addEventListener('storage', event => {
+            if (!window.MorimensAccountStore?.store.uid && (event.key === window.RosterModel.KEY || event.key === null)) adapter.render();
+        });
         const { connectPartyCardView } = await import('./party-card-view.mjs');
         cardView = connectPartyCardView({ database: db, bridge, metadata: growthMetadata, currentTeam: adapter.currentTeam, editContract, editGrowth });
     }
-    return { copy, paste, decorate: () => cardView?.decorate(), bridge };
+    return { copy, paste, decorate: () => {
+        if (rosterGrowth) rosterGrowth.sync(adapter.teams(), readRoster());
+        cardView?.decorate();
+    }, bridge };
 }
