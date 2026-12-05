@@ -15,10 +15,10 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const endpoint = 'https://carriepigeon.khj613401.workers.dev';
 
 export function publicationEntry(key, encoded, collectedAt, limit = 24_000_000) {
-    if (Buffer.byteLength(encoded) < limit) return { key, value: encoded };
+    if (!key.startsWith('dzone:character-usage:') && Buffer.byteLength(encoded) < limit) return { key, value: encoded };
     const compressed = gzipSync(encoded);
     assert.ok(compressed.length < limit, 'Snapshot exceeds receiver size limit after compression');
-    return { key, value: compressed.toString('base64'), base64: true, metadata: { encoding: 'gzip', collectedAt } };
+    return { key, value: compressed.toString('base64'), base64: true, metadata: { encoding: 'gzip', collectedAt, snapshotHash: digest(encoded) } };
 }
 
 export function verifyCheckpoint(audit, bytes) {
@@ -87,12 +87,12 @@ export async function preparePublication(directory, { period, records, catalog, 
 export async function publishPublication(plan, { request = fetch, upload, wait = sleep, attempts = 19 } = {}) {
     const indexes = []; let unchanged = true;
     for (const item of plan.expected) {
-        const url = endpoint + item.url + (item.characterId ? `?period=${plan.period}` : '');
+        const url = endpoint + item.url + (item.characterId ? `?period=${plan.period}&metadata=1` : '');
         const r = await request(url, { signal: AbortSignal.timeout(60000) });
         assert.ok(r.status === 200 || r.status === 404, `Preflight HTTP ${r.status}`);
         const previous = await r.json();
         assert.ok(!previous.data || previous.data.collectedAt <= item.collectedAt, 'Newer snapshot already published');
-        unchanged &&= r.status === 200 && digest(JSON.stringify(item.characterId ? previous.data : previous)) === item.hash;
+        unchanged &&= r.status === 200 && (previous.snapshotHash || digest(JSON.stringify(item.characterId ? previous.data : previous))) === item.hash;
         if (item.characterId) {
             const periods = [...new Set([...(previous.periods || []), plan.period])].sort((a, b) => b - a);
             indexes.push({ key: `dzone:character-usage:v1:${item.characterId}:index`, value: JSON.stringify({ periods }) });

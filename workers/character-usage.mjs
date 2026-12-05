@@ -24,6 +24,26 @@ export async function handleCharacterUsage(request, env, characterId) {
         const encoded = stored?.metadata?.encoding === 'gzip'
             ? stored.value?.pipeThrough(new DecompressionStream('gzip')) : stored?.value;
         if (!encoded) return reply({ error: 'Usage data not collected', periods: index?.periods || [] }, 404);
+        if (new URL(request.url).searchParams.get('metadata') === '1') {
+            let collectedAt = stored.metadata?.collectedAt;
+            if (!Number.isSafeInteger(collectedAt)) {
+                // Legacy values have no metadata. Only inspect their small prefix;
+                // even a truncated old payload can be safely replaced by newer data.
+                const reader = encoded.getReader(), decoder = new TextDecoder();
+                let prefix = '';
+                try {
+                    while (prefix.length < 2048) {
+                        const part = await reader.read();
+                        if (part.done) break;
+                        prefix += decoder.decode(part.value.subarray(0, 2048 - prefix.length));
+                        const match = prefix.match(/"collectedAt"\s*:\s*(\d+)/);
+                        if (match) { collectedAt = Number(match[1]); break; }
+                    }
+                } finally { await reader.cancel(); }
+            }
+            if (!Number.isSafeInteger(collectedAt)) return reply({ error: 'Snapshot date unavailable' }, 503);
+            return reply({ data: { collectedAt }, snapshotHash: stored.metadata?.snapshotHash, periods: index?.periods || [Number(selected)] });
+        }
         const reader = encoded.getReader(), encoder = new TextEncoder();
         let started = false;
         const body = new ReadableStream({

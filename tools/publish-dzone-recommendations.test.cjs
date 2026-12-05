@@ -6,7 +6,9 @@ test('oversize snapshots use lossless compressed KV values within the storage li
     const encoded = JSON.stringify({ rows: 'x'.repeat(20000) });
     const entry = publicationEntry('snapshot', encoded, 123, 10000);
     assert.equal(entry.base64, true);
-    assert.deepEqual(entry.metadata, { encoding: 'gzip', collectedAt: 123 });
+    assert.equal(entry.metadata.encoding, 'gzip');
+    assert.equal(entry.metadata.collectedAt, 123);
+    assert.match(entry.metadata.snapshotHash, /^[a-f0-9]{64}$/);
     assert.equal(gunzipSync(Buffer.from(entry.value, 'base64')).toString(), encoded);
     assert.deepEqual(publicationEntry('small', '{}', 123), { key: 'small', value: '{}' });
     assert.throws(() => publicationEntry('too-large', encoded, 123, 10), /after compression/);
@@ -38,7 +40,8 @@ function receiver({ failUpload = false, newer = false, staleReads = 0 } = {}) {
     return { uploaded, values,
         upload: async file => {
             uploaded.push(path.basename(file)); if (failUpload) throw new Error('Upload failed');
-            for (const item of JSON.parse(await fs.readFile(file))) values.set(item.key, item.value);
+            for (const item of JSON.parse(await fs.readFile(file))) values.set(item.key, item.base64
+                ? require('node:zlib').gunzipSync(Buffer.from(item.value, 'base64')).toString() : item.value);
         },
         request: async url => {
             const u = new URL(url), id = u.pathname.match(/character\/([^/]+)/)?.[1];

@@ -23,6 +23,21 @@ test('compressed published snapshots stream as ordinary JSON and reject older re
     assert.equal((await post(data.collectedAt + 1)).status, 200);
     assert.equal((await (await handleCharacterUsage(new Request(url), env, 'xu')).json()).data.collectedAt, data.collectedAt + 1);
 });
+
+test('publication metadata reads dates from legacy truncated payloads and compressed metadata', async () => {
+    const { handleCharacterUsage } = await import('./character-usage.mjs');
+    const store = storage(), key = 'dzone:character-usage:v1:xu:71';
+    const url = 'https://test/api/dzone/character/xu/usage?period=71&metadata=1';
+    await store.put(key, '{"schemaVersion":2,"collectedAt":1700000000,"members":[');
+    const read = () => handleCharacterUsage(new Request(url), { RESOURCE_LINK_STATE: store }, 'xu');
+    assert.equal((await (await read()).json()).data.collectedAt, 1700000000);
+    await store.put(key, new Uint8Array([1]), { metadata: { encoding: 'gzip', collectedAt: 1700000001, snapshotHash: 'verified-hash' } });
+    const result = await (await read()).json();
+    assert.equal(result.data.collectedAt, 1700000001);
+    assert.equal(result.snapshotHash, 'verified-hash');
+    await store.put(key, '{}');
+    assert.equal((await read()).status, 503);
+});
 test('authenticated replacement and historical season GET, with clean public fields', async () => {
     const { handleCharacterUsage } = await import('./character-usage.mjs');
     const env = { RESOURCE_LINK_STATE: storage(), DZONE_INGEST_TOKEN: 'test-token' };
