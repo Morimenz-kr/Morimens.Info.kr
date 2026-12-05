@@ -29,16 +29,12 @@ if (season.period !== period || !Number.isSafeInteger(season.usageSince) || [bui
     throw new Error('Missing verified season or client catalogs');
 }
 const characterIds = new Map(manifest.map(c => [c.client_id, c.id]));
-const siteWheels = new Set([...wheels, ...usageExtraWheels].map(w => w.english_name));
 const wheelIds = wheelIdentities(wheels, usageExtraWheels, wheelIndex.entries, verifiedWheelMap, build.items);
 const checkpoint = checkpointPath ? await read(checkpointPath) : null;
 const overviewSnapshot = overviewPath ? await read(overviewPath) : null;
 const overview = overviewSnapshot?.data;
 if (checkpoint && (checkpoint.period !== period || overview.period !== period || overview.since !== season.usageSince)) {
     throw new Error('Checkpoint/overview season mismatch');
-}
-for (const [clientId, siteId] of [[129628, 'wheel_ramona_n'], [73582, 'wheel_unsent_flower_n']]) {
-    if (siteWheels.has(siteId) && build.items[clientId]?.SubType === 'Weapon') wheelIds.set(clientId, siteId);
 }
 const setIds = new Map(Object.entries(editor.setIds).map(([id, tid]) => [tid, id]));
 const partIds = new Map(parts.flatMap(set => set.parts.map(p => [p.clientItemId, { slot: ['I', 'II', 'III', 'IV', 'V', 'VI'].indexOf(p.slot) + 1, suitId: set.suitId }])));

@@ -20,3 +20,18 @@ test('recommendations use exactly the audited checkpoint even when extra archive
     assert.throws(() => selectedArchives([], stage, { ...published, recordCount: 2 }), /count differs/);
     assert.throws(() => selectedArchives([], stage, { ...published, snapshotCutoff: 201 }), /cutoff differs/);
 });
+
+test('promoted legacy weapons use the main catalog identity while unlisted weapons retain their fallback', async () => {
+    const { wheelIdentities } = await import('../tools/dzone-snapshot-input.mjs');
+    const { usageExtraWheels } = await import('../js/character-usage-equipment.mjs');
+    const wheels = require('../data/wheel_list.json');
+    const promoted = wheels.filter(w => usageExtraWheels.some(extra => extra.clientItemId === w.clientItemId));
+    assert.equal(promoted.length, 2);
+    const items = Object.fromEntries(usageExtraWheels.map(w => [w.clientItemId, { SubType: 'Weapon', Quality: 'White' }]));
+    const legacyIndex = usageExtraWheels.map(w => ({ clientId: w.clientItemId, siteId: w.english_name }));
+    const legacyRuntime = Object.fromEntries(usageExtraWheels.map(w => [w.english_name, w.clientItemId]));
+    const current = wheelIdentities(promoted, usageExtraWheels, legacyIndex, legacyRuntime, items);
+    for (const wheel of promoted) assert.equal(current.get(wheel.clientItemId), wheel.english_name);
+    const fallback = wheelIdentities([], usageExtraWheels, legacyIndex, legacyRuntime, items);
+    for (const wheel of usageExtraWheels) assert.equal(fallback.get(wheel.clientItemId), wheel.english_name);
+});

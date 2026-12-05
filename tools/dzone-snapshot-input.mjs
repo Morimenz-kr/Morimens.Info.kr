@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 
 export function wheelIdentities(wheels, extra, index, runtime, items) {
-    const catalog = new Map([...wheels, ...extra].map(w => [w.english_name, w]));
+    // Legacy record aliases remain readable, but new snapshots use the main
+    // catalog identity once that client item has been added there.
+    const nativeIds = new Set(wheels.map(w => w.clientItemId).filter(Number.isSafeInteger));
+    const fallback = extra.filter(w => !nativeIds.has(w.clientItemId));
+    const catalog = new Map([...fallback, ...wheels].map(w => [w.english_name, w]));
     const result = new Map(index.filter(w => catalog.has(w.siteId)).map(w => [w.clientId, w.siteId]));
     for (const [siteId, clientId] of Object.entries(runtime)) {
         if (catalog.has(siteId) && Number.isSafeInteger(clientId)) result.set(clientId, siteId);
