@@ -20,7 +20,9 @@ export async function handleCharacterUsage(request, env, characterId) {
         const selected = period || index?.periods?.[0];
         // Keep large, already-validated snapshots encoded in the read path.
         // Parsing every nested loadout here doubles CPU and memory without changing it.
-        const encoded = selected ? await store.get(`${root}:${selected}`, 'stream') : null;
+        const stored = selected ? await store.getWithMetadata(`${root}:${selected}`, 'stream') : null;
+        const encoded = stored?.metadata?.encoding === 'gzip'
+            ? stored.value?.pipeThrough(new DecompressionStream('gzip')) : stored?.value;
         if (!encoded) return reply({ error: 'Usage data not collected', periods: index?.periods || [] }, 404);
         const reader = encoded.getReader(), encoder = new TextEncoder();
         let started = false;
@@ -46,7 +48,9 @@ export async function handleCharacterUsage(request, env, characterId) {
         if (data.characterId !== characterId) throw new Error('Character does not match path');
         if (data.collectedAt > Date.now() / 1000 + 300) throw new Error('Collection date is in the future');
         const key = `${root}:${data.period}`;
-        const previous = await store.get(key, 'json');
+        const stored = await store.getWithMetadata(key, 'stream');
+        const previous = stored.metadata?.encoding === 'gzip' ? stored.metadata
+            : stored.value ? await new Response(stored.value).json() : null;
         if (previous && previous.collectedAt > data.collectedAt) return reply({ error: 'Older snapshot rejected' }, 409);
         await store.put(key, JSON.stringify(compactUsage(data)));
         const index = await store.get(`${root}:index`, 'json');

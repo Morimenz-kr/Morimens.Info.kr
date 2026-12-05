@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { normalizeUsage, validateUsageCatalog, compactUsage, sampleCount } from '../js/character-usage-model.mjs';
 import { normalizeClearIndex } from '../js/dzone-clear-model.mjs';
 
@@ -12,6 +13,13 @@ const read = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 export const digest = value => createHash('sha256').update(value).digest('hex');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const endpoint = 'https://carriepigeon.khj613401.workers.dev';
+
+export function publicationEntry(key, encoded, collectedAt, limit = 24_000_000) {
+    if (Buffer.byteLength(encoded) < limit) return { key, value: encoded };
+    const compressed = gzipSync(encoded);
+    assert.ok(compressed.length < limit, 'Snapshot exceeds receiver size limit after compression');
+    return { key, value: compressed.toString('base64'), base64: true, metadata: { encoding: 'gzip', collectedAt } };
+}
 
 export function verifyCheckpoint(audit, bytes) {
     assert.equal(audit.checkpointSha256, digest(bytes), 'Checkpoint differs from audited collection');
@@ -51,8 +59,7 @@ export async function preparePublication(directory, { period, records, catalog, 
     };
     const append = async (key, value, url, characterId) => {
         const encoded = JSON.stringify(value);
-        assert.ok(Buffer.byteLength(encoded) < 24_000_000, 'Snapshot exceeds receiver size limit');
-        const row = { key, value: encoded }, length = Buffer.byteLength(JSON.stringify(row));
+        const row = publicationEntry(key, encoded, manifest.collectedAt), length = Buffer.byteLength(JSON.stringify(row));
         if (bytes + length > 40_000_000) await flush();
         batch.push(row); bytes += length;
         expected.push({ url, key, characterId, hash: digest(encoded), collectedAt: manifest.collectedAt });
@@ -137,11 +144,16 @@ async function main() {
     assert.ok(args.includes('--checkpoint') && option('--checkpoint'), 'Missing --checkpoint');
     const checkpointBytes = await fs.readFile(option('--checkpoint'));
     verifyCheckpoint(audit, checkpointBytes);
-    run(process.execPath, ['tools/build-dzone-clear-snapshots.mjs', path.resolve(option('--archive')), path.resolve(option('--catalog')),
-        String(season.period), '0', path.resolve(option('--season')), path.resolve(option('--checkpoint')), path.resolve(option('--overview'))]);
+    if (!args.includes('--reuse-snapshots')) {
+        run(process.execPath, ['tools/build-dzone-clear-snapshots.mjs', path.resolve(option('--archive')), path.resolve(option('--catalog')),
+            String(season.period), '0', path.resolve(option('--season')), path.resolve(option('--checkpoint')), path.resolve(option('--overview'))]);
+    }
+    const snapshotDirectory = path.join(root, '.generated/dzone-recommendations', String(season.period));
+    const snapshotManifest = await read(path.join(snapshotDirectory, 'publication.json'));
+    assert.equal(snapshotManifest.collectedAt, overview.fetchedAt, 'Generated snapshots differ from audited collection time');
     const [manifest, wheels, covenants] = await Promise.all(['character_manifest', 'wheel_list', 'covenant_list'].map(n => read(path.join(root, 'data', n + '.json'))));
     const output = path.join(root, '.generated', 'recommendations-publish', String(season.period));
-    const plan = await preparePublication(path.join(root, '.generated/dzone-recommendations', String(season.period)), {
+    const plan = await preparePublication(snapshotDirectory, {
         period: season.period, records: overview.data.recordCount, catalog: { manifest, wheels, covenants }, output });
     if (args.includes('--dry-run')) { console.log(`Validated ${plan.expected.length - 1} character snapshots; no upload`); return; }
     const upload = async file => {

@@ -1,5 +1,16 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+test('oversize snapshots use lossless compressed KV values within the storage limit', async () => {
+    const { publicationEntry } = await import('./publish-dzone-recommendations.mjs');
+    const { gunzipSync } = require('node:zlib');
+    const encoded = JSON.stringify({ rows: 'x'.repeat(20000) });
+    const entry = publicationEntry('snapshot', encoded, 123, 10000);
+    assert.equal(entry.base64, true);
+    assert.deepEqual(entry.metadata, { encoding: 'gzip', collectedAt: 123 });
+    assert.equal(gunzipSync(Buffer.from(entry.value, 'base64')).toString(), encoded);
+    assert.deepEqual(publicationEntry('small', '{}', 123), { key: 'small', value: '{}' });
+    assert.throws(() => publicationEntry('too-large', encoded, 123, 10), /after compression/);
+});
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');

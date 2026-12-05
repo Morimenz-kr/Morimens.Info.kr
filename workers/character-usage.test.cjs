@@ -3,7 +3,26 @@ const assert = require('node:assert/strict');
 function fixture() {
     return { schemaVersion: 1, characterId: 'xu', period: 71, collectedAt: 1700000000, coverage: 'sample', source: 'test', rows: [] };
 }
-function storage() { const values = new Map(); return { get: async (k, type) => values.has(k) ? type === 'json' ? JSON.parse(values.get(k)) : type === 'stream' ? new Response(values.get(k)).body : values.get(k) : null, put: async (k, v) => values.set(k, v) }; }
+function storage() {
+    const values = new Map(), metadata = new Map();
+    const get = async (k, type) => values.has(k) ? type === 'json' ? JSON.parse(values.get(k)) : type === 'stream' ? new Response(values.get(k)).body : values.get(k) : null;
+    return { get, getWithMetadata: async (k, type) => ({ value: await get(k, type), metadata: metadata.get(k) || null }),
+        put: async (k, v, options) => { values.set(k, v); metadata.set(k, options?.metadata); } };
+}
+
+test('compressed published snapshots stream as ordinary JSON and reject older replacements', async () => {
+    const { gzipSync } = require('node:zlib');
+    const { handleCharacterUsage } = await import('./character-usage.mjs');
+    const store = storage(), data = fixture();
+    await store.put('dzone:character-usage:v1:xu:71', gzipSync(JSON.stringify(data)), { metadata: { encoding: 'gzip', collectedAt: data.collectedAt } });
+    await store.put('dzone:character-usage:v1:xu:index', JSON.stringify({ periods: [71] }));
+    const env = { RESOURCE_LINK_STATE: store, DZONE_INGEST_TOKEN: 'test-token' }, url = 'https://test/api/dzone/character/xu/usage';
+    assert.deepEqual((await (await handleCharacterUsage(new Request(url), env, 'xu')).json()).data, data);
+    const post = collectedAt => handleCharacterUsage(new Request(url, { method: 'POST', headers: { Authorization: 'Bearer test-token' }, body: JSON.stringify({ ...data, collectedAt }) }), env, 'xu');
+    assert.equal((await post(data.collectedAt - 1)).status, 409);
+    assert.equal((await post(data.collectedAt + 1)).status, 200);
+    assert.equal((await (await handleCharacterUsage(new Request(url), env, 'xu')).json()).data.collectedAt, data.collectedAt + 1);
+});
 test('authenticated replacement and historical season GET, with clean public fields', async () => {
     const { handleCharacterUsage } = await import('./character-usage.mjs');
     const env = { RESOURCE_LINK_STATE: storage(), DZONE_INGEST_TOKEN: 'test-token' };

@@ -29,6 +29,13 @@ test('compact full-season snapshots preserve exact options and share repeated lo
     assert.throws(() => normalizeUsage({ ...packed, attributes: [['crit', 'crit', 'bad']] }), /attribute/);
 });
 const option = (id = 'crit', value = 20) => ({ id, label: id, value, unit: '%' });
+test('compact dictionaries allow four member loadouts per supported joint row', async () => {
+    const { normalizeUsage, compactUsage } = await load();
+    const packed = compactUsage(normalizeUsage(fixture()));
+    const members = [...packed.members, ...Array(100001 - packed.members.length).fill(packed.members[0])];
+    assert.equal(normalizeUsage({ ...packed, members }).rows.length, packed.rows.length);
+    assert.throws(() => normalizeUsage({ ...packed, members: Array(400001) }), /Invalid members/);
+});
 function member(characterId, completion = 90) {
     return { characterId, enlightenment: 0, borrowed: false, wheels: [{ id: 'w1', level: 15 }, { id: 'w2', level: 3 }], covenant: { completion, parts: Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, setId: 'c1', main: option(), subs: [option('damage', 5)] })) } };
 }

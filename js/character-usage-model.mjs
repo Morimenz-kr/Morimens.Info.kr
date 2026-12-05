@@ -143,7 +143,8 @@ export function decodeCompactUsage(input) {
     });
     const ref = (a, i) => a[integer(i, 0, a.length - 1, 'dictionary reference')];
     const statRef = a => { if (!Array.isArray(a) || a.length !== 2) fail('Invalid stat reference'); return { ...ref(attrs, a[0]), value: a[1] }; };
-    const members = bounded(input.members, 100000, 'members').map(m => {
+    // Each of the 100000 joint rows can contain four distinct loadouts.
+    const members = bounded(input.members, 400000, 'members').map(m => {
         if (!Array.isArray(m) || m.length !== 5) fail('Invalid compact member');
         return normalizeMember({ characterId: ref(chars, m[0]), enlightenment: m[1], borrowed: m[2],
             wheels: m[3] === null ? null : bounded(m[3], 2, 'wheels').map(w => ({ id: ref(wheels, w[0]), level: w[1] })),
