@@ -1118,14 +1118,14 @@
 
     function renderStageUsage(data) {
         if (stageUsageView === 'parties') {
-            const parties = Array.isArray(data.parties) ? data.parties.slice(0, 10) : [];
+            const parties = Array.isArray(data.parties) ? data.parties.slice(0, 20) : [];
             if (!parties.length) return '<p class="stage-usage-message">집계할 공개 편성 기록이 없습니다.</p>';
-            return `<ol class="usage-party-list">${parties.map((party, index) => `
+            return `<div class="usage-party-scroll" role="region" aria-label="자주 쓰인 편성 순위" tabindex="0"><ol class="usage-party-list">${parties.map((party, index) => `
                 <li>
                     <span class="usage-rank">${index + 1}</span>
                     <span class="usage-party-members">${(party.awakeners || []).map(item => usageAwakener(item, true)).join('')}</span>
                     <span class="usage-result"><strong>${usagePercent(party.rate)}</strong><small>${number.format(party.count)}회</small></span>
-                </li>`).join('')}</ol>`;
+                </li>`).join('')}</ol></div>`;
         }
         const awakeners = Array.isArray(data.awakeners) ? data.awakeners.slice(0, 12) : [];
         if (!awakeners.length) return '<p class="stage-usage-message">집계할 공개 클리어 기록이 없습니다.</p>';

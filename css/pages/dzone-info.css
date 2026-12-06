@@ -576,6 +576,8 @@
 .stage-usage-message { margin: 0; padding: 1.4rem 0.25rem 0.6rem; color: var(--dzone-muted); font-size: 0.78rem; }
 .usage-awakener-list,
 .usage-party-list { margin: 0; padding: 0; list-style: none; }
+.usage-party-scroll { max-block-size: min(26rem, 60vh); overflow-y: auto; }
+.usage-party-scroll:focus-visible { outline: 2px solid var(--dzone-gold); outline-offset: 2px; }
 .usage-awakener-list > li,
 .usage-party-list > li {
     display: grid;

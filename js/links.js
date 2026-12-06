@@ -1197,7 +1197,7 @@ const initializeLinksPage = async () => {
                 gridContainer.innerHTML = '';
                 const usageRoot = document.createElement('div');
                 gridContainer.before(usageRoot);
-                const { mountCharacterUsage } = await import('./character-usage.js?v=equipment-only-20261123');
+                const { mountCharacterUsage } = await import('./character-usage.js?v=equipment-ranks-10-5-20261207');
                 void mountCharacterUsage(usageRoot, {
                     character: charData, manifest, wheels: wheelList, covenants: covList,
                     showPartyRecommendations: CONFIG.CHARACTER_PARTY_RECOMMENDATIONS === true

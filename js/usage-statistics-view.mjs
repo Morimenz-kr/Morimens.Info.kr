@@ -1,6 +1,8 @@
 import { escapeUsage as esc } from './character-usage-view.mjs';
 
 const roman = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'];
+const wheelRankLimit = 10;
+const contractRankLimit = 5;
 const number = value => Number(value || 0).toLocaleString('ko-KR');
 const percent = value => `${(Math.max(0,Math.min(1,Number(value)||0))*100).toLocaleString('ko-KR',{maximumFractionDigits:1})}%`;
 const optionKey = option => `${option.id}:${option.unit || ''}`;
@@ -10,8 +12,8 @@ const statIcon = option => iconIds[option.id] ? `<img class="usage-stat-option-i
 
 /** The displayed contract's options cover all wheel pairs. Each ranking has its own selection. */
 export function renderStatisticalSettings({ contractGroups, wheelGroups, equipmentSelection, wheelMap, covMap, wheelName, covName }) {
-    const wheelRanks = wheelGroups.slice(0, 5);
-    const contractRanks = contractGroups.slice(0, 3);
+    const wheelRanks = wheelGroups.slice(0, wheelRankLimit);
+    const contractRanks = contractGroups.slice(0, contractRankLimit);
     const contract = contractRanks.find(group => group.key === equipmentSelection.covenant) || contractRanks[0];
     const wheelPair = wheelRanks.find(group => group.key === equipmentSelection.wheel) || wheelRanks[0];
     const contractName = group => group.sets.map(({ id, count }) =>
@@ -31,14 +33,14 @@ export function renderStatisticalSettings({ contractGroups, wheelGroups, equipme
     return `<section class="usage-stat-settings" aria-label="장비별 세팅 통계">
         <div class="usage-equipment-sections">
             <section class="usage-equipment-section" data-equipment-section="wheels">
-                <header><h4>명륜 Top 5</h4></header>
+                <header><h4>명륜 Top ${wheelRankLimit}</h4></header>
                 ${wheelPair ? `<div class="usage-equipment-content">
                     <div class="usage-stat-wheel-pair">${wheelPair.ids.map(id => equipmentArt(id, 'wheel')).join('')}</div>
                     ${ranking(wheelRanks, '명륜 조합 채용 순위', group => group.ids.map(wheelName).join(' + '), 'wheel', wheelPair)}
                 </div>` : '<p class="usage-stat-empty">명륜 두 장이 확인된 기록이 없습니다.</p>'}
             </section>
             <section class="usage-equipment-section usage-stat-equipment" data-equipment-section="covenants">
-                <header><h4>비밀계약 Top 3</h4></header>
+                <header><h4>비밀계약 Top ${contractRankLimit}</h4></header>
                 ${contract ? `<div class="usage-equipment-content">
                     <div class="usage-stat-contract-art">${contract.sets.map(({ id, count }) => `<div>${equipmentArt(id, 'covenant')}${contract.sets.length > 1 ? `<small>${count}부위</small>` : ''}</div>`).join('')}</div>
                     ${ranking(contractRanks, '비밀계약 채용 순위', contractName, 'covenant', contract)}

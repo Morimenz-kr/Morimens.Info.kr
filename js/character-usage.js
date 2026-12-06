@@ -6,7 +6,7 @@ import { usageExtraWheels } from './character-usage-equipment.mjs';
 import { indexUsageTeams, findClearTeams, findClearAlternatives } from './dzone-clear-model.mjs?v=owned-20261121';
 import './account-store.js';
 import { recommendParties, covenantStatistics, wheelStatistics } from './usage-recommendations.mjs?v=party-cores-20261123';
-import { renderStatisticalSettings } from './usage-statistics-view.mjs?v=equipment-rank-titles-20261122';
+import { renderStatisticalSettings } from './usage-statistics-view.mjs?v=equipment-ranks-10-5-20261207';
 import { loadoutDetails, potentialText } from './usage-loadout-view.mjs?v=equipment-pair-labels-20261122';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

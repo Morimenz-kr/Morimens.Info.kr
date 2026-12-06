@@ -31,12 +31,12 @@ try {
  await visit(p);
  await expect(p.locator('.usage-stat-settings')).not.toContainText(/전체 조합|전체 계약|계약 비교|명륜별 채용률|\d+\s*세트/);
  await expect(p.locator('.usage-stat-settings select')).toHaveCount(0);
- for(const [section,groups,limit] of [['wheels',wheels,5],['covenants',contracts,3]]) {
+ for(const [section,groups,limit] of [['wheels',wheels,10],['covenants',contracts,5]]) {
   const rankItems=p.locator(`[data-equipment-section=${section}] [data-rank-key]`);
   assert.deepEqual(await rankItems.evaluateAll(es=>es.map(e=>e.dataset.rankKey)),groups.slice(0,limit).map(group=>group.key));
  }
  await expect(p.locator('[data-equipment-section=wheels] [data-rank-key]').first().locator('span').nth(1)).toHaveText(/\S \+ \S/);
- await expect(p.locator('[data-equipment-section=wheels] [data-rank-key] b')).toHaveText(wheels.slice(0,5).map(group=>rate(group.rate)));
+ await expect(p.locator('[data-equipment-section=wheels] [data-rank-key] b')).toHaveText(wheels.slice(0,10).map(group=>rate(group.rate)));
  const mainDetails=p.locator('#usage-stat-main-options > summary');
  await expect(mainDetails).toHaveAccessibleName('주옵션 채용률 자세히 보기');
  await expect(p.locator('#usage-stat-sub-options > summary')).toHaveAccessibleName('부옵션 채용률 자세히 보기');
