@@ -91,3 +91,6 @@ ui-debug.log
 
 !/tools/scheduled-season74-release.mjs
 !/tools/scheduled-season74-release.test.cjs
+
+!/tools/scheduled-season75-release.mjs
+!/tools/scheduled-season75-release.test.cjs

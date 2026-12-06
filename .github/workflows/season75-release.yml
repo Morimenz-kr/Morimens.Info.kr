@@ -1,0 +1,88 @@
+name: Release season 75 at 10 KST
+
+on:
+  schedule:
+    - cron: '43 0 7 12 *'
+    - cron: '0,15 1 7 12 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate the release merge without changing main or deploying'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: season75-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      RELEASE_SHA: c35f24b0e0a2983884d40969c2d963106e19df5c
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Enforce one-time Korean preparation and release windows
+        id: gate
+        run: node tools/scheduled-season75-release.mjs gate >> "$GITHUB_OUTPUT"
+      - name: Merge the verified release without publishing
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin codex/season75-production-scheduled
+          git merge --no-edit "$RELEASE_SHA"
+      - name: Validate merged production candidate
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          npm ci
+          node --test tools/scheduled-season75-release.test.cjs
+          node tools/scheduled-season75-release.mjs verify
+          npm test
+          npm run data:validate
+          npm run pages:prepare -- --data-source repository
+      - name: Publish main and explicitly dispatch GitHub Pages
+        if: steps.gate.outputs.enabled == 'true' && env.DRY_RUN != 'true'
+        run: |
+          node tools/scheduled-season75-release.mjs wait
+          for attempt in 1 2 3; do
+            node tools/scheduled-season75-release.mjs assert-window
+            git fetch origin main
+            git merge --no-edit origin/main
+            node tools/scheduled-season75-release.mjs verify
+            if git push origin HEAD:main; then break; fi
+            test "$attempt" -lt 3
+          done
+          RELEASE_COMMIT=$(git rev-parse HEAD)
+          DISPATCHED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run pages.yml --ref main
+          for attempt in $(seq 1 30); do
+            RUN_ID=$(gh run list --workflow pages.yml --commit "$RELEASE_COMMIT" --event workflow_dispatch --json databaseId,createdAt --jq ".[] | select(.createdAt >= \"$DISPATCHED_AT\") | .databaseId" | head -n 1)
+            if [ -n "$RUN_ID" ]; then break; fi
+            sleep 2
+          done
+          test -n "$RUN_ID"
+          gh run watch "$RUN_ID" --exit-status --interval 10
+      - name: Verify production data and default season
+        if: steps.gate.outputs.enabled == 'true' && env.DRY_RUN != 'true'
+        run: node tools/scheduled-season75-release.mjs live
+      - name: Verify production page in Chrome
+        if: steps.gate.outputs.enabled == 'true' && env.DRY_RUN != 'true'
+        run: |
+          google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=20000 --dump-dom 'https://morimenz-kr.github.io/Morimens.Info.kr/dzone_info.html' > "$RUNNER_TEMP/season75.html"
+          node tools/scheduled-season75-release.mjs dom "$RUNNER_TEMP/season75.html"
+          echo '75기 운영 배포 확인: https://morimenz-kr.github.io/Morimens.Info.kr/dzone_info.html' >> "$GITHUB_STEP_SUMMARY"
