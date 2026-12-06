@@ -22,10 +22,10 @@ function fetcher(usage, native = null) {
     };
 }
 
-test('미래 99기를 고르지 않고 시작 시각에 74→75→76기로 자동 전환한다', async () => {
+test('미래 99기를 고르지 않고 시작 시각에 75→76기로 전환하고 이전 기수로 되돌아가지 않는다', async () => {
     const api = seasonModule.create();
     const stale = overview(catalog.seasons[0], 1500);
-    assert.equal(await api.discover(fetcher(stale), () => 1500_000), 74);
+    assert.equal(await api.discover(fetcher(stale), () => 1500_000), 75);
     assert.equal(await api.discover(fetcher(stale), () => 2000_000), 75);
     assert.equal(await api.discover(fetcher(stale), () => 3000_000), 76);
     assert.equal(api.CURRENT_SEASON, 76);

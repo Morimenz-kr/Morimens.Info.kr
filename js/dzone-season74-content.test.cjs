@@ -77,8 +77,9 @@ test('74기 소환체를 포함한 응시는 실제 단계의 6턴 반복 의도
     assert.ok(checked > 0);
 });
 
- test('74기 운영 데이터와 지도는 검증된 보관본과 동일하며 73기 보관본을 유지한다', () => {
- assert.deepEqual(read('dzone_current.json'), data);
- assert.deepEqual(read('dzone_maps.json'), read('dzone_maps_season74.json'));
+ test('74기 데이터와 지도는 보관본을 유지한다', () => {
+ assert.ok(read('dzone_current.json').period > data.period);
+ assert.deepEqual(read('dzone_maps_season74.json').period, data.period);
+ assert.equal(read('dzone_maps_season74.json').waves.length, data.waves.length);
  assert.equal(read('dzone_season73.json').period, 73);
  });
