@@ -6,10 +6,12 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, 'dzone-info.js'), 'utf8');
 function context() {
     const ctx = vm.createContext({
+        window: {}, number: new Intl.NumberFormat('ko-KR'), data: {},
         escapeHtml: String, dynamicMarkup: () => '',
         skillById: (monster, id) => monster.skills.find(skill => skill.id === id),
         INTENT_ICON_IDS: { Intent_Unknown: '0' }
     });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, 'battle-view.js'), 'utf8'), ctx);
     vm.runInContext(source.slice(source.indexOf('    function sameSequence('), source.indexOf('    function renderConditionalActions(')), ctx);
     return ctx;
 }

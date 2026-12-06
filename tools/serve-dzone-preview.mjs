@@ -4,6 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { normalizeUsage, compactUsage } from '../js/character-usage-model.mjs';
 import { normalizeClearIndex } from '../js/dzone-clear-model.mjs';
+import { readStoryPublication, STORY_UI_FILES } from './story-publication.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -15,7 +16,7 @@ export function publicSnapshot(payload, period, characterId) {
     return JSON.stringify({ data: characterId ? compactUsage(data) : data, periods: [data.period] });
 }
 
-export function createPreviewServer(root = ROOT, { showPartyRecommendations = false } = {}) {
+export function createPreviewServer(root = ROOT, { showPartyRecommendations = false, now = Date.now } = {}) {
     const cache = new Map();
     return http.createServer(async (request, response) => {
         try {
@@ -24,7 +25,16 @@ export function createPreviewServer(root = ROOT, { showPartyRecommendations = fa
             if (relative.split(/[\\/]/).some(p => p.startsWith('.')) || !(relative.endsWith('.html') && !relative.includes('/') || /^(config|css|data|images|js)\//.test(relative)) || /\.test\.|\.cjs$/.test(relative)) throw Error('not public');
             const snapshot = /^data\/dzone-meta\/([1-9]\d{0,3})\/(teams\.json|characters\/([A-Za-z0-9_-]{1,80})\.json)$/.exec(relative);
             let bytes;
-            if (snapshot) {
+            if (STORY_UI_FILES.some(file => relative === `data/story/${file}`)) {
+                bytes = await fs.readFile(path.join(root, relative));
+            } else if (relative.startsWith('data/story/')) {
+                const story = await readStoryPublication(path.join(root, 'data/story'), now());
+                const summary = /^data\/story\/(index|maps|release)\.json$/.exec(relative);
+                const stage = /^data\/story\/stages\/([1-9]\d*)\.json$/.exec(relative);
+                if (summary) bytes = JSON.stringify(story[summary[1]]);
+                else if (stage && story.stageIds.has(stage[1])) bytes = await fs.readFile(path.join(root, relative));
+                else throw Error('not public');
+            } else if (snapshot) {
                 const file = path.join(root, '.generated/dzone-recommendations', snapshot[1], snapshot[2]);
                 const modified = (await fs.stat(file)).mtimeMs, cached = cache.get(file);
                 if (cached?.modified === modified) bytes = cached.bytes;

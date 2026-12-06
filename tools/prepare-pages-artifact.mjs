@@ -4,12 +4,14 @@ import { pathToFileURL } from 'node:url';
 import { createReleaseBundle, readDatasets, releaseSummary } from './firebase-data-core.mjs';
 import { validateDzoneContent } from './validate-dzone-content.mjs';
 import { buildAccountClient } from './build-account-client.mjs';
+import { readStoryPublication, STORY_UI_FILES } from './story-publication.mjs';
 
 const ROOT_FILES = Object.freeze([
   '.nojekyll',
   'covenant_simulator.html',
   'detail.html',
   'dzone_info.html',
+  'story_info.html',
   'dzone_clears.html',
   'index.html',
   'inventory_checker.html',
@@ -31,12 +33,23 @@ function getArgument(name, fallback = null) {
   return value;
 }
 
-function assertGeneratedPath(rootDirectory, targetDirectory) {
+export function assertArtifactPath(rootDirectory, targetDirectory, artifactRootDirectory = null) {
   const generatedRoot = path.resolve(rootDirectory, '.generated');
+  const allowedRoot = artifactRootDirectory ? path.resolve(artifactRootDirectory) : generatedRoot;
+  if (artifactRootDirectory) {
+    if (!path.isAbsolute(artifactRootDirectory) || allowedRoot === path.parse(allowedRoot).root) {
+      throw new Error('외부 아티팩트 루트는 드라이브 루트가 아닌 절대 경로여야 합니다.');
+    }
+    const insideSource = path.relative(rootDirectory, allowedRoot);
+    const containsSource = path.relative(allowedRoot, rootDirectory);
+    if (allowedRoot !== generatedRoot && ((!insideSource.startsWith('..') && !path.isAbsolute(insideSource)) || (!containsSource.startsWith('..') && !path.isAbsolute(containsSource)))) {
+      throw new Error('외부 아티팩트 루트는 소스 저장소와 겹칠 수 없습니다.');
+    }
+  }
   const resolvedTarget = path.resolve(targetDirectory);
-  const relative = path.relative(generatedRoot, resolvedTarget);
+  const relative = path.relative(allowedRoot, resolvedTarget);
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
-    throw new Error(`Pages 출력 경로는 .generated 내부여야 합니다: ${resolvedTarget}`);
+    throw new Error(`Pages 출력 경로는 ${artifactRootDirectory ? '명시한 아티팩트 루트' : '.generated'} 내부여야 합니다: ${resolvedTarget}`);
   }
 }
 
@@ -63,8 +76,10 @@ export async function preparePagesArtifact(options = {}) {
   if (!['repository', 'firestore'].includes(dataSource)) {
     throw new Error(`지원하지 않는 SITE_DATA_SOURCE입니다: ${dataSource}`);
   }
-  assertGeneratedPath(rootDirectory, outputDirectory);
+  const artifactRootDirectory = options.artifactRootDirectory ?? null;
+  assertArtifactPath(rootDirectory, outputDirectory, artifactRootDirectory);
   const sourceDataDirectory = path.join(rootDirectory, 'data');
+  const story = await readStoryPublication(path.join(sourceDataDirectory, 'story'), options.storyNow);
   // Preview sources are validated locally but must not become public files.
   await validateDzoneSnapshots(sourceDataDirectory);
   const publishedPeriod = Number(JSON.parse(await fs.readFile(path.join(sourceDataDirectory, 'dzone_current.json'), 'utf8')).period);
@@ -90,6 +105,7 @@ export async function preparePagesArtifact(options = {}) {
           recursive: true,
           filter: source => {
             const relative = path.relative(rootDirectory, source).split(path.sep).join('/');
+            if (relative === 'data/story') return false;
             const season = relative.match(/^data\/dzone_(?:maps_)?season(\d+)\.json$/);
             return !(season && Number(season[1]) > publishedPeriod)
               && !source.endsWith('.test.cjs') && !DEPLOY_EXCLUDED_EXTENSIONS.has(path.extname(source).toLowerCase());
@@ -97,6 +113,14 @@ export async function preparePagesArtifact(options = {}) {
         }
       );
     }
+
+    const outputStory = path.join(tempDirectory, 'data/story');
+    await fs.mkdir(path.join(outputStory, 'stages'), { recursive: true });
+    await Promise.all([
+      ...['index', 'maps', 'release'].map(name => fs.writeFile(path.join(outputStory, `${name}.json`), JSON.stringify(story[name]))),
+      ...STORY_UI_FILES.map(name => fs.copyFile(path.join(sourceDataDirectory, 'story', name), path.join(outputStory, name))),
+      ...[...story.stageIds].map(id => fs.copyFile(path.join(sourceDataDirectory, 'story/stages', `${id}.json`), path.join(outputStory, 'stages', `${id}.json`))),
+    ]);
 
     await buildAccountClient(rootDirectory, path.join(tempDirectory, 'js/firebase-sdk.generated.mjs'));
     let summary;
@@ -139,8 +163,17 @@ export async function preparePagesArtifact(options = {}) {
       generatedAt: new Date().toISOString()
     }, null, 2)}\n`, 'utf8');
 
+    assertArtifactPath(rootDirectory, outputDirectory, artifactRootDirectory);
     await fs.rm(outputDirectory, { recursive: true, force: true });
-    await fs.rename(tempDirectory, outputDirectory);
+    try {
+      await fs.rename(tempDirectory, outputDirectory);
+    } catch (error) {
+      if (process.platform !== 'win32' || error.code !== 'EPERM') throw error;
+      // OneDrive can reject directory renames even when copying the validated
+      // artifact succeeds. Both paths stay inside the validated artifact root.
+      await fs.cp(tempDirectory, outputDirectory, { recursive: true });
+      await fs.rm(tempDirectory, { recursive: true, force: true });
+    }
     return { dataSource, outputDirectory, ...releaseSummary(outputBundle) };
   } catch (error) {
     await fs.rm(tempDirectory, { recursive: true, force: true });
@@ -154,12 +187,14 @@ async function runCommand() {
   const dataSource = getArgument('--data-source', process.env.SITE_DATA_SOURCE ?? 'repository');
   const projectId = getArgument('--project', process.env.FIREBASE_PROJECT_ID ?? null);
   const releaseId = getArgument('--release');
+  const artifactRootDirectory = getArgument('--artifact-root');
   const result = await preparePagesArtifact({
     rootDirectory,
     outputDirectory,
     dataSource,
     projectId,
-    releaseId
+    releaseId,
+    artifactRootDirectory
   });
   console.log(JSON.stringify(result, null, 2));
 }

@@ -1,3 +1,4 @@
+const privateStoryTest = require('./story-test-fixtures.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
@@ -19,5 +20,29 @@ test('preview serves pages and subpaths but keeps private files and arbitrary ge
     try {
         for (const url of ['/links.html', '/Morimens.Info.kr/links.html']) assert.equal(await status(url), 200);
         for (const url of ['/.generated/dzone-recommendations/73/teams.json', '/tools/serve-dzone-preview.mjs', '/data/dzone-meta/73/diagnostics.json', '/js/account-store.test.cjs', '/config/..%5c..%5cAGENTS.md']) assert.equal(await status(url), 404, url);
+    } finally { await new Promise(resolve => server.close(resolve)); }
+});
+
+privateStoryTest('직접 JSON 주소는 공개 시각을 지키고 전투 없는 스테이지는 계속 숨긴다', async () => {
+    const { createPreviewServer } = await import('./serve-dzone-preview.mjs');
+    let now = Date.parse('2026-12-14T09:59:59+09:00');
+    const server = createPreviewServer(undefined, { now: () => now });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const base = `http://127.0.0.1:${server.address().port}/data/story/`;
+    const status = async route => (await fetch(base + route)).status;
+    try {
+        assert.equal(await status('stages/151427.json'), 200);
+        assert.equal(await status('resonance-ui.json'), 200);
+        for (const route of ['stages/151434.json?v=1', 'stages/%31%35%31%34%33%34.json', 'stages/151444.json', 'stages/151446.json', 'stages/156445.json', 'coverage.json', 'release-status.json']) {
+            assert.equal(await status(route), 404, route);
+        }
+        now = Date.parse('2026-12-14T10:00:00+09:00');
+        assert.equal(await status('stages/156445.json'), 200);
+        assert.equal(await status('stages/151434.json'), 404);
+        now = Date.parse('2026-12-21T09:59:59+09:00');
+        assert.equal(await status('stages/151434.json'), 404);
+        now = Date.parse('2026-12-21T10:00:00+09:00');
+        assert.equal(await status('stages/151434.json'), 200);
+        assert.equal(await status('stages/151444.json'), 404);
     } finally { await new Promise(resolve => server.close(resolve)); }
 });

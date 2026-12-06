@@ -4,17 +4,21 @@ const path = require('node:path');
 const test = require('node:test');
 
 const ROOT = path.join(__dirname, '..');
-const OUTPUT = path.join(ROOT, '.generated', 'artifact-test');
+const ARTIFACT_ROOT = process.env.PAGES_TEST_ARTIFACT_ROOT || null;
+const OUTPUT = path.join(ARTIFACT_ROOT || path.join(ROOT, '.generated'), 'artifact-test');
 
 test('repository 모드는 현재 사이트와 운영 데이터를 안전한 Pages 아티팩트로 만든다', async () => {
-  const { preparePagesArtifact } = await import('./prepare-pages-artifact.mjs');
+  const { preparePagesArtifact, assertArtifactPath } = await import('./prepare-pages-artifact.mjs');
   const core = await import('./firebase-data-core.mjs');
+  assertArtifactPath(ROOT, OUTPUT, ARTIFACT_ROOT);
   await fs.rm(OUTPUT, { recursive: true, force: true });
 
   try {
     const result = await preparePagesArtifact({
       rootDirectory: ROOT,
       outputDirectory: OUTPUT,
+      artifactRootDirectory: ARTIFACT_ROOT,
+      storyNow: Date.parse('2026-12-07T10:00:00+09:00'),
       dataSource: 'repository'
     });
     assert.equal(result.dataSource, 'repository');
@@ -46,9 +50,32 @@ test('repository 모드는 현재 사이트와 운영 데이터를 안전한 Pag
     }), false, '차기 기수의 몬스터·지도 원본은 공개하지 않는다');
     const seasonCatalog = JSON.parse(await fs.readFile(path.join(OUTPUT, 'data/dzone_season_catalog.json'), 'utf8'));
     assert.ok(seasonCatalog.seasons.every(season => season.period <= current));
+    const storyDir = path.join(OUTPUT, 'data/story');
+    const readStory = async name => JSON.parse(await fs.readFile(path.join(storyDir, `${name}.json`), 'utf8'));
+    const [story, maps, release] = await Promise.all(['index', 'maps', 'release'].map(readStory));
+    const storyIds = story.stages.map(stage => String(stage.id));
+    assert.ok(story.stages.every(stage => stage.combatCount > 0));
+    assert.deepEqual((await fs.readdir(path.join(storyDir, 'stages'))).sort(), storyIds.map(id => `${id}.json`).sort());
+    for (const id of ['151434', '151444', '152430', '158541']) {
+      assert.equal(storyIds.includes(id), false, id);
+      assert.equal(Object.hasOwn(maps.stages, id), false, id);
+      assert.equal(Object.hasOwn(release.stages, id), false, id);
+    }
+    assert.ok(storyIds.includes('151427'), '이미 열린 전투는 유지한다');
+    assert.deepEqual((await fs.readdir(storyDir)).sort(), ['index.json', 'maps.json', 'release.json', 'resonance-ui.json', 'stages']);
   } finally {
     await fs.rm(OUTPUT, { recursive: true, force: true });
   }
+});
+
+test('외부 빌드는 명시한 절대 경로 아래만 허용하고 소스·루트·탈출 경로는 거부한다', async()=>{
+ const {assertArtifactPath}=await import('./prepare-pages-artifact.mjs');
+ const external=path.resolve(ROOT,'../../../../morimens-artifact-fixture');
+ assert.doesNotThrow(()=>assertArtifactPath(ROOT,path.join(external,'site'),external));
+ for(const output of[external,path.join(external,'../escape')])assert.throws(()=>assertArtifactPath(ROOT,output,external));
+ assert.throws(()=>assertArtifactPath(ROOT,path.join(ROOT,'data/site'),path.join(ROOT,'data')));
+ assert.throws(()=>assertArtifactPath(ROOT,path.join(ROOT,'site'),path.parse(ROOT).root));
+ assert.throws(()=>assertArtifactPath(ROOT,path.join(ROOT,'site'),'relative-output'));
 });
 
 test('Pages 아티팩트는 .generated 밖에 쓸 수 없다', async () => {

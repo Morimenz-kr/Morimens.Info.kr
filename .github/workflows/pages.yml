@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    # 10:00 Korea time. The release-window job limits the schedule to 2026.
+    - cron: '0 1 14,21 12 *'
 
 permissions:
   contents: read
@@ -16,7 +19,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release-window:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - name: Check the story release calendar
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" != schedule || "$(date -u +%Y)" == 2026 ]]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
+    needs: release-window
+    if: github.ref == 'refs/heads/main' && needs.release-window.outputs.publish == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -27,6 +46,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Load the private story release snapshot
+        uses: actions/checkout@v4
+        with:
+          repository: H1june/morimens-data-extractor
+          ref: e26f097823ee7f2c52cdca9ad142eb94986650c1
+          ssh-key: ${{ secrets.STORY_RELEASE_SSH_KEY }}
+          persist-credentials: false
+          path: .story-release-source
+
+      - name: Prepare story validation inputs
+        run: cp -R .story-release-source/data/story/. data/story/
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

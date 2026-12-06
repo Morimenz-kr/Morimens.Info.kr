@@ -2,7 +2,7 @@
 const CONFIG = {
     // 1. 패치노트와 맞출 버전 (배포 시 이 부분을 수정)
     VERSION: "v1.3.42",
-    ASSET_REVISION: "res29-20261201-2",
+    ASSET_REVISION: "story-readability-20261207-31",
     LAST_UPDATED: "2026-11-14",
 
     // 2. 피드백 접수용 Cloudflare Worker URL
