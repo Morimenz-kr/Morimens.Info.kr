@@ -34,6 +34,8 @@ ui-debug.log
 !/tools/test-dzone-owned.mjs
 !/tools/prepare-pages-artifact.mjs
 !/tools/prepare-pages-artifact.test.cjs
+!/tools/story-publication.mjs
+!/tools/story-test-fixtures.cjs
 !/tools/prepare-roster-pages.mjs
 !/tools/prepare-roster-wheel-thumbs.py
 !/tools/roster-pages-worker.mjs
