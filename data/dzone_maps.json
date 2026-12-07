@@ -1,96 +1,56 @@
 {
-  "period": 74,
-  "generatedAt": "2026-11-22T13:53:23.047Z",
+  "period": 75,
+  "generatedAt": "2026-12-06T09:02:45.574Z",
   "waves": [
     {
       "wave": 1,
-      "mapId": 84708,
+      "mapId": 84922,
       "nodes": [
         {
           "row": 2,
-          "column": 2,
-          "nodeId": 12863,
-          "kind": "passage",
-          "label": "비밀 통로 출구",
-          "icon": "passage-out"
-        },
-        {
-          "row": 2,
-          "column": 3,
-          "nodeId": 76253,
-          "kind": "reward",
-          "label": "재의 유적",
-          "icon": "ash-ruins"
-        },
-        {
-          "row": 2,
-          "column": 8,
-          "nodeId": 11527,
-          "kind": "passage",
-          "label": "비밀 통로 입구",
-          "icon": "passage-in"
-        },
-        {
-          "row": 2,
-          "column": 9,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "nodeId": 12059,
+          "column": 5,
+          "nodeId": 12719,
           "kind": "event",
           "label": "이벤트",
           "icon": "event"
         },
         {
+          "row": 2,
+          "column": 6,
+          "nodeId": 85123,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 88192
+        },
+        {
           "row": 3,
           "column": 5,
-          "nodeId": 12693,
-          "kind": "mechanism",
-          "label": "녹슨 열쇠",
-          "icon": "rusted-key"
+          "nodeId": 86754,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 88501
+        },
+        {
+          "row": 3,
+          "column": 7,
+          "nodeId": 11741,
+          "kind": "start",
+          "label": "시작",
+          "icon": null
+        },
+        {
+          "row": 3,
+          "column": 8,
+          "nodeId": 12985,
+          "kind": "obstacle",
+          "label": "녹슨 문",
+          "icon": "locked-door"
         },
         {
           "row": 3,
           "column": 9,
-          "nodeId": 86019,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 88385
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 4,
-          "column": 3,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 4,
-          "column": 4,
-          "nodeId": 86448,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 88432
-        },
-        {
-          "row": 4,
-          "column": 6,
           "nodeId": 74185,
           "kind": "reward",
           "label": "빛바랜 유골",
@@ -98,47 +58,189 @@
         },
         {
           "row": 4,
-          "column": 8,
-          "nodeId": 12353,
+          "column": 5,
+          "nodeId": 12355,
           "kind": "event",
           "label": "이벤트",
           "icon": "event"
         },
         {
           "row": 4,
+          "column": 6,
+          "nodeId": 12925,
+          "kind": "terrain",
+          "label": "독가스 바닥",
+          "icon": null,
+          "texture": "poison-floor"
+        },
+        {
+          "row": 4,
+          "column": 8,
+          "nodeId": 86188,
+          "kind": "combat",
+          "label": "최종전",
+          "icon": "boss",
+          "battleId": 88056
+        },
+        {
+          "row": 5,
+          "column": 7,
+          "nodeId": 76253,
+          "kind": "reward",
+          "label": "재의 유적",
+          "icon": "ash-ruins"
+        },
+        {
+          "row": 5,
+          "column": 8,
+          "nodeId": 86661,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 87164
+        },
+        {
+          "row": 5,
           "column": 9,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
+          "nodeId": 12693,
+          "kind": "mechanism",
+          "label": "녹슨 열쇠",
+          "icon": "rusted-key"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "mapId": 84838,
+      "nodes": [
+        {
+          "row": 1,
+          "column": 9,
+          "nodeId": 11741,
+          "kind": "start",
+          "label": "시작",
           "icon": null
         },
         {
-          "row": 5,
-          "column": 3,
-          "nodeId": 12220,
-          "kind": "obstacle",
-          "label": "환상",
-          "icon": "illusion"
-        },
-        {
-          "row": 5,
-          "column": 5,
+          "row": 1,
+          "column": 10,
           "nodeId": 11863,
           "kind": "utility",
           "label": "조명등",
           "icon": "lamp"
         },
         {
-          "row": 5,
+          "row": 2,
+          "column": 5,
+          "nodeId": 76253,
+          "kind": "reward",
+          "label": "재의 유적",
+          "icon": "ash-ruins"
+        },
+        {
+          "row": 2,
           "column": 6,
-          "nodeId": 11437,
+          "nodeId": 85596,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 88181
+        },
+        {
+          "row": 2,
+          "column": 8,
+          "nodeId": null,
+          "kind": "normal",
+          "label": "일반 노드",
+          "icon": null
+        },
+        {
+          "row": 2,
+          "column": 9,
+          "nodeId": 12220,
+          "kind": "obstacle",
+          "label": "환상",
+          "icon": "illusion"
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "nodeId": 85556,
+          "kind": "combat",
+          "label": "엘리트",
+          "icon": "elite",
+          "battleId": 87646
+        },
+        {
+          "row": 3,
+          "column": 7,
+          "nodeId": 36882,
+          "kind": "event",
+          "label": "이벤트",
+          "icon": "event"
+        },
+        {
+          "row": 3,
+          "column": 8,
+          "nodeId": 85168,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 87926
+        },
+        {
+          "row": 3,
+          "column": 9,
+          "nodeId": 12655,
+          "kind": "terrain",
+          "label": "불안정한 바닥",
+          "icon": null,
+          "texture": "unstable-floor"
+        },
+        {
+          "row": 3,
+          "column": 10,
+          "nodeId": 74185,
+          "kind": "reward",
+          "label": "빛바랜 유골",
+          "icon": "bones"
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "nodeId": 11527,
           "kind": "passage",
-          "label": "터널",
-          "icon": "tunnel"
+          "label": "비밀 통로 입구",
+          "icon": "passage-in"
+        },
+        {
+          "row": 4,
+          "column": 10,
+          "nodeId": 12985,
+          "kind": "obstacle",
+          "label": "녹슨 문",
+          "icon": "locked-door"
         },
         {
           "row": 5,
-          "column": 9,
+          "column": 8,
+          "nodeId": 86157,
+          "kind": "combat",
+          "label": "최종전",
+          "icon": "boss",
+          "battleId": 86942
+        },
+        {
+          "row": 5,
+          "column": 10,
+          "nodeId": 12693,
+          "kind": "mechanism",
+          "label": "녹슨 열쇠",
+          "icon": "rusted-key"
+        },
+        {
+          "row": 5,
+          "column": 11,
           "nodeId": 11953,
           "kind": "passage",
           "label": "터널",
@@ -146,262 +248,30 @@
         },
         {
           "row": 6,
-          "column": 2,
-          "nodeId": 12220,
-          "kind": "obstacle",
-          "label": "환상",
-          "icon": "illusion"
-        },
-        {
-          "row": 6,
-          "column": 3,
-          "nodeId": 85218,
-          "kind": "combat",
-          "label": "최종전",
-          "icon": "boss",
-          "battleId": 87974
-        },
-        {
-          "row": 6,
           "column": 4,
-          "nodeId": 12985,
-          "kind": "obstacle",
-          "label": "녹슨 문",
-          "icon": "locked-door"
+          "nodeId": 76253,
+          "kind": "reward",
+          "label": "재의 유적",
+          "icon": "ash-ruins"
         },
         {
           "row": 6,
           "column": 5,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 6,
-          "column": 6,
-          "nodeId": 85372,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 87309
-        },
-        {
-          "row": 6,
-          "column": 7,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 7,
-          "column": 3,
-          "nodeId": 76253,
-          "kind": "reward",
-          "label": "재의 유적",
-          "icon": "ash-ruins"
-        },
-        {
-          "row": 7,
-          "column": 4,
-          "nodeId": 12053,
-          "kind": "event",
-          "label": "이벤트",
-          "icon": "event"
-        },
-        {
-          "row": 7,
-          "column": 8,
-          "nodeId": 11741,
-          "kind": "start",
-          "label": "시작",
-          "icon": null
-        }
-      ]
-    },
-    {
-      "wave": 2,
-      "mapId": 84729,
-      "nodes": [
-        {
-          "row": 1,
-          "column": 8,
-          "nodeId": 11890,
-          "kind": "event",
-          "label": "이벤트",
-          "icon": "event"
-        },
-        {
-          "row": 1,
-          "column": 12,
-          "nodeId": 11437,
-          "kind": "passage",
-          "label": "터널",
-          "icon": "tunnel"
-        },
-        {
-          "row": 2,
-          "column": 6,
-          "nodeId": 76253,
-          "kind": "reward",
-          "label": "재의 유적",
-          "icon": "ash-ruins"
-        },
-        {
-          "row": 2,
-          "column": 7,
-          "nodeId": 86105,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 87313
-        },
-        {
-          "row": 2,
-          "column": 9,
-          "nodeId": 12220,
-          "kind": "obstacle",
-          "label": "환상",
-          "icon": "illusion"
-        },
-        {
-          "row": 2,
-          "column": 10,
-          "nodeId": 12220,
-          "kind": "obstacle",
-          "label": "환상",
-          "icon": "illusion"
-        },
-        {
-          "row": 2,
-          "column": 11,
-          "nodeId": 12985,
-          "kind": "obstacle",
-          "label": "녹슨 문",
-          "icon": "locked-door"
-        },
-        {
-          "row": 3,
-          "column": 7,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 3,
-          "column": 8,
-          "nodeId": 12985,
-          "kind": "obstacle",
-          "label": "녹슨 문",
-          "icon": "locked-door"
-        },
-        {
-          "row": 3,
-          "column": 9,
           "nodeId": 74185,
           "kind": "reward",
           "label": "빛바랜 유골",
           "icon": "bones"
         },
         {
-          "row": 3,
-          "column": 10,
-          "nodeId": 12655,
-          "kind": "terrain",
-          "label": "불안정한 바닥",
-          "icon": null,
-          "texture": "unstable-floor"
-        },
-        {
-          "row": 3,
-          "column": 11,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 3,
-          "column": 12,
-          "nodeId": 85694,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 87244
-        },
-        {
-          "row": 3,
-          "column": 13,
-          "nodeId": 11741,
-          "kind": "start",
-          "label": "시작",
-          "icon": null
-        },
-        {
-          "row": 4,
-          "column": 1,
-          "nodeId": 74185,
-          "kind": "reward",
-          "label": "빛바랜 유골",
-          "icon": "bones"
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "nodeId": 85249,
-          "kind": "combat",
-          "label": "최종전",
-          "icon": "boss",
-          "battleId": 87419
-        },
-        {
-          "row": 4,
+          "row": 6,
           "column": 6,
-          "nodeId": 12655,
-          "kind": "terrain",
-          "label": "불안정한 바닥",
-          "icon": null,
-          "texture": "unstable-floor"
+          "nodeId": 12220,
+          "kind": "obstacle",
+          "label": "환상",
+          "icon": "illusion"
         },
         {
-          "row": 4,
-          "column": 8,
-          "nodeId": 12655,
-          "kind": "terrain",
-          "label": "불안정한 바닥",
-          "icon": null,
-          "texture": "unstable-floor"
-        },
-        {
-          "row": 4,
-          "column": 9,
-          "nodeId": 12655,
-          "kind": "terrain",
-          "label": "불안정한 바닥",
-          "icon": null,
-          "texture": "unstable-floor"
-        },
-        {
-          "row": 4,
-          "column": 10,
-          "nodeId": 11863,
-          "kind": "utility",
-          "label": "조명등",
-          "icon": "lamp"
-        },
-        {
-          "row": 5,
-          "column": 2,
-          "nodeId": 86294,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 87529
-        },
-        {
-          "row": 5,
+          "row": 6,
           "column": 7,
           "nodeId": 12863,
           "kind": "passage",
@@ -409,40 +279,8 @@
           "icon": "passage-out"
         },
         {
-          "row": 5,
-          "column": 9,
-          "nodeId": 11409,
-          "kind": "event",
-          "label": "이벤트",
-          "icon": "event"
-        },
-        {
-          "row": 5,
-          "column": 10,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
           "row": 6,
-          "column": 1,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 6,
-          "column": 2,
-          "nodeId": 76253,
-          "kind": "reward",
-          "label": "재의 유적",
-          "icon": "ash-ruins"
-        },
-        {
-          "row": 6,
-          "column": 7,
+          "column": 8,
           "nodeId": 12925,
           "kind": "terrain",
           "label": "독가스 바닥",
@@ -452,67 +290,75 @@
         {
           "row": 6,
           "column": 9,
-          "nodeId": 86492,
-          "kind": "combat",
-          "label": "엘리트",
-          "icon": "elite",
-          "battleId": 87543
+          "nodeId": 12220,
+          "kind": "obstacle",
+          "label": "환상",
+          "icon": "illusion"
         },
         {
-          "row": 6,
-          "column": 10,
-          "nodeId": 86296,
+          "row": 7,
+          "column": 6,
+          "nodeId": 86143,
           "kind": "combat",
           "label": "전투",
           "icon": "combat",
-          "battleId": 88359
+          "battleId": 87652
         },
         {
-          "row": 6,
-          "column": 11,
+          "row": 7,
+          "column": 8,
+          "nodeId": 11863,
+          "kind": "utility",
+          "label": "조명등",
+          "icon": "lamp"
+        },
+        {
+          "row": 7,
+          "column": 9,
+          "nodeId": 86350,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 87323
+        },
+        {
+          "row": 7,
+          "column": 10,
           "nodeId": 76253,
           "kind": "reward",
           "label": "재의 유적",
           "icon": "ash-ruins"
         },
         {
-          "row": 7,
-          "column": 1,
-          "nodeId": 11953,
+          "row": 8,
+          "column": 5,
+          "nodeId": 36881,
+          "kind": "event",
+          "label": "이벤트",
+          "icon": "event"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "nodeId": 11437,
           "kind": "passage",
           "label": "터널",
           "icon": "tunnel"
-        },
-        {
-          "row": 7,
-          "column": 8,
-          "nodeId": 11527,
-          "kind": "passage",
-          "label": "비밀 통로 입구",
-          "icon": "passage-in"
-        },
-        {
-          "row": 7,
-          "column": 9,
-          "nodeId": 12693,
-          "kind": "mechanism",
-          "label": "녹슨 열쇠",
-          "icon": "rusted-key"
         }
       ]
     },
     {
       "wave": 3,
-      "mapId": 84903,
+      "mapId": 84879,
       "nodes": [
         {
           "row": 3,
           "column": 3,
-          "nodeId": 85843,
+          "nodeId": 85740,
           "kind": "combat",
           "label": "최종전",
           "icon": "boss",
-          "battleId": 87248
+          "battleId": 87102
         },
         {
           "row": 4,
@@ -526,7 +372,7 @@
     },
     {
       "wave": 4,
-      "mapId": 84831,
+      "mapId": 84957,
       "nodes": [
         {
           "row": 4,
@@ -539,11 +385,11 @@
         {
           "row": 4,
           "column": 2,
-          "nodeId": 85380,
+          "nodeId": 85660,
           "kind": "combat",
           "label": "엘리트",
           "icon": "elite",
-          "battleId": 88058
+          "battleId": 87103
         },
         {
           "row": 4,
@@ -556,11 +402,11 @@
         {
           "row": 4,
           "column": 4,
-          "nodeId": 86430,
+          "nodeId": 85175,
           "kind": "combat",
           "label": "엘리트",
           "icon": "elite",
-          "battleId": 87919
+          "battleId": 88472
         },
         {
           "row": 4,
@@ -581,88 +427,63 @@
         {
           "row": 4,
           "column": 7,
-          "nodeId": 85303,
+          "nodeId": 85648,
           "kind": "combat",
           "label": "최종전",
           "icon": "boss",
-          "battleId": 87299
+          "battleId": 87669
         }
       ]
     },
     {
       "wave": 5,
-      "mapId": 84674,
+      "mapId": 84931,
       "nodes": [
         {
           "row": 1,
-          "column": 11,
-          "nodeId": 11437,
+          "column": 4,
+          "nodeId": 11527,
           "kind": "passage",
-          "label": "터널",
-          "icon": "tunnel"
+          "label": "비밀 통로 입구",
+          "icon": "passage-in"
         },
         {
-          "row": 2,
-          "column": 6,
-          "nodeId": 12070,
-          "kind": "reward",
-          "label": "검은 인장",
-          "icon": "black-seal"
-        },
-        {
-          "row": 2,
-          "column": 7,
-          "nodeId": 85875,
-          "kind": "combat",
-          "label": "엘리트",
-          "icon": "elite",
-          "battleId": 87823
-        },
-        {
-          "row": 2,
-          "column": 8,
-          "nodeId": 74185,
-          "kind": "reward",
-          "label": "빛바랜 유골",
-          "icon": "bones"
-        },
-        {
-          "row": 2,
-          "column": 11,
-          "nodeId": 76253,
-          "kind": "reward",
-          "label": "재의 유적",
-          "icon": "ash-ruins"
-        },
-        {
-          "row": 3,
+          "row": 1,
           "column": 5,
-          "nodeId": 74185,
-          "kind": "reward",
-          "label": "빛바랜 유골",
-          "icon": "bones"
+          "nodeId": 11453,
+          "kind": "event",
+          "label": "이벤트",
+          "icon": "event"
         },
         {
-          "row": 3,
+          "row": 1,
           "column": 6,
-          "nodeId": 12925,
-          "kind": "terrain",
-          "label": "독가스 바닥",
-          "icon": null,
-          "texture": "poison-floor"
+          "nodeId": 86648,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 87099
         },
         {
-          "row": 3,
-          "column": 7,
-          "nodeId": 12655,
-          "kind": "terrain",
-          "label": "불안정한 바닥",
-          "icon": null,
-          "texture": "unstable-floor"
+          "row": 2,
+          "column": 2,
+          "nodeId": 12033,
+          "kind": "event",
+          "label": "이벤트",
+          "icon": "event"
         },
         {
-          "row": 3,
-          "column": 9,
+          "row": 2,
+          "column": 3,
+          "nodeId": 86263,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 87071
+        },
+        {
+          "row": 2,
+          "column": 6,
           "nodeId": 12985,
           "kind": "obstacle",
           "label": "녹슨 문",
@@ -670,41 +491,15 @@
         },
         {
           "row": 3,
-          "column": 12,
-          "nodeId": 12925,
-          "kind": "terrain",
-          "label": "독가스 바닥",
-          "icon": null,
-          "texture": "poison-floor"
+          "column": 4,
+          "nodeId": 76253,
+          "kind": "reward",
+          "label": "재의 유적",
+          "icon": "ash-ruins"
         },
         {
-          "row": 4,
-          "column": 3,
-          "nodeId": 11527,
-          "kind": "passage",
-          "label": "비밀 통로 입구",
-          "icon": "passage-in"
-        },
-        {
-          "row": 4,
-          "column": 5,
-          "nodeId": 86328,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 86930
-        },
-        {
-          "row": 4,
-          "column": 6,
-          "nodeId": 11458,
-          "kind": "event",
-          "label": "이벤트",
-          "icon": "event"
-        },
-        {
-          "row": 4,
-          "column": 9,
+          "row": 3,
+          "column": 7,
           "nodeId": 11741,
           "kind": "start",
           "label": "시작",
@@ -712,57 +507,6 @@
         },
         {
           "row": 4,
-          "column": 10,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 4,
-          "column": 11,
-          "nodeId": 85797,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 86892
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "nodeId": 86530,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 88045
-        },
-        {
-          "row": 5,
-          "column": 5,
-          "nodeId": 12655,
-          "kind": "terrain",
-          "label": "불안정한 바닥",
-          "icon": null,
-          "texture": "unstable-floor"
-        },
-        {
-          "row": 5,
-          "column": 9,
-          "nodeId": 12985,
-          "kind": "obstacle",
-          "label": "녹슨 문",
-          "icon": "locked-door"
-        },
-        {
-          "row": 5,
-          "column": 11,
-          "nodeId": null,
-          "kind": "normal",
-          "label": "일반 노드",
-          "icon": null
-        },
-        {
-          "row": 6,
           "column": 3,
           "nodeId": 74185,
           "kind": "reward",
@@ -770,41 +514,59 @@
           "icon": "bones"
         },
         {
-          "row": 6,
+          "row": 4,
           "column": 4,
-          "nodeId": 12220,
-          "kind": "obstacle",
-          "label": "환상",
-          "icon": "illusion"
+          "nodeId": 85781,
+          "kind": "combat",
+          "label": "최종전",
+          "icon": "boss",
+          "battleId": 87335
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "nodeId": 86769,
+          "kind": "combat",
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 88550
+        },
+        {
+          "row": 5,
+          "column": 5,
+          "nodeId": 12070,
+          "kind": "reward",
+          "label": "검은 인장",
+          "icon": "black-seal"
+        },
+        {
+          "row": 5,
+          "column": 8,
+          "nodeId": 11437,
+          "kind": "passage",
+          "label": "터널",
+          "icon": "tunnel"
         },
         {
           "row": 6,
           "column": 5,
-          "nodeId": 76253,
-          "kind": "reward",
-          "label": "재의 유적",
-          "icon": "ash-ruins"
-        },
-        {
-          "row": 6,
-          "column": 6,
-          "nodeId": 85093,
+          "nodeId": 85183,
           "kind": "combat",
-          "label": "최종전",
-          "icon": "boss",
-          "battleId": 87473
+          "label": "전투",
+          "icon": "combat",
+          "battleId": 88460
         },
         {
           "row": 6,
           "column": 8,
-          "nodeId": 12693,
-          "kind": "mechanism",
-          "label": "녹슨 열쇠",
-          "icon": "rusted-key"
+          "nodeId": 74185,
+          "kind": "reward",
+          "label": "빛바랜 유골",
+          "icon": "bones"
         },
         {
-          "row": 7,
-          "column": 5,
+          "row": 6,
+          "column": 9,
           "nodeId": 12863,
           "kind": "passage",
           "label": "비밀 통로 출구",
@@ -812,28 +574,44 @@
         },
         {
           "row": 7,
-          "column": 9,
-          "nodeId": 11925,
-          "kind": "event",
-          "label": "이벤트",
-          "icon": "event"
-        },
-        {
-          "row": 7,
-          "column": 10,
-          "nodeId": 86372,
-          "kind": "combat",
-          "label": "전투",
-          "icon": "combat",
-          "battleId": 87215
-        },
-        {
-          "row": 7,
-          "column": 11,
-          "nodeId": 11437,
+          "column": 6,
+          "nodeId": 11953,
           "kind": "passage",
           "label": "터널",
           "icon": "tunnel"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "nodeId": 76253,
+          "kind": "reward",
+          "label": "재의 유적",
+          "icon": "ash-ruins"
+        },
+        {
+          "row": 7,
+          "column": 8,
+          "nodeId": 86397,
+          "kind": "combat",
+          "label": "엘리트",
+          "icon": "elite",
+          "battleId": 88289
+        },
+        {
+          "row": 8,
+          "column": 8,
+          "nodeId": 12693,
+          "kind": "mechanism",
+          "label": "녹슨 열쇠",
+          "icon": "rusted-key"
+        },
+        {
+          "row": 8,
+          "column": 9,
+          "nodeId": 76253,
+          "kind": "reward",
+          "label": "재의 유적",
+          "icon": "ash-ruins"
         }
       ]
     }
