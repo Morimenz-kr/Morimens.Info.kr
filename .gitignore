@@ -89,6 +89,7 @@ ui-debug.log
 !/tools/test-covenant-option-controls.mjs
 
 !/tools/test-shared-toast.mjs
+!/tools/test-roster-share.mjs
 !/tools/test-covenant-empty-picker.mjs
 
 !/tools/scheduled-season74-release.mjs

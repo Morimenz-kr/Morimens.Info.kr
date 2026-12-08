@@ -10,7 +10,7 @@
         const frame = document.createElement('iframe');
         frame.setAttribute('aria-hidden', 'true');
         frame.tabIndex = -1;
-        frame.style.cssText = 'position:fixed;left:-100000px;top:0;width:1280px;height:900px;border:0;pointer-events:none';
+        frame.style.cssText = `position:fixed;left:-100000px;top:0;width:${WIDTH}px;height:900px;border:0;pointer-events:none`;
         const wrapper = preview ? document.createElement('div') : null;
         if (wrapper) { host.appendChild(wrapper); wrapper.appendChild(frame); }
         else document.body.appendChild(frame);
@@ -36,6 +36,7 @@
                 .share-capture .inventory-summary{margin:0 0 20px;padding:0 0 16px}
                 .share-capture .share-filter-summary{margin:8px 0 0;color:#aaa;font-size:12px;line-height:1.5}
                 .share-capture .character-grid{margin:0}
+                .share-capture .character-grid>.muted{grid-column:1/-1}
                 .share-capture .relems-character-grid,.share-capture .share-wheel-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:start;gap:12px}
                 .share-capture .share-roster-section+.share-roster-section{margin-top:24px;padding-top:24px;border-top:1px solid #444}
                 .share-capture .share-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
@@ -50,18 +51,16 @@
             root.className = 'share-capture'; root.innerHTML = html;
             doc.body.appendChild(root);
             const images = [...root.querySelectorAll('img')];
-            const uniqueImages = new Map();
             images.forEach(img => {
                 img.loading = 'eager'; img.decoding = 'async';
                 const url = new URL(img.getAttribute('src'), location.href).href;
                 if (img.src !== url) img.src = url;
-                uniqueImages.set(url, img);
             });
             let loaded = 0;
-            await Promise.all([...uniqueImages.values()].map(async img => {
+            await Promise.all(images.map(async img => {
                 try { await img.decode(); }
                 catch { throw Error('이미지를 불러오지 못했습니다. 다시 시도해 주세요.'); }
-                onProgress(10 + 85 * ++loaded / uniqueImages.size);
+                onProgress(10 + 85 * ++loaded / images.length);
             }));
             await doc.fonts.ready;
             onProgress(100);
@@ -90,9 +89,12 @@
                         tile.height = Math.max(1, Math.round(source.naturalHeight * width / source.naturalWidth));
                         const context = tile.getContext('2d');
                         context.drawImage(source, 0, 0, tile.width, tile.height);
-                        imageAssets.set(key, tile.toDataURL(source.src.includes('/growth/') ? 'image/png' : 'image/webp', .92));
+                        // Lossless tiles also work inside WebKit SVG foreignObject;
+                        // asynchronous nested images can otherwise export as blanks.
+                        imageAssets.set(key, tile.toDataURL('image/png'));
                     }
                     img.src = imageAssets.get(key); img.removeAttribute('srcset'); img.removeAttribute('loading');
+                    img.decoding = 'sync';
                     if (onRenderProgress && (index % 32 === 31 || index === clonedImages.length - 1)) {
                         onRenderProgress(50 * (index + 1) / clonedImages.length);
                         await new Promise(resolve => requestAnimationFrame(resolve));

@@ -294,7 +294,7 @@ async function buildShareImage(options) {
     return window.RosterShareImage.render(snapshot.innerHTML,options);
 }
 function saveShareCanvas(canvas){
-    canvas.toBlob(blob=>{if(!blob){notice('이미지 생성에 실패했습니다.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=blob.type==='image/webp'?'morimens-inventory.webp':'morimens-inventory.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/webp',.92);
+    canvas.toBlob(blob=>{if(!blob){notice('이미지 생성에 실패했습니다.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='morimens-inventory.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');
 }
 async function shareImage(mode){
     if(state.shareBusy)return;
