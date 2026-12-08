@@ -60,7 +60,7 @@ test('스토리 전체에서 실시간 남은 횟수는 제외하고 보물 파�
 test('단일 HP도 막대로 표시하고 시작 체력바 수를 전투 전체 HP와 구분한다',()=>{
  const ctx={escapeHtml:String,number:new Intl.NumberFormat('ko-KR')};
  const common=api.renderHp({hp:100},{monsterClass:'Common'},ctx);assert.doesNotMatch(common,/hp-phase-map|hp-phase-segment/);assert.match(common,/100/);
- const one=api.renderHp({hp:100}, {monsterClass:'Boss'},ctx);assert.match(one,/hp-phase-segment/);assert.match(one,/100/);
+ const one=api.renderHp({hp:100}, {monsterClass:'Boss'},ctx);assert.match(one,/hp-phase-segment/);assert.match(one,/×1/);assert.match(one,/100/);
  const many=api.renderHp({hp:299851,startingBars:5,phases:[{hp:299851}]},{},ctx);
  assert.equal((many.match(/class="hp-phase-segment"/g)||[]).length,1);assert.match(many,/×5/);
  assert.match(many,/시작 총 HP/);assert.match(many,/1,499,255/);assert.doesNotMatch(many,/실질 총 HP/);

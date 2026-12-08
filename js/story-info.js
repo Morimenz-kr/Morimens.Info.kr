@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ASSET_REVISION='story-readability-20261207-31';
+  const ASSET_REVISION='story-readability-20261208-32';
   const labels = {Common:'일반',Elite:'엘리트',Boss:'보스'};
   const number = new Intl.NumberFormat('ko-KR');
   const intentIcons={Intent_Attack:'001',Intent_HeavyAttack:'002',Intent_Debuff:'003',Intent_StrongDebuff:'004',Intent_Buff:'005',Intent_StrongBuff:'006',Intent_Defence:'007',Intent_AttackDefence:'008',Intent_AttackDebuff:'009',Intent_AttackBuff:'010',Intent_DefenceBuff:'011',Intent_DefenceDebuff:'012',Intent_Dizzy:'013',Intent_Burst:'015',Intent_Burst2:'015'};
@@ -114,13 +114,17 @@
     const intro=opening.length?flowSections({...m,phaseFlow:undefined,phaseTransitions:[],storyTransitions:[],patterns:[{id:'opening',skillIds:opening}]},stats,prefix+(flow.openingLabel||'')):'';
     return intro+flow.groups.map(group=>{
       const incoming=flow.routes.filter(r=>r.to===group.id);
+      const appearance=group.id!==flow.initial ? stats?.phaseAppearances?.[group.id] : null;
+      const phaseIndex=Number(group.label.match(/^\d+/)?.[0]);
       const changes=window.StoryFlow.groupEntryRoutes(incoming).map(routes=>{
         const r=routes[0];
+        const showPhaseHpBar=!appearance&&incoming.length===1&&r.rebirth&&
+          r.transitionDetails?.phaseIndex===phaseIndex&&r.transitionDetails.healsToMax;
         const first=group.skillIds.slice(r.resumeStartIndex||0),phaseStats=stats?.phaseResolvedSkills?.[group.id]?{...stats,resolvedSkills:stats.phaseResolvedSkills[group.id]}:stats;
         const remainder=r.resumeStartIndex&&window.StoryFlow.initialAndLoop(first,group.skillIds).initial.length?'<section class="flow-phase story-phase"><header><h5>전환 후 · 첫 주기</h5></header><ol class="flow-sequence">'+first.map((id,i)=>actionStep(m,phaseStats,id,i,String(i+1+r.resumeStartIndex))).join('')+'</ol></section>':'';
         const entryConditions=routes.length>1?routes.map(route=>({text:label(route.from)+'에서 '+route.condition,sourceStateId:route.sourceStateId,commandId:route.commandId,effects:[route.rebirth?'체력바 소진 시 부활':'',route.recoveryRatio?'이 조건으로 진입 시 최대 HP의 '+number.format(route.recoveryRatio*100)+'% 회복':''].filter(Boolean)})):undefined;
-        return storyTransition(m,{...r.transitionDetails,phaseIndex:Number(group.label.match(/^\d+/)?.[0]),phaseSkillIds:r.skillId?[r.skillId]:[],entryActions:r.entryActions,omitStateDefinitions:r.omitStateDefinitions,entryConditions,entryConditionSummary:entryConditions?(group.entrySummary||window.StoryFlow.entrySummary(routes,label)):'',condition:entryConditions?'':(group.entrySummary||window.StoryFlow.entrySummary(routes,label))},stats,{escapeHtml:escape,number,dynamicMarkup:rich,skillById:(monster,id)=>monster.skills.find(s=>s.id===id),data:{keywordGlossary:glossary}})+remainder;}).join('');
-      const identity=group.id!==flow.initial&&stats?.phaseAppearances?.[group.id]?phaseIdentity(m,stats.phaseAppearances[group.id],stats):'';
+        return storyTransition(m,{...r.transitionDetails,phaseIndex,showPhaseHpBar,phaseSkillIds:r.skillId?[r.skillId]:[],entryActions:r.entryActions,omitStateDefinitions:r.omitStateDefinitions,entryConditions,entryConditionSummary:entryConditions?(group.entrySummary||window.StoryFlow.entrySummary(routes,label)):'',condition:entryConditions?'':(group.entrySummary||window.StoryFlow.entrySummary(routes,label))},stats,{escapeHtml:escape,number,dynamicMarkup:rich,skillById:(monster,id)=>monster.skills.find(s=>s.id===id),data:{keywordGlossary:glossary}})+remainder;}).join('');
+      const identity=appearance?phaseIdentity(m,appearance,stats):'';
       const phaseStats=stats?.phaseResolvedSkills?.[group.id]?{...stats,resolvedSkills:stats.phaseResolvedSkills[group.id]}:stats;
       const exits=group.finite||flow.routes.some(r=>r.from===group.id&&r.triggerSkillId===group.skillIds.at(-1));
       const ids=exits?group.skillIds:window.StoryFlow.unit(group.skillIds);

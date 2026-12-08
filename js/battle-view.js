@@ -13,7 +13,7 @@ function renderHpBar({count=1,values=null}={}) {
         if(!amounts.length||amounts.some(value=>!Number.isFinite(value)||value<=0))return '';
         const same=amounts.every(value=>value===amounts[0]),shown=same?[amounts[0]]:amounts;
         const map='<div class="hp-phase-map" aria-hidden="true">'+shown.map(value=>'<span class="hp-phase-segment" style="--hp-phase-size: '+value+'; min-inline-size:0"></span>').join('')+'</div>';
-        return same&&amounts.length>1?'<div class="hp-phase-repeated" aria-label="체력바 '+amounts.length+'줄">'+map+'<span class="hp-repeat-count">×'+amounts.length+'</span></div>':map;
+        return same?'<div class="hp-phase-repeated" aria-label="체력바 '+amounts.length+'줄">'+map+'<span class="hp-repeat-count">×'+amounts.length+'</span></div>':map;
     }
 function usesStartingHpBars(stats) {
     return (!stats.phases || stats.phases.length < stats.startingBars)
@@ -40,7 +40,7 @@ function renderHp(stats, monster, {escapeHtml, number, dynamicMarkup, skillById,
         }
         if (!stats.phases || stats.phases.length < 2) {
             const hp = stats.hpDisplay ? escapeHtml(stats.hpDisplay) : Number.isFinite(stats.hp) ? number.format(stats.hp) : '전투 중 결정';
-            const bar = showHpBar && (Number.isFinite(stats.hp)||Number.isFinite(stats.hpRange?.max)) ? `<div class="hp-phase-map" aria-hidden="true"><span class="hp-phase-segment" style="--hp-phase-size: ${stats.hp??stats.hpRange.max}"></span></div>` : '';
+            const bar = showHpBar && (Number.isFinite(stats.hp)||Number.isFinite(stats.hpRange?.max)) ? renderHpBar() : '';
             const value = `<dl class="monster-stats"><div class="monster-stat monster-stat--hp"><dt>${escapeHtml(stats.hpLabel||'HP')}</dt><dd>${hp}</dd></div></dl>`;
             return showHpBar ? `<section class="hp-breakdown" aria-label="HP ${hp}">${bar}${value}</section>` : value;
         }
@@ -64,8 +64,13 @@ function renderPhaseTransition(monster, transition, stats, {escapeHtml, number, 
         const effects = [];
         if (transition.rebirth) effects.push('쓰러지면 부활');
         const phaseHp = stats?.phases?.find(phase => phase.bar === transition.phaseIndex)?.hp;
-        if (transition.maxHpMultiplier) effects.push(Number.isFinite(phaseHp) ? `최대 HP ${number.format(phaseHp)}로 증가` : `최대 HP ${transition.maxHpMultiplier}배로 증가`);
-        if (transition.healsToMax) effects.push(Number.isFinite(phaseHp) ? `HP ${number.format(phaseHp)}까지 회복` : '증가한 최대 HP까지 회복');
+        const phaseBar = transition.showPhaseHpBar && Number.isFinite(phaseHp) && phaseHp > 0 ? renderHpBar() : '';
+        if (phaseBar && transition.maxHpMultiplier && transition.healsToMax) {
+            effects.push(`최대 HP가 ${number.format(phaseHp)}로 증가하고 모두 회복`);
+        } else {
+            if (transition.maxHpMultiplier) effects.push(Number.isFinite(phaseHp) ? `최대 HP ${number.format(phaseHp)}로 증가` : `최대 HP ${transition.maxHpMultiplier}배로 증가`);
+            if (transition.healsToMax) effects.push(Number.isFinite(phaseHp) ? `HP ${number.format(phaseHp)}까지 회복` : '증가한 최대 HP까지 회복');
+        }
         const stateKeywordMarkup = (state, markup) => window.DzoneRichText?.linkStateReferences?.(markup,state.id,data.keywordRelations||window.GameKeywordRelations?.states,data.keywordGlossary)||markup;
         const phaseStates = stats?.phaseStateEffects?.[String(transition.phaseIndex)] || transition.addedStates || [];
         if (transition.compactStateEffects) {
@@ -87,6 +92,7 @@ function renderPhaseTransition(monster, transition, stats, {escapeHtml, number, 
             ${transition.hideEmptyHeading&&!awakeningSkill&&!transition.stateName?'':`<header><h5>${escapeHtml(heading)}</h5>${transition.entryConditions?.length||!phaseLabel?'':`<span>${escapeHtml(phaseLabel)}</span>`}</header>`}
             ${transition.entryConditions?.length ? `<div class="phase-entry-conditions"><h6>진입 조건</h6>${transition.entryConditionSummary?`<p>${dynamicMarkup(transition.entryConditionSummary)}</p>`:`<ul>${transition.entryConditions.map(condition=>`<li data-source-state="${escapeHtml(condition.sourceStateId||'')}" data-command="${escapeHtml(condition.commandId||'')}"><p>${dynamicMarkup(condition.text)}</p>${condition.effects?.length?`<p class="phase-entry-result">${condition.effects.map(escapeHtml).join(' · ')}</p>`:''}</li>`).join('')}</ul>`}${hasEffects?'<h6 class="phase-effect-heading">전환 효과</h6>':''}</div>` : ''}
             ${transition.condition ? `<p class="conditional-trigger">${dynamicMarkup(transition.condition)}</p>` : ''}
+            ${phaseBar}
             ${effects.length ? `<p class="phase-transition-summary">${effects.join(' · ')}</p>` : ''}
             ${transition.sequenceDescription ? `<p class="phase-transition-summary">${dynamicMarkup(transition.sequenceDescription)}</p>` : ''}
             ${transition.healthMarkup||''}
