@@ -35,7 +35,11 @@ privateStoryTest('직접 JSON 주소는 공개 시각을 지키고 전투 없는
         assert.equal(await status('resonance-ui.json'), 200);
         assert.equal(await status('stages/151435.json'), 200);
         assert.equal(await status('stages/152432.json'), 200);
-        for (const route of ['stages/151443.json', 'stages/152428.json', 'stages/152430.json?v=1', 'stages/%31%35%32%34%33%30.json', 'stages/151444.json', 'stages/151446.json', 'stages/156445.json', 'coverage.json', 'release-status.json']) {
+        assert.equal(await status('stages/151443.json'), 200);
+        assert.equal(await status('stages/152428.json'), 200);
+        assert.equal(await status('stages/152429.json'), 200);
+        assert.equal(await status('stages/158542.json'), 200);
+        for (const route of ['stages/158538.json', 'stages/152430.json?v=1', 'stages/%31%35%32%34%33%30.json', 'stages/151444.json', 'stages/151446.json', 'stages/156445.json', 'coverage.json', 'release-status.json']) {
             assert.equal(await status(route), 404, route);
         }
         now = Date.parse('2026-12-14T10:00:00+09:00');
@@ -45,8 +49,7 @@ privateStoryTest('직접 JSON 주소는 공개 시각을 지키고 전투 없는
         assert.equal(await status('stages/152430.json'), 404);
         now = Date.parse('2026-12-21T10:00:00+09:00');
         assert.equal(await status('stages/152430.json'), 200);
-        assert.equal(await status('stages/151443.json'), 200);
-        assert.equal(await status('stages/152428.json'), 200);
+        assert.equal(await status('stages/158538.json'), 200);
         assert.equal(await status('stages/151444.json'), 404);
     } finally { await new Promise(resolve => server.close(resolve)); }
 });
