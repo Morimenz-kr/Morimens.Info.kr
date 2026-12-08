@@ -56,13 +56,13 @@ test('repository 모드는 현재 사이트와 운영 데이터를 안전한 Pag
     const storyIds = story.stages.map(stage => String(stage.id));
     assert.ok(story.stages.every(stage => stage.combatCount > 0));
     assert.deepEqual((await fs.readdir(path.join(storyDir, 'stages'))).sort(), storyIds.map(id => `${id}.json`).sort());
-    for (const id of ['151444', '151446', '152430', '152429', '158541']) {
+    for (const id of ['151443', '152428', '151444', '151446', '152430', '152429', '158541']) {
       assert.equal(storyIds.includes(id), false, id);
       assert.equal(Object.hasOwn(maps.stages, id), false, id);
       assert.equal(Object.hasOwn(release.stages, id), false, id);
     }
     assert.ok(storyIds.includes('151427'), '이미 열린 전투는 유지한다');
-    for (const id of ['151434', '151432', '151435', '151443', '151440', '152431', '152432', '152428']) {
+    for (const id of ['151434', '151432', '151435', '151440', '152431', '152432']) {
       assert.ok(storyIds.includes(id), id);
     }
     assert.deepEqual((await fs.readdir(storyDir)).sort(), ['index.json', 'maps.json', 'release.json', 'resonance-ui.json', 'stages']);
