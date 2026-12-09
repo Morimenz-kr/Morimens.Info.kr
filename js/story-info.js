@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ASSET_REVISION='story-readability-20261208-32';
+  const ASSET_REVISION='story-tooltip-20261209';
   const labels = {Common:'일반',Elite:'엘리트',Boss:'보스'};
   const number = new Intl.NumberFormat('ko-KR');
   const intentIcons={Intent_Attack:'001',Intent_HeavyAttack:'002',Intent_Debuff:'003',Intent_StrongDebuff:'004',Intent_Buff:'005',Intent_StrongBuff:'006',Intent_Defence:'007',Intent_AttackDefence:'008',Intent_AttackDebuff:'009',Intent_AttackBuff:'010',Intent_DefenceBuff:'011',Intent_DefenceDebuff:'012',Intent_Dizzy:'013',Intent_Burst:'015',Intent_Burst2:'015'};
@@ -34,8 +34,23 @@
         contextNote:research?`금기 학식 ${researchLevel}등급 기준${growth?' · 기록 각인 보정 제외':''}`:undefined}];
     }));
   }
-  function configureStoryTooltips(){
-    window.CharacterEffects?.configureTooltips(Object.fromEntries(Object.entries(glossary).map(([key,entry])=>[key,{...entry,icon:entry.tooltipIcon||entry.icon,cost:entry.description?.split(/\n{2,}/)[0]?.match(/산출력\s+(\d+(?:·\d+)*)/)?.[1],category:entry.category||entry.description?.split('|')[0]?.trim()||'상태 효과'}])));
+  function configureStoryTooltips() {
+    const tooltips = Object.entries(glossary).map(([key, entry]) => {
+      const [heading = '', ...paragraphs] = entry.description?.split(/\n{2,}/) ?? [];
+      const body = paragraphs.join('\n\n').trim();
+      // Older story snapshots put resolved keyword references directly in the description.
+      const richDescription = entry.richDescription ?? (/<(?:kw_[a-f0-9]{16}|fmt_[a-f0-9]{6}|amount_(?:damage|shield|gain|heal)):/.test(body)
+        ? body.startsWith('<game-text:') ? body : '<game-text:' + body + '>'
+        : undefined);
+      return [key, {
+        ...entry,
+        richDescription,
+        icon: entry.tooltipIcon || entry.icon,
+        cost: heading.match(/산출력\s+(\d+(?:·\d+)*)/)?.[1],
+        category: entry.category || heading.split('|')[0]?.trim() || '상태 효과'
+      }];
+    });
+    window.CharacterEffects?.configureTooltips(Object.fromEntries(tooltips));
   }
   function usageNotes(m,id){return (m.conditionalActions||[]).filter(a=>!(m.randomActionGroups||[]).some(g=>g.commandId===a.commandId)&&a.skillId===id&&!m.phaseFlow?.groups.some(g=>g.shiftOnCardUse&&g.skillIds.includes(id))&&m.patterns.some(p=>p.skillIds.includes(id))).map(a=>`<p class="conditional-trigger">${rich(a.conditionText)}에도 사용</p>`).join('');}
   function skillBody(m,stats,id){
