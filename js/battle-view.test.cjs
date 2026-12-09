@@ -93,3 +93,11 @@ test('같은 HP는 막대 하나와 횟수, 서로 다른 HP는 실제 비율로
  const varied=api.renderHpBar({values:[100,200,400]});assert.equal((varied.match(/class="hp-phase-segment"/g)||[]).length,3);for(const n of[100,200,400])assert(varied.includes('--hp-phase-size: '+n+';'));assert.doesNotMatch(varied,/×3/);
  const hp=api.renderHp({phases:[{hp:100},{hp:100},{hp:100}]},{monsterClass:'Boss'},{escapeHtml:String,number:new Intl.NumberFormat('ko-KR')});assert.match(hp,/×3/);assert.match(hp,/300/);assert.doesNotMatch(hp,/번째 체력바/);
 });
+
+test('전환 시 체력바 수가 달라지는 경우 하나의 막대에 줄 수 범위를 표시한다', () => {
+ const hp = api.renderHpBar({count:5,maxCount:8});
+ assert.equal((hp.match(/class="hp-phase-segment"/g)||[]).length,1);
+ assert.match(hp,/aria-label="체력바 5~8줄"/);
+ assert.match(hp,/×5~8/);
+ assert.match(api.renderHpBar({count:4}),/×4/);
+});
