@@ -92,9 +92,10 @@ function renderPhaseTransition(monster, transition, stats, {escapeHtml, number, 
                 ${card.effects?.length ? `<p>${card.effects.map(effect => dynamicMarkup(effect)).join(' · ')}</p>` : (card.descriptionTemplate ? `<p>${dynamicMarkup(card.descriptionTemplate)}</p>` : '')}
             </article>`).join('');
         const hasEffects=effects.length||transition.sequenceDescription||awakening||following||stateItems||cards;
+        const headingTag = transition.headingLevel === 6 ? 'h6' : 'h5';
         const phaseLabel=transition.phaseLabel===undefined?`${transition.phaseIndex||2}페이즈 진입`:transition.phaseLabel;
         return `<section class="phase-transition" data-skill-id="${awakeningSkill||''}" aria-label="${escapeHtml(heading)} 페이즈 전환">
-            ${transition.hideEmptyHeading&&!awakeningSkill&&!transition.stateName?'':`<header><h5>${escapeHtml(heading)}</h5>${transition.entryConditions?.length||!phaseLabel?'':`<span>${escapeHtml(phaseLabel)}</span>`}</header>`}
+            ${transition.hideEmptyHeading&&!awakeningSkill&&!transition.stateName?'':`<header><${headingTag}>${escapeHtml(heading)}</${headingTag}>${transition.entryConditions?.length||!phaseLabel?'':`<span>${escapeHtml(phaseLabel)}</span>`}</header>`}
             ${transition.entryConditions?.length ? `<div class="phase-entry-conditions"><h6>진입 조건</h6>${transition.entryConditionSummary?`<p>${dynamicMarkup(transition.entryConditionSummary)}</p>`:`<ul>${transition.entryConditions.map(condition=>`<li data-source-state="${escapeHtml(condition.sourceStateId||'')}" data-command="${escapeHtml(condition.commandId||'')}"><p>${dynamicMarkup(condition.text)}</p>${condition.effects?.length?`<p class="phase-entry-result">${condition.effects.map(escapeHtml).join(' · ')}</p>`:''}</li>`).join('')}</ul>`}${hasEffects?'<h6 class="phase-effect-heading">전환 효과</h6>':''}</div>` : ''}
             ${transition.condition ? `<p class="conditional-trigger">${dynamicMarkup(transition.condition)}</p>` : ''}
             ${phaseBar}

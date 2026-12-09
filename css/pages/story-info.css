@@ -196,6 +196,7 @@
 .story-turn-cards th:first-child { width:43%; white-space:normal; overflow-wrap:anywhere; }
 .story-turn-cards td { overflow-wrap:anywhere; }
 
+.story-phase-group .phase-transition > header > h6,
 .story-phase-group .story-phase > header > h6 { margin:0; color:#f1f1f2; font-size:.84rem; }
 .hp-phase-repeated--with-value { flex-wrap:wrap; }
 .hp-phase-repeated--with-value > .hp-phase-map { flex-basis:4.5rem; }

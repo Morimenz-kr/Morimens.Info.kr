@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ASSET_REVISION='story-phase-values-20261209';
+  const ASSET_REVISION='story-phase-order-20261209';
   const labels = {Common:'일반',Elite:'엘리트',Boss:'보스'};
   const number = new Intl.NumberFormat('ko-KR');
   const intentIcons={Intent_Attack:'001',Intent_HeavyAttack:'002',Intent_Debuff:'003',Intent_StrongDebuff:'004',Intent_Buff:'005',Intent_StrongBuff:'006',Intent_Defence:'007',Intent_AttackDefence:'008',Intent_AttackDebuff:'009',Intent_AttackBuff:'010',Intent_DefenceBuff:'011',Intent_DefenceDebuff:'012',Intent_Dizzy:'013',Intent_Burst:'015',Intent_Burst2:'015'};
@@ -107,7 +107,7 @@
             (scheduledBar ? '<div class="story-hp-path"><dt>'+bars.scheduledAction+
               '번째 행동 시</dt><dd>'+scheduledBar+'</dd></div>' : '')+'</dl>';
           return storyTransition(m, {
-            phaseIndex:2, phaseSkillIds:[t.skillId], phaseLabel:'2페이즈 진입 · 최초 1회',
+            phaseIndex:2, phaseSkillIds:[t.skillId], phaseLabel:'최초 1회', headingLevel:6,
             healthMarkup, effectDescription:bars.effectDescription
           }, stats, {escapeHtml:escape,number,dynamicMarkup:rich,skillById:(monster,id)=>monster.skills.find(s=>s.id===id),data:{keywordGlossary:glossary}});
         }
@@ -133,7 +133,7 @@
       return change+identity+'<section class="flow-phase story-phase"><header><'+heading+'>'+escape(prefix+label)+'</'+heading+'></header>'+reactionNote+randomNote+(condition?'<p class="conditional-trigger">'+rich(condition)+'</p>':'')+'<ol class="flow-sequence">'+rows+'</ol>'+(section.end?'':section.loop?'<div class="flow-loop">이 구간의 첫 행동부터 반복</div>':'')+'</section>';
     });
     if (healthAt < 0) return rendered.join('');
-    const phaseStart = healthAt+1;
+    const phaseStart = healthAt;
     return rendered.slice(0,phaseStart).join('')+'<section class="story-phase-group" aria-label="2페이즈"><h5 class="section-label">2페이즈</h5>'+rendered.slice(phaseStart).join('')+'</section>';
   }
   function branchSections(m,stats,prefix='',phaseSummons=new Map()){
