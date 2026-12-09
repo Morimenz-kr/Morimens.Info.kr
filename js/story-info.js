@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ASSET_REVISION='story-phase-bars-20261209';
+  const ASSET_REVISION='story-phase-values-20261209';
   const labels = {Common:'일반',Elite:'엘리트',Boss:'보스'};
   const number = new Intl.NumberFormat('ko-KR');
   const intentIcons={Intent_Attack:'001',Intent_HeavyAttack:'002',Intent_Debuff:'003',Intent_StrongDebuff:'004',Intent_Buff:'005',Intent_StrongBuff:'006',Intent_Defence:'007',Intent_AttackDefence:'008',Intent_AttackDebuff:'009',Intent_AttackBuff:'010',Intent_DefenceBuff:'011',Intent_DefenceDebuff:'012',Intent_Dizzy:'013',Intent_Burst:'015',Intent_Burst2:'015'};
@@ -93,17 +93,17 @@
     const shown = new Set(), shownReactions=new Set(), shownAppearances=new Set();
     const sections=window.StoryFlow.build(m);
     const healthAt=sections.findIndex(s=>s.healthTransition);if(healthAt>=0)for(const [i,s]of sections.entries())if(!s.healthTransition)s.label=i<healthAt?'1페이즈 · 행동 순서':s.finite?'시작 행동':'이후 행동';
-    return sections.map((section,sectionIndex) => {
+    const rendered = sections.map((section,sectionIndex) => {
       if(section.healthTransition){
         const t=section.healthTransition,step=section.startTurn;
         const appearance=stats?.phaseAppearances?.['skill-'+t.skillId],bars=appearance?.barTransition;
         if(bars){
           const scheduledCounts = bars.scheduledBars.map(row => row.after);
           const scheduledBar = scheduledCounts.length ? window.BattleView.renderHpBar({
-            count: Math.min(...scheduledCounts), maxCount: Math.max(...scheduledCounts)
+            count: Math.min(...scheduledCounts), maxCount: Math.max(...scheduledCounts), hpPerBar: bars.afterMaxHp
           }) : '';
           const healthMarkup = '<dl class="story-hp-primary"><div class="story-hp-path"><dt>'+bars.depletedAt+
-            '번째 체력바 소진 후</dt><dd>'+phaseHpBar(bars.afterDepleted)+'</dd></div>'+
+            '번째 체력바 소진 후</dt><dd>'+window.BattleView.renderHpBar({count:bars.afterDepleted,hpPerBar:bars.afterMaxHp})+'</dd></div>'+
             (scheduledBar ? '<div class="story-hp-path"><dt>'+bars.scheduledAction+
               '번째 행동 시</dt><dd>'+scheduledBar+'</dd></div>' : '')+'</dl>';
           return storyTransition(m, {
@@ -129,8 +129,12 @@
       const next=sections[sectionIndex+1],last=section.ids.at(-1),fold=(m.phaseTransitions||[]).find(t=>next?.cycle&&t.phaseIndex===next.cycle&&t.phaseSkillIds?.[0]===last&&!shown.has(t.phaseIndex)&&section.ids.filter(id=>id===last).length===1&&JSON.stringify(stats?.phaseResolvedSkills?.[t.phaseIndex]?.[last]||stats?.resolvedSkills?.[last])===JSON.stringify(phaseStats?.resolvedSkills?.[last]));
       const replacements={};if(fold){replacements[last]=storyTransition(m,fold,stats,{escapeHtml:escape,number,dynamicMarkup:rich,skillById:(monster,id)=>monster.skills.find(s=>s.id===id),data:{keywordGlossary:glossary}});shown.add(fold.phaseIndex);}
       const rows=actionRows(m,phaseStats,section,replacements),label=section.label==='처음부터 반복'?'행동 순서':section.label==='이후 반복'?'이후 행동':section.label;
-      return change+identity+'<section class="flow-phase story-phase"><header><h5>'+escape(prefix+label)+'</h5></header>'+reactionNote+randomNote+(condition?'<p class="conditional-trigger">'+rich(condition)+'</p>':'')+'<ol class="flow-sequence">'+rows+'</ol>'+(section.end?'':section.loop?'<div class="flow-loop">이 구간의 첫 행동부터 반복</div>':'')+'</section>';
-    }).join('');
+      const heading = healthAt >= 0 && sectionIndex > healthAt ? 'h6' : 'h5';
+      return change+identity+'<section class="flow-phase story-phase"><header><'+heading+'>'+escape(prefix+label)+'</'+heading+'></header>'+reactionNote+randomNote+(condition?'<p class="conditional-trigger">'+rich(condition)+'</p>':'')+'<ol class="flow-sequence">'+rows+'</ol>'+(section.end?'':section.loop?'<div class="flow-loop">이 구간의 첫 행동부터 반복</div>':'')+'</section>';
+    });
+    if (healthAt < 0) return rendered.join('');
+    const phaseStart = healthAt+1;
+    return rendered.slice(0,phaseStart).join('')+'<section class="story-phase-group" aria-label="2페이즈"><h5 class="section-label">2페이즈</h5>'+rendered.slice(phaseStart).join('')+'</section>';
   }
   function branchSections(m,stats,prefix='',phaseSummons=new Map()){
     const flow=m.phaseFlow,label=id=>(flow.groups.find(g=>g.id===id)?.label||'행동 구간').replace(/(\d+)단계/g,'$1페이즈');

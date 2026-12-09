@@ -95,9 +95,9 @@ test('같은 HP는 막대 하나와 횟수, 서로 다른 HP는 실제 비율로
 });
 
 test('전환 시 체력바 수가 달라지는 경우 하나의 막대에 줄 수 범위를 표시한다', () => {
- const hp = api.renderHpBar({count:5,maxCount:8});
+ const hp = api.renderHpBar({count:5,maxCount:8,hpPerBar:353892});
  assert.equal((hp.match(/class="hp-phase-segment"/g)||[]).length,1);
- assert.match(hp,/aria-label="체력바 5~8줄"/);
- assert.match(hp,/×5~8/);
+ assert.match(hp,/aria-label="체력바 5~8줄, 줄당 353,892 HP"/);
+ assert.match(hp,/353,892 HP ×5~8/);
  assert.match(api.renderHpBar({count:4}),/×4/);
 });

@@ -8,14 +8,17 @@ function renderGameName(value, {escapeHtml, renderText=escapeHtml}) {
         return `<span class="dzone-name-symbol" role="img" aria-label="특수 문양"><img class="dzone-grade-mark dzone-grade-mark--sprite" src="images/dzone/grades/ui_story_confuse_${index}.png" width="${width}" height="${height}" alt="" aria-hidden="true"></span>`;
     }).join('');
 }
-function renderHpBar({count=1,values=null,maxCount=null}={}) {
+function renderHpBar({count=1,values=null,maxCount=null,hpPerBar=null}={}) {
         const amounts=values||Array.from({length:count},()=>1);
         if(!amounts.length||amounts.some(value=>!Number.isFinite(value)||value<=0))return '';
         const same=amounts.every(value=>value===amounts[0]),shown=same?[amounts[0]]:amounts;
         const map='<div class="hp-phase-map" aria-hidden="true">'+shown.map(value=>'<span class="hp-phase-segment" style="--hp-phase-size: '+value+'; min-inline-size:0"></span>').join('')+'</div>';
         if (!same) return map;
         const countLabel = !values && Number.isInteger(maxCount) && maxCount > count ? count+'~'+maxCount : amounts.length;
-        return '<div class="hp-phase-repeated" aria-label="체력바 '+countLabel+'줄">'+map+'<span class="hp-repeat-count">×'+countLabel+'</span></div>';
+        const hpLabel = Number.isFinite(hpPerBar) && hpPerBar > 0 ? hpPerBar.toLocaleString('ko-KR')+' HP' : '';
+        const label = '체력바 '+countLabel+'줄'+(hpLabel ? ', 줄당 '+hpLabel : '');
+        return '<div class="hp-phase-repeated'+(hpLabel ? ' hp-phase-repeated--with-value' : '')+'" aria-label="'+label+'">'+map+
+            '<span class="hp-repeat-count">'+(hpLabel ? hpLabel+' ' : '')+'×'+countLabel+'</span></div>';
     }
 function usesStartingHpBars(stats) {
     return (!stats.phases || stats.phases.length < stats.startingBars)
