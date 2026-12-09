@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ASSET_REVISION='story-tooltip-20261209';
+  const ASSET_REVISION='story-phase-hp-20261209';
   const labels = {Common:'일반',Elite:'엘리트',Boss:'보스'};
   const number = new Intl.NumberFormat('ko-KR');
   const intentIcons={Intent_Attack:'001',Intent_HeavyAttack:'002',Intent_Debuff:'003',Intent_StrongDebuff:'004',Intent_Buff:'005',Intent_StrongBuff:'006',Intent_Defence:'007',Intent_AttackDefence:'008',Intent_AttackDebuff:'009',Intent_AttackBuff:'010',Intent_DefenceBuff:'011',Intent_DefenceDebuff:'012',Intent_Dizzy:'013',Intent_Burst:'015',Intent_Burst2:'015'};
@@ -98,9 +98,17 @@
         const t=section.healthTransition,step=section.startTurn;
         const appearance=stats?.phaseAppearances?.['skill-'+t.skillId],bars=appearance?.barTransition;
         if(bars){
-          const counts='체력바'+' 소진으로 전환: 남은 '+bars.afterDepleted+'줄';
-          const scheduled=bars.scheduledBars.map(row=>'<span>'+row.before+'줄 → '+row.after+'줄</span>').join('');
-          return storyTransition(m,{phaseIndex:2,phaseSkillIds:[t.skillId],condition:bars.depletedAt+'번째 체력바 소진 후 또는 '+bars.scheduledAction+'번째 행동 시 (최초 1회)',phaseLabel:'2페이즈 진입',sequenceDescription:'체력바당 최대 HP '+number.format(bars.afterMaxHp),healthMarkup:'<p class="story-hp-detail">'+counts+'</p><details class="story-hp-details"><summary>'+bars.scheduledAction+'번째 행동으로 전환할 때의 체력바</summary><p class="story-bar-values">'+scheduled+'</p></details>',effectDescription:bars.effectDescription},stats,{escapeHtml:escape,number,dynamicMarkup:rich,skillById:(monster,id)=>monster.skills.find(s=>s.id===id),data:{keywordGlossary:glossary}});
+          const scheduled = bars.scheduledBars.map(({before, after}) =>
+            '<div class="story-hp-path"><dt>전환 직전 '+before+'줄</dt><dd>'+phaseHpBar(after)+'</dd></div>'
+          ).join('');
+          const healthMarkup = '<p class="story-hp-detail">체력바 소진으로 전환</p>'+phaseHpBar(bars.afterDepleted)+
+            '<details class="story-hp-details"><summary>'+bars.scheduledAction+'번째 행동으로 전환할 때의 체력바</summary><dl>'+scheduled+'</dl></details>';
+          return storyTransition(m, {
+            phaseIndex:2, phaseSkillIds:[t.skillId],
+            condition:bars.depletedAt+'번째 체력바 소진 후 또는 '+bars.scheduledAction+'번째 행동 시 (최초 1회)',
+            phaseLabel:'2페이즈 진입', sequenceDescription:'체력바당 최대 HP '+number.format(bars.afterMaxHp),
+            healthMarkup, effectDescription:bars.effectDescription
+          }, stats, {escapeHtml:escape,number,dynamicMarkup:rich,skillById:(monster,id)=>monster.skills.find(s=>s.id===id),data:{keywordGlossary:glossary}});
         }
         const hp=Number.isFinite(stats?.hp)?` · 체력바당 최대 HP ${number.format(stats.hp)} → ${number.format(Math.ceil(stats.hp*t.maxHpMultiplier))}`:'';
         const condition=`기본 행동 순서의 ${step}번째 행동${t.condition?' 또는 '+t.condition:''}`;
