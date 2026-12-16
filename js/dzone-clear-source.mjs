@@ -21,14 +21,30 @@ export async function getClearData(resource, period, characterId) {
     const suffixApi = resource === 'character'
         ? '/api/dzone/character/' + encodeURIComponent(characterId) + '/usage'
         : '/api/dzone/clears';
-    const query = period ? '?' + new URLSearchParams({ period }) : '';
-    const response = await fetch(endpoint() + suffixApi + query, init());
-    if (response.status === 404) {
-        const payload = await response.json().catch(() => null);
-        return { data: null, periods: Array.isArray(payload?.periods) ? payload.periods : [] };
+    const url = new URL(endpoint() + suffixApi);
+    if (period) url.searchParams.set('period', period);
+    return fetchClearData(url);
+}
+
+async function fetchClearData(url, retry = true) {
+    let payload;
+    try {
+        const response = await fetch(url.href, init());
+        if (response.status === 404) {
+            const missing = await response.json().catch(() => null);
+            return { data: null, periods: Array.isArray(missing?.periods) ? missing.periods : [] };
+        }
+        if (!response.ok) throw new Error('클리어 기록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
+        payload = await response.json();
+    } catch (error) {
+        // A streamed response can fail even after the server returned HTTP 200.
+        if (!(error instanceof SyntaxError || error instanceof TypeError || error.name === 'TimeoutError')) throw error;
+        if (retry) {
+            url.searchParams.set('retry', Date.now());
+            return fetchClearData(url, false);
+        }
+        throw new Error('클리어 기록을 끝까지 읽지 못했습니다. 잠시 후 다시 불러와 주세요.', { cause: error });
     }
-    if (!response.ok) throw new Error('클리어 기록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
-    const payload = await response.json();
-    if (!payload.data) throw new Error('상세 통계 서버가 아직 연결되지 않았습니다.');
+    if (!payload?.data) throw new Error('상세 통계 서버가 아직 연결되지 않았습니다.');
     return payload;
 }
