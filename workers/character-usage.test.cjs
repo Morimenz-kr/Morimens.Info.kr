@@ -111,3 +111,25 @@ test('season clear index receives anonymous teams, counts each clear once and fi
     assert.equal(link.searchParams.get('difficulty'), '4');
     assert.equal(link.hash, '#usage');
 });
+
+test('gzip opt-in passes the exact stored bytes and exposes the hash and season list to browsers', async () => {
+    const { handleCharacterUsage } = await import('./character-usage.mjs');
+    const { gzipSync } = require('node:zlib');
+    const { createHash } = require('node:crypto');
+    const store = storage(), key = 'dzone:character-usage:v1:xu:71';
+    const encoded = JSON.stringify(fixture()), bytes = gzipSync(encoded);
+    const snapshotHash = createHash('sha256').update(encoded).digest('hex');
+    await store.put(key, bytes, { metadata: { encoding: 'gzip', snapshotHash, collectedAt: fixture().collectedAt } });
+    await store.put('dzone:character-usage:v1:xu:index', JSON.stringify({ periods: [71, 70] }));
+    const read = (query = '') => handleCharacterUsage(new Request('https://test/api/dzone/character/xu/usage?format=gzip' + query), { RESOURCE_LINK_STATE: store }, 'xu');
+    const response = await read();
+    assert.equal(response.headers.get('Content-Type'), 'application/gzip');
+    assert.equal(response.headers.get('Content-Encoding'), null);
+    assert.equal(response.headers.get('X-Usage-SHA256'), snapshotHash);
+    assert.equal(response.headers.get('X-Usage-Periods'), '[71,70]');
+    assert.equal(response.headers.get('Access-Control-Expose-Headers'), 'X-Usage-Periods, X-Usage-SHA256');
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+    assert.equal((await (await read('&metadata=1')).json()).snapshotHash, snapshotHash);
+    await store.put(key, encoded);
+    assert.deepEqual((await (await read()).json()).data, fixture());
+});

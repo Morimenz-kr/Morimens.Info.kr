@@ -14,17 +14,29 @@ export async function handleCharacterUsage(request, env, characterId) {
     const root = `dzone:character-usage:v1:${characterId}`;
     if (request.method === 'GET') {
         if (!store) return reply({ error: 'Usage storage unavailable' }, 503);
-        const period = new URL(request.url).searchParams.get('period');
+        const params = new URL(request.url).searchParams;
+        const period = params.get('period');
         if (period !== null && !/^[1-9]\d{0,3}$/.test(period)) return reply({ error: 'Invalid period' }, 400);
         const index = await store.get(`${root}:index`, 'json');
         const selected = period || index?.periods?.[0];
         // Keep large, already-validated snapshots encoded in the read path.
         // Parsing every nested loadout here doubles CPU and memory without changing it.
         const stored = selected ? await store.getWithMetadata(`${root}:${selected}`, 'stream') : null;
+        // Pass the published gzip bytes through directly. Avoid decompressing and
+        // framing a multi-megabyte JSON stream in the Worker for each page view.
+        if (stored?.value && params.get('format') === 'gzip' && params.get('metadata') !== '1'
+            && stored.metadata?.encoding === 'gzip' && /^[a-f0-9]{64}$/.test(stored.metadata.snapshotHash)) {
+            return new Response(stored.value, { headers: {
+                ...headers, 'Content-Type': 'application/gzip', 'Cache-Control': 'no-store, no-transform',
+                'Access-Control-Expose-Headers': 'X-Usage-Periods, X-Usage-SHA256',
+                'X-Usage-Periods': JSON.stringify(index?.periods || [Number(selected)]),
+                'X-Usage-SHA256': stored.metadata.snapshotHash
+            } });
+        }
         const encoded = stored?.metadata?.encoding === 'gzip'
             ? stored.value?.pipeThrough(new DecompressionStream('gzip')) : stored?.value;
         if (!encoded) return reply({ error: 'Usage data not collected', periods: index?.periods || [] }, 404);
-        if (new URL(request.url).searchParams.get('metadata') === '1') {
+        if (params.get('metadata') === '1') {
             let collectedAt = stored.metadata?.collectedAt;
             if (!Number.isSafeInteger(collectedAt)) {
                 // Legacy values have no metadata. Only inspect their small prefix;

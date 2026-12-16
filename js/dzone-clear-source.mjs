@@ -23,22 +23,38 @@ export async function getClearData(resource, period, characterId) {
         : '/api/dzone/clears';
     const url = new URL(endpoint() + suffixApi);
     if (period) url.searchParams.set('period', period);
+    if (resource === 'character' && typeof DecompressionStream === 'function' && globalThis.crypto?.subtle) {
+        url.searchParams.set('format', 'gzip');
+    }
     return fetchClearData(url);
 }
 
+async function readSnapshot(response) {
+    // Old Workers and uncompressed archives still return the JSON envelope.
+    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/gzip') return response.json();
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+    const bytes = await new Response(stream).arrayBuffer();
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+    if (hash !== response.headers.get('X-Usage-SHA256')) throw new TypeError('Snapshot checksum mismatch');
+    const periods = JSON.parse(response.headers.get('X-Usage-Periods'));
+    if (!Array.isArray(periods)) throw new TypeError('Missing snapshot periods');
+    return { data: JSON.parse(new TextDecoder().decode(bytes)), periods };
+}
+
 async function fetchClearData(url, retry = true) {
-    let payload;
+    let response, payload;
     try {
-        const response = await fetch(url.href, init());
+        response = await fetch(url.href, init());
         if (response.status === 404) {
             const missing = await response.json().catch(() => null);
             return { data: null, periods: Array.isArray(missing?.periods) ? missing.periods : [] };
         }
         if (!response.ok) throw new Error('클리어 기록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
-        payload = await response.json();
+        payload = await readSnapshot(response);
     } catch (error) {
         // A streamed response can fail even after the server returned HTTP 200.
-        if (!(error instanceof SyntaxError || error instanceof TypeError || error.name === 'TimeoutError')) throw error;
+        if (response && !response.ok) throw error;
         if (retry) {
             url.searchParams.set('retry', Date.now());
             return fetchClearData(url, false);
