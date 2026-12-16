@@ -40,14 +40,16 @@ privateStoryTest('직접 JSON 주소는 공개 시각을 지키고 전투 없는
         for (const route of ['stages/152430.json?v=1', 'stages/%31%35%32%34%33%30.json', 'stages/151444.json', 'stages/151446.json', 'stages/156445.json', 'coverage.json', 'release-status.json']) {
             assert.equal(await status(route), 404, route);
         }
-        now = Date.parse('2026-12-14T10:00:00+09:00');
-        assert.equal(await status('stages/156445.json'), 200);
-        assert.equal(await status('stages/152430.json'), 404);
-        const battles = [152430, 156443, 156449, 156451, 152429, 158542, 158538, 158540];
+        const battles = [152430, 156443, 156449, 152429, 158542, 158538];
+        const later = [156451, 156445, 156444, 158540, 158539, 158541];
         now = Date.parse('2026-12-17T01:45:06+09:00');
         for (const id of battles) assert.equal(await status(`stages/${id}.json`), 404);
         now += 1000;
         for (const id of battles) assert.equal(await status(`stages/${id}.json`), 200);
+        now = Date.parse('2026-12-21T09:59:59+09:00');
+        for (const id of later) assert.equal(await status(`stages/${id}.json`), 404);
+        now += 1000;
+        for (const id of later) assert.equal(await status(`stages/${id}.json`), 200);
         assert.equal(await status('stages/151444.json'), 404);
     } finally { await new Promise(resolve => server.close(resolve)); }
 });

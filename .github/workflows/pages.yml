@@ -52,7 +52,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: H1june/morimens-data-extractor
-          ref: 4c474c15e26227c516ad04923fa32cab782c5525
+          ref: edcb7dec1dc621fb3d9b79395fbcae013f1e5a5a
           ssh-key: ${{ secrets.STORY_RELEASE_SSH_KEY }}
           persist-credentials: false
           path: .story-release-source
