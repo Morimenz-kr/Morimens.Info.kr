@@ -1071,6 +1071,7 @@ const initializeLinksPage = async () => {
         const linksTab = document.querySelector('[data-tab-target="links"]');
         if (effectsTab) effectsTab.hidden = !isCharacterPage;
         if (isCharacterPage) {
+            switchTab(new URLSearchParams(location.search).has('usageDemo') || location.hash === '#usage' ? 'dictionary' : 'character-effects');
             if (effectsTab && dictionaryTab) {
                 tabsContainer.insertBefore(effectsTab, dictionaryTab);
             }
@@ -1204,7 +1205,6 @@ const initializeLinksPage = async () => {
                 });
                 gridContainer.hidden = true;
             }
-            switchTab(new URLSearchParams(location.search).has('usageDemo') || location.hash === '#usage' ? 'dictionary' : 'character-effects');
         }
 
         // 2. 도감 페이지 (명륜/비밀계약/은열쇠)
