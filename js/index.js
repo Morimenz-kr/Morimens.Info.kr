@@ -6,6 +6,44 @@ document.addEventListener('DOMContentLoaded', () => {
     let allCardLinks = []; // 필터링 최적화를 위한 오브젝트 풀링 역할
     let currentFilters = { availability: 'all', chapter: 'all', relems: 'all', grade: 'all', class: 'all', search: '' };
 
+    function loadPortrait(img, character) {
+        const delays = [400, 1500];
+        let attempt = 0;
+        let usingTide = false;
+        let timer;
+
+        function restart() {
+            clearTimeout(timer);
+            attempt = 0;
+            usingTide = false;
+            img.style.visibility = '';
+            retry();
+        }
+
+        function retry() {
+            // 실패 응답이 캐시에 남아 있어도 원본을 다시 요청한다.
+            const url = new URL(character.image_thumb, document.baseURI);
+            url.searchParams.set('retry', Date.now());
+            img.src = url.href;
+        }
+
+        img.onload = () => {
+            if (!usingTide) window.removeEventListener('online', restart);
+        };
+        img.onerror = () => {
+            window.addEventListener('online', restart);
+            if (attempt < delays.length) {
+                timer = setTimeout(retry, delays[attempt++]);
+            } else if (!usingTide && character.image_tide) {
+                usingTide = true;
+                img.src = character.image_tide;
+            } else {
+                img.style.visibility = 'hidden';
+            }
+        };
+        img.src = character.image_thumb;
+    }
+
     // --- 1. JSON에서 캐릭터 카드를 생성하는 함수 (Instantiate) ---
     async function buildCharacterGrid() {
         try {
@@ -25,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 gridHTML += `
                     <a href="links.html?category=character&id=${char.id}" class="card-link" data-character-id="${char.id}">
                         <div class="character-card ${char.relems} ${char.grade} ${char.class}">
-                            <img src="${char.image_thumb}" alt="${char.name}" onerror="this.onerror=null;this.src='images/character_caro.png';">
+                            <img loading="lazy" decoding="async" alt="${char.name}">
                             <span class="relems-tag ${char.relems}">${relemName}</span>
                             <h3>${char.name}</h3>
                             <p>${className}</p>
@@ -39,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             allCardLinks = characterGrid.querySelectorAll('a.card-link');
             allCardLinks.forEach(link => {
                 const character = characters.find(item => item.id === link.dataset.characterId);
+                loadPortrait(link.querySelector('img'), character);
                 link.dataset.searchNames = [character.name, ...(character.name_aliases || [])].join(' ');
                 link.dataset.grade = character.grade;
                 link.dataset.releaseType = classification.characterAvailability(character);
