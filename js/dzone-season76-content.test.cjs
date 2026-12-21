@@ -28,3 +28,39 @@ test('축복자는 각 난이도에서 최대 HP로 두 번 부활한다', () =>
         assert.equal(boss.effectiveHp, 3 * boss.hp);
     }
 });
+
+test('피해와 실드 수치를 강조하고 같은 인자를 공유하는 출혈 스택은 구분한다', () => {
+    const expected = new Map([
+        [4632, ['76aac8']], [54458, ['bb646d', '76aac8']], [54451, ['76aac8']],
+        [49544, ['76aac8']], [49531, ['76aac8']], [57949, ['bb646d']],
+        [57950, ['bb646d', 'bb646d']], [57951, ['bb646d']], [58495, ['bb646d']],
+        [4733, ['bb646d']]
+    ]);
+    const verified = new Map();
+    for (const wave of current.waves) for (const alert of wave.alerts) {
+        for (const monster of alert.monsters) {
+            for (const [id, skill] of Object.entries(monster.resolvedSkills)) {
+                if (!expected.has(Number(id))) continue;
+                const colors = [...skill.richDescription.matchAll(/<fmt_(bb646d|76aac8):[\d,]+>/g)].map(match => match[1]);
+                assert.deepEqual(colors, expected.get(Number(id)), id);
+                if (!verified.has(Number(id))) verified.set(Number(id), new Set());
+                verified.get(Number(id)).add(alert.alert);
+            }
+        }
+    }
+    for (const id of expected.keys()) assert.equal(verified.get(id)?.size, 7, String(id));
+});
+
+test('76기 한국어 설명은 전투 데이터와 같은 RES46의 피해·발동 조건을 반영한다', () => {
+    assert.equal(current.source.koreanTextVersion, current.source.resourceVersion);
+    for (const wave of current.waves) for (const alert of wave.alerts) {
+        for (const monster of alert.monsters) {
+            const gaze = monster.resolvedSkills[4681];
+            if (gaze) assert.match(gaze.richDescription, /<fmt_bb646d:1>pt의 피해/);
+        }
+    }
+    for (const alert of current.waves.find(w => w.wave === 4).alerts) {
+        const cost = alert.monsters.flatMap(m => m.resolvedStates).find(s => s.id === 2559);
+        assert.match(cost.description, /막히지 않은 능동 피해/);
+    }
+});

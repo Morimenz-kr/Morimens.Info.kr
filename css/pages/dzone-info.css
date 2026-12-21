@@ -1098,7 +1098,8 @@ details:not([open]) > summary .collapse-indicator { transform: rotate(-45deg); }
 }
 .action-copy .dynamic { color: #e6b961; font-weight: 700; }
 
-.game-text-color[data-game-color="#bb646d"] {
+.game-text-color[data-game-color="#bb646d"],
+.game-text-color[data-game-color="#76aac8"] {
     font-weight: 700;
 }
 
