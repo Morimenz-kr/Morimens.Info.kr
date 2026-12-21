@@ -5,8 +5,8 @@
 })(
   typeof window === "undefined" ? globalThis : window,
   function createSeasonApi() {
-    const BUILT_SEASON = 75;
-    const archives = [68, 69, 70, 71, 72, 73, 74, 75];
+    const BUILT_SEASON = 76;
+    const archives = [68, 69, 70, 71, 72, 73, 74, 75, 76];
     let current = BUILT_SEASON,
       metadata = new Map();
     function validate(row) {
