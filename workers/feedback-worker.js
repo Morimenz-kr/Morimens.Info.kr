@@ -47,6 +47,7 @@ const GIFT_CODE_SEEN_KEY_PREFIX = 'gift-code:seen:';
 const GIFT_CODE_NOTIFICATION_KEY_PREFIX = 'gift-code:notification:';
 const DEFAULT_GIFT_CODE_CHANNEL_ID = '1529856105562247358';
 const DEFAULT_GIFT_CODE_SCAN_LIMIT = 25;
+const ARCA_RESOURCE_MAINTENANCE_ENABLED = false;
 const DEFAULT_GIFT_CODE_MONITOR_ENABLED = false;
 const DEFAULT_GIFT_CODE_RESOURCE_URL = 'https://morimenz-kr.github.io/Morimens.Info.kr/data/resource_links.json';
 const DISCORD_RESOURCE_COMMANDS_STATE_KEY = 'discord:resource-commands:v1';
@@ -322,9 +323,11 @@ async function runScheduledMaintenance(env, scheduledTasks = null) {
     const startedAt = new Date().toISOString();
     const tasks = scheduledTasks ? [...scheduledTasks] : [
         { name: 'discord-commands', run: () => ensureDiscordResourceCommands(env) },
-        { name: 'arca-resource-maintenance', run: () => runArcaResourceMaintenance(env) },
         { name: 'stale-proposal-recovery', run: () => recoverStaleResourceProposals(env) }
     ];
+    if (!scheduledTasks && ARCA_RESOURCE_MAINTENANCE_ENABLED) {
+        tasks.push({ name: 'arca-resource-maintenance', run: () => runArcaResourceMaintenance(env) });
+    }
     if (isGiftCodeMonitorEnabled(env)) {
         tasks.push({ name: 'gift-code-monitor', run: () => handleGiftCodeMonitor(env) });
     }
@@ -343,7 +346,7 @@ async function runScheduledMaintenance(env, scheduledTasks = null) {
         completedAt,
         ok: results.every(result => result.status === 'completed'),
         commands: resultFor('discord-commands'),
-        arca: resultFor('arca-resource-maintenance'),
+        arca: resultFor('arca-resource-maintenance', !ARCA_RESOURCE_MAINTENANCE_ENABLED),
         giftCodes: resultFor('gift-code-monitor', true),
         recovery: resultFor('stale-proposal-recovery'),
         tasks: results

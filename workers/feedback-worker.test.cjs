@@ -876,6 +876,16 @@ test('기프트 모니터는 GitHub 커밋 후 pending과 seen만 저장하고 �
     }
 });
 
+test('정보글 자동 수집 중지 중에도 다른 예약 작업과 상태 확인은 유지한다', async () => {
+    const status = await runScheduledMaintenance({
+        ARCA_LIST_URLS: 'https://arca.live/b/example',
+        GIFT_CODE_MONITOR_ENABLED: 'false'
+    });
+    assert.equal(status.ok, true);
+    assert.deepEqual(status.arca, { ok: true, skipped: 'disabled' });
+    assert.deepEqual(status.tasks.map(task => task.name), ['discord-commands', 'stale-proposal-recovery']);
+});
+
 test('크론은 정상·실패 작업 결과를 cron:status 단일 문서에 한 번만 기록한다', async () => {
     const writes = [];
     const env = {
