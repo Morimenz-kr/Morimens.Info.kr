@@ -43,8 +43,9 @@ test('능동 피해 발동 조건과 생성 카드 속성 및 재사용 제한�
         assert.match(description(id), /능동 피해/, id);
     }
     assert.match(description('wheel_eternal_requiem'), /파괴가 부여된/);
-    assert.match(description('wheel_caraboo_ssr'), /3턴의 쿨타임/);
-    assert.match(description('wheel_falling_upward'), /다른 각성체의 명령 카드/);
+    assert.match(description('wheel_caraboo_ssr'), /용광로 충전/);
+    assert.doesNotMatch(description('wheel_caraboo_ssr'), /3턴의 쿨타임/);
+    assert.match(description('wheel_falling_upward'), /다른 각성체의? 명령 카드/);
 });
 
 test('무수한 총애의 시선은 포식 누적분의 실제 고정값 계수와 수명을 표시한다', () => {
@@ -54,4 +55,26 @@ test('무수한 총애의 시선은 포식 누적분의 실제 고정값 계수�
     assert.match(text, /공격력 0\.03%\(소수점 올림\)/);
     assert.match(text, /이 추가 효과는 전투 종료 시 제거/);
     assert.doesNotMatch(text, /공격력 3%/);
+});
+
+
+test('길 없는 길은 피해 증가 10중첩과 턴당 1회 드로우를 구분한다', () => {
+    const wheel = byId.get('wheel_pathless_path');
+    assert.match(wheel.description, /2\/3\/4\/5%/);
+    assert.match(wheel.description, /최대 10회/);
+    assert.equal(wheel.refinements.length, 4);
+    wheel.refinements.forEach(({description: text}, index) => {
+        assert.ok(text.includes(`${2 + index}%`));
+        assert.ok(text.includes(`${15 + index * 5}%`));
+        assert.match(text, /최대 10회/);
+        assert.match(text, /매 턴.*1회/);
+    });
+});
+
+test('갱신된 명륜은 미해결 인자와 유일 조건 중복을 남기지 않는다', () => {
+    for (const wheel of wheels.filter(wheel => wheel.sourceResourceVersion === 30)) {
+        for (const text of [wheel.description, ...wheel.refinements.map(row => row.description)]) {
+            assert.doesNotMatch(text, /StateArg|GetRefiningLevel|팀 유일: 팀 유일|팀 유일: 파티 유일/, wheel.english_name);
+        }
+    }
 });
