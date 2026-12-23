@@ -412,7 +412,7 @@ test('툴루 1돌 심연의 호령은 계산식과 레벨별 촉수 관통 피�
     const atOne = characterEffects.getBreakthroughVariant(command, 1);
     const renderedAtThree = characterEffects.interpolateEffect(atOne.effect, atOne.levels, 3);
 
-    assert.match(command.effect, /광기 회복 1마다 15%의 촉수 피해 계수와 힘 계수/);
+    assert.match(command.effect, /광기 회복 1마다 30%의 촉수 피해 계수와 힘 계수/);
     assert.equal(command.levels[0]['촉수 관통 피해'], '100%');
     assert.equal(command.levels[5]['촉수 관통 피해'], '150%');
     assert.match(renderedAtThree, /공격력의 84%에 해당하는 관통 피해/);
@@ -433,7 +433,7 @@ test('툴루 2·3돌은 카드별 전문과 계령 전용 효과를 구분한다
     assert.match(defense.effect, /^방어력의 n%에 해당하는 방어막/);
     assert.match(returnOfLemuria.effect, /임시 크리티컬 확률이 15% 증가한다/);
     assert.doesNotMatch(returnOfLemuria.effect, /턴 종료 시 툴루가 5 광기/);
-    assert.match(tulu.enlighten[2].effect, /^턴 종료 시 툴루가 5 광기를 획득한다/);
+    assert.match(tulu.enlighten[2].effect, /턴 종료 시 툴루가 광기 5.*촉수를 1개 보유할 때마다 광기를 1/);
 });
 
 test('서로 다른 레벨 수치 자리에는 n과 m을 순서대로 치환한다', () => {
