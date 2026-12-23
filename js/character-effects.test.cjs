@@ -738,8 +738,8 @@ test('확정된 리즈 1~3돌은 실제 효과가 변하는 카드에만 표시�
     const defense = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '방어'), 2);
     const dance = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '죽음을 고하는 춤'), 3);
 
-    assert.equal(greenFlame.breakthroughs, undefined);
-    assert.equal(extinct.breakthroughs, undefined);
+    assert.match(greenFlame.breakthroughs.find(variant => variant.stage === 1).append, /턴당 유일.*피해 횟수가 2배.*모든 적/);
+    assert.match(extinct.breakthroughs.find(variant => variant.stage === 1).append, /턴당 유일.*2배.*모든 적/);
     assert.match(decayed.effect, /턴 종료 시 손패 또는 초차원 공간에 있으면 「사멸 녹염」/);
     assert.match(attack.effect, /입힌 피해의 50%에 해당하는 중독/);
     assert.match(defense.effect, /모든 적의 중독을 25% 발동/);
@@ -831,7 +831,7 @@ test('확정된 젠킨 1~3돌은 발동 주체 카드에만 전문을 연결한�
     const rush = jenkin.derivedCards.find(card => card.name === '쥐 떼 돌격');
 
     assert.match(brown.effect, /「쥐 떼 돌격」의 기본 피해가 공격력의 n%만큼 증가/);
-    assert.match(defense.effect, /카드 2장을 뽑고.*젠킨의 카드가 아니면 버린다/s);
+    assert.match(defense.effect, /카드 2장을 뽑고.*증상 카드와 상태 카드를 버린다/s);
     assert.match(children.effect, /「브라운 출동!」 4장을 손패에 추가/);
     assert.equal(rush.breakthroughs, undefined);
 });
@@ -1597,7 +1597,7 @@ test('RES30에서 확인한 캐릭터 효과의 누락 문구와 조건을 표�
         ['doll_inferno', 'derivedCards', '허무의 종언', 3, /대상 최대 HP의 30%와 아군 최대 HP의 500% 중 큰 값/],
         ['liz', 'derivedCards', '부패 녹염', 0, /턴 종료 시 손패 또는 초차원 공간/],
         ['thais', 'derivedCards', '성결의 자식', 0, /광기 45.*임시 크리티컬 확률을 15%/],
-        ['wanda', 'traits', '영혼 단련', 0, /「방황의 수호자」.*50회 중첩/s],
+        ['wanda', 'traits', '영혼 단련', 0, /「방황의 수호자」.*50회(?:까지)? 중첩/s],
     ];
     for (const [character, section, name, stage, expected] of cases) {
         const item = effectsData[character][section].find(entry => entry.name === name);
