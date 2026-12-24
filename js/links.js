@@ -6,14 +6,16 @@ function formatRecommendationSettingName(settingName = '') {
 
 // --- 뒤로가기 ---
 function goBack() {
-    const ref = document.referrer;
-    const isFromParent = ref && (ref.includes('index.html') || ref.includes('list.html'));
-    if (isFromParent) {
-        history.back();
-    } else {
-        const category = new URLSearchParams(location.search).get('category');
-        location.href = (category === 'character') ? 'list.html' : 'index.html';
-    }
+    try {
+        const previous = new URL(document.referrer);
+        if (previous.origin === location.origin && previous.href !== location.href) {
+            if (history.length > 1) history.back();
+            else location.href = previous.href;
+            return;
+        }
+    } catch { /* 직접 진입에는 이전 페이지가 없습니다. */ }
+    const category = new URLSearchParams(location.search).get('category');
+    location.href = (category === 'character') ? 'list.html' : 'index.html';
 }
 
 // --- 기능 로직 ---

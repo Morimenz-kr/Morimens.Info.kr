@@ -1203,6 +1203,10 @@
                 const button = event.target.closest('[data-usage-view]');
                 if (!button) return;
                 stageUsageView = button.dataset.usageView;
+                const url = new URL(location.href);
+                if (stageUsageView === 'parties') url.searchParams.set('view', 'parties');
+                else url.searchParams.delete('view');
+                history.replaceState(history.state, '', url);
                 section.querySelectorAll('[data-usage-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
                 updateStageUsageMeta(section, usage);
                 section.querySelector('[data-usage-body]').innerHTML = renderStageUsage(usage);
