@@ -11,18 +11,16 @@ function navigate(referrer, length = 2, category = 'character') {
     vm.runInNewContext(goBackSource + '\ngoBack();', context);
     return { wentBack, href: location.href };
 }
-test('융재 기록·클리어 검색·편성기에서 들어오면 실제 이전 기록으로 돌아간다', () => {
-    for (const path of ['dzone_info.html?view=parties#season-76-wave-2-alert-7', 'dzone_clears.html?wave=2&difficulty=7', 'party_builder.html', 'list.html']) {
-        assert.equal(navigate('https://example.test/' + path).wentBack, true, path);
+test('출발 페이지와 referrer 유무에 관계없이 브라우저 방문 이력으로 돌아간다', () => {
+    for (const referrer of ['', 'https://external.test/list.html', 'https://example.test/dzone_info.html?view=parties#season-76-wave-2-alert-7', 'https://example.test/dzone_clears.html', 'https://example.test/party_builder.html']) {
+        assert.equal(navigate(referrer, 2).wentBack, true, referrer);
     }
 });
-test('이력이 없는 경우에도 같은 사이트의 출발 주소를 보존한다', () => {
-    const target = 'https://example.test/dzone_info.html?view=parties#season-76-wave-2-alert-7';
-    assert.deepEqual(navigate(target, 1), { wentBack: false, href: target });
-});
-test('외부 진입과 직접 진입은 각성체 목록 또는 메인으로 이동한다', () => {
-    for (const referrer of ['', 'https://external.test/list.html', 'https://example.test.evil.test/index.html']) {
-        assert.deepEqual(navigate(referrer), { wentBack: false, href: 'list.html' });
+test('새 탭 직접 진입처럼 이력이 하나면 각성체 목록으로 이동한다', () => {
+    for (const referrer of ['', 'https://example.test/dzone_info.html', 'https://external.test/list.html']) {
+        assert.deepEqual(navigate(referrer, 1), { wentBack: false, href: 'list.html' });
     }
-    assert.equal(navigate('', 1, 'myeongryun').href, 'index.html');
+});
+test('각성체 외 페이지를 직접 열었으면 메인으로 이동한다', () => {
+    assert.deepEqual(navigate('', 1, 'myeongryun'), { wentBack: false, href: 'index.html' });
 });

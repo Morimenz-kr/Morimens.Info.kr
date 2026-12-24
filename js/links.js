@@ -6,14 +6,10 @@ function formatRecommendationSettingName(settingName = '') {
 
 // --- 뒤로가기 ---
 function goBack() {
-    try {
-        const previous = new URL(document.referrer);
-        if (previous.origin === location.origin && previous.href !== location.href) {
-            if (history.length > 1) history.back();
-            else location.href = previous.href;
-            return;
-        }
-    } catch { /* 직접 진입에는 이전 페이지가 없습니다. */ }
+    if (history.length > 1) {
+        history.back();
+        return;
+    }
     const category = new URLSearchParams(location.search).get('category');
     location.href = (category === 'character') ? 'list.html' : 'index.html';
 }
