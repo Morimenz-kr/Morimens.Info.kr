@@ -12,7 +12,7 @@
     padding: 32px 20px 88px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 0;
     margin: 0 auto;
@@ -248,19 +248,66 @@ header h1 {
 }
 
 /* --- 5. 푸터 --- */
-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
+main.landing-container {
+    padding-bottom: 0;
+}
+
+.site-footer {
+    position: static;
     background: #1a1a1a;
     width: 100%;
     text-align: center;
-    font-size: 0.8em;
+    font-size: 0.8rem;
+    line-height: 1.65;
     color: #888;
-    padding: 10px 20px;
-    margin: 0;
+    padding: 18px 20px 24px;
+    margin: 28px 0 0;
+    border-top: 1px solid #333;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 0.4rem;
+}
+
+.footer-links .patch-link,
+.footer-links .sponsor-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.footer-links .patch-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+}
+
+.footer-links .sponsor-link {
+    color: #aaa;
+}
+
+.footer-links :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.site-notice {
+    max-width: 70rem;
+    margin: 0.7rem auto 0;
+    color: #aaa;
+    font-size: 0.75rem;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.site-notice p + p {
+    margin-top: 0.2rem;
 }
 
 .patch-link {
