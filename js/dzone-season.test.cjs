@@ -12,7 +12,7 @@ test('현재 융재금구는 76기 데이터를 선택한다', () => {
         path: 'data/dzone_current.json',
         mapPath: 'data/dzone_maps.json'
     });
-    assert.equal(season.nextCheckDelay(), 60000);
+    assert.equal(season.nextCheckDelay, undefined);
 });
 
 test('보관된 융재금구와 현재 융재금구 데이터를 선택한다', () => {
@@ -93,6 +93,6 @@ test('페이지는 시즌 모듈을 먼저 불러오고 절전 복귀 시 재검
     const html = fs.readFileSync(path.join(__dirname, '..', 'dzone_info.html'), 'utf8');
     const source = fs.readFileSync(path.join(__dirname, 'dzone-info.js'), 'utf8');
     assert.ok(html.indexOf("loadJS('js/dzone-season.js')") < html.indexOf("loadJS('js/dzone-info.js')"));
-    assert.match(source, /addEventListener\('focus', refreshSeason\)/);
+    assert.match(source, /addEventListener\('focus', connect\)/);
     assert.match(source, /addEventListener\('visibilitychange'/);
 });

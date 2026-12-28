@@ -225,9 +225,8 @@
     let usageCharacterManifest = [];
     const stageUsageCache = new Map();
     let dzoneUsageOverviewCache = null;
-    const STAGE_USAGE_REFRESH_START = Date.parse('2026-09-01T21:00:00+09:00');
-    const STAGE_USAGE_REFRESH_INTERVAL = 30 * 1000;
-    let stageUsageTimer = null;
+    // Reuse recent user-initiated requests without scheduling background reads.
+    const USAGE_CACHE_MS = 30_000;
 
     const escapeHtml = value => String(value ?? '')
         .replaceAll('&', '&amp;')
@@ -1093,10 +1092,10 @@
             }
             throw new Error('unavailable');
         })().catch(error => {
-            dzoneUsageOverviewCache = null;
+            if (dzoneUsageOverviewCache?.request === request) dzoneUsageOverviewCache = null;
             throw error;
         });
-        dzoneUsageOverviewCache = { request, period: requestedPeriod, expiresAt: Date.now() + STAGE_USAGE_REFRESH_INTERVAL };
+        dzoneUsageOverviewCache = { request, period: requestedPeriod, expiresAt: Date.now() + USAGE_CACHE_MS };
         return request;
     }
 
@@ -1188,14 +1187,15 @@
                 });
                 return { ...usage, overview };
             }).catch(error => {
-                stageUsageCache.delete(stageId);
+                if (stageUsageCache.get(stageId)?.request === request) stageUsageCache.delete(stageId);
                 throw error;
             });
-            stageUsageCache.set(stageId, { request, expiresAt: Date.now() + STAGE_USAGE_REFRESH_INTERVAL });
+            stageUsageCache.set(stageId, { request, expiresAt: Date.now() + USAGE_CACHE_MS });
         }
         try {
             const usage = await request;
-            if (!section.isConnected || Number(section.dataset.stageUsage) !== stageId) return;
+            if (!section.isConnected || Number(section.dataset.stageUsage) !== stageId
+                || stageUsageCache.get(stageId)?.request !== request) return;
             section.dataset.usage = JSON.stringify(usage);
             updateStageUsageMeta(section, usage);
             section.querySelector('[data-usage-body]').innerHTML = renderStageUsage(usage);
@@ -1212,24 +1212,105 @@
                 section.querySelector('[data-usage-body]').innerHTML = renderStageUsage(usage);
             };
         } catch {
-            if (!section.isConnected) return;
+            if (!section.isConnected || section.dataset.usage || stageUsageCache.has(stageId)) return;
             section.querySelector('[data-usage-sample]').textContent = '조회 불가';
             section.querySelector('[data-usage-updated]').textContent = '';
             section.querySelector('[data-usage-body]').innerHTML = '<p class="stage-usage-message">현재 실전 통계 조회 서비스에 연결할 수 없습니다.</p>';
         }
     }
 
-    function scheduleStageUsageRefresh(now = Date.now()) {
-        clearTimeout(stageUsageTimer);
-        const delay = now < STAGE_USAGE_REFRESH_START
-            ? STAGE_USAGE_REFRESH_START - now
-            : STAGE_USAGE_REFRESH_INTERVAL - ((now - STAGE_USAGE_REFRESH_START) % STAGE_USAGE_REFRESH_INTERVAL);
-        stageUsageTimer = setTimeout(async () => {
-            const selected = data?.waves.find(wave => wave.wave === selectedWave);
-            const stageId = selected?.alerts.find(item => item.alert === selectedAlert)?.stageId;
-            if (stageId) await loadStageUsage(stageId, true);
-            if(!monsterPicker)scheduleStageUsageRefresh();
-        }, Math.min(delay, 2 ** 31 - 1));
+    function watchUsagePublications() {
+        if (!window.WebSocket || typeof CONFIG === 'undefined' || !CONFIG.DZONE_USAGE_ENDPOINT_URL) return;
+        const endpoint = new URL('/api/dzone/usage/events', CONFIG.DZONE_USAGE_ENDPOINT_URL);
+        endpoint.protocol = endpoint.protocol === 'https:' ? 'wss:' : 'ws:';
+        let socket, reconnectTimer, retryTimer, pending;
+        let failures = 0, retries = 0, applied = 0, paused = false, updating = false;
+
+        async function applyPublication() {
+            if (!pending || updating || paused || pending.fetchedAt <= applied) return;
+            const notice = pending;
+            updating = true;
+            try {
+                if (refreshingSeason || checkingSeason) return;
+                if (notice.period > window.DzoneSeason.CURRENT_SEASON) await refreshSeason();
+                if (notice.period > window.DzoneSeason.CURRENT_SEASON) return;
+                // A reader browsing an archive keeps their selected season.
+                if (data.period !== notice.period) {
+                    if (!refreshingSeason) applied = notice.fetchedAt;
+                    return;
+                }
+                const overview = await dzoneUsageOverviewCache?.request.catch(() => null);
+                if (pending !== notice || paused || refreshingSeason || data.period !== notice.period) return;
+                if (overview?.fetchedAt >= notice.fetchedAt) {
+                    applied = notice.fetchedAt;
+                    return;
+                }
+                const wave = data.waves.find(item => item.wave === selectedWave);
+                const stageId = wave?.alerts.find(item => item.alert === selectedAlert)?.stageId;
+                if (!stageId) return;
+                stageUsageCache.clear();
+                dzoneUsageOverviewCache = null;
+                await loadStageUsage(stageId, true);
+                const latest = await dzoneUsageOverviewCache?.request.catch(() => null);
+                if (latest?.fetchedAt >= notice.fetchedAt) applied = notice.fetchedAt;
+            } catch (error) {
+                console.warn('통계 게시본 확인 실패', error);
+            } finally {
+                updating = false;
+                clearTimeout(retryTimer);
+                if (pending !== notice) void applyPublication();
+                else if (!paused && applied < notice.fetchedAt && retries < 3) {
+                    // Bounded retries only for a confirmed publication still propagating.
+                    retryTimer = setTimeout(applyPublication, [5000, 35000, 65000][retries++]);
+                }
+            }
+        }
+
+        function reconnect() {
+            clearTimeout(reconnectTimer);
+            if (paused || navigator.onLine === false) return;
+            const delay = Math.min(120000, 1000 * 2 ** Math.min(failures++, 7));
+            reconnectTimer = setTimeout(connect, delay + Math.random() * 1000);
+        }
+        function connect() {
+            if (paused || navigator.onLine === false || socket?.readyState <= 1) return;
+            clearTimeout(reconnectTimer);
+            let connection;
+            try { connection = new WebSocket(endpoint.href); } catch { reconnect(); return; }
+            socket = connection;
+            connection.onopen = () => { failures = 0; };
+            connection.onmessage = event => {
+                if (socket !== connection) return;
+                let notice;
+                try { notice = JSON.parse(event.data); } catch { return; }
+                if (!Number.isSafeInteger(notice?.period) || !Number.isSafeInteger(notice.fetchedAt)
+                    || notice.fetchedAt <= applied || notice.fetchedAt < (pending?.fetchedAt || 0)) return;
+                if (notice.fetchedAt !== pending?.fetchedAt) {
+                    pending = notice;
+                    retries = 0;
+                }
+                void applyPublication();
+            };
+            connection.onclose = () => {
+                if (socket !== connection) return;
+                socket = null;
+                reconnect();
+            };
+        }
+        function disconnect() {
+            clearTimeout(reconnectTimer);
+            clearTimeout(retryTimer);
+            const old = socket;
+            socket = null;
+            old?.close();
+        }
+        window.addEventListener('pagehide', () => { paused = true; disconnect(); });
+        window.addEventListener('pageshow', () => { paused = false; connect(); });
+        window.addEventListener('offline', disconnect);
+        window.addEventListener('online', connect);
+        window.addEventListener('focus', connect);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) connect(); });
+        connect();
     }
 
     function zoneLabel(wave) {
@@ -1418,7 +1499,6 @@
         };
     }
 
-    let seasonTimer = null;
     let refreshingSeason = false;
 
     function updateSeasonCopy() {
@@ -1432,12 +1512,6 @@
             ? '현재 진행 중인 융재금구의 전투 구성과 몬스터 행동을 확인할 수 있습니다.'
             : `${data.period}기 융재금구의 전투 구성과 몬스터 행동을 확인할 수 있습니다.`;
         document.getElementById('mechanic-nav-label').textContent = isCurrent ? '이번 융재 기믹' : `${data.period}기 융재 기믹`;
-    }
-
-    function scheduleSeasonRefresh() {
-        clearTimeout(seasonTimer);
-        const delay = window.DzoneSeason.nextCheckDelay();
-        if (delay !== null) seasonTimer = setTimeout(refreshSeason, delay);
     }
 
     let checkingSeason = false;
@@ -1455,7 +1529,6 @@
             }
         } finally {
             checkingSeason = false;
-            scheduleSeasonRefresh();
         }
     }
 
@@ -1485,7 +1558,6 @@
             updateSeasonCopy();
             buildControls();
             render();
-            scheduleSeasonRefresh();
         } catch (error) {
             console.error('융재금구 시즌 전환 실패:', error);
             content.innerHTML = `<div class="dzone-error">${selected.period}기 융재 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</div>`;
@@ -1561,13 +1633,7 @@
             }));
             window.addEventListener('scroll', updateBackToTop, { passive: true });
             updateBackToTop();
-            if(!monsterPicker)scheduleStageUsageRefresh();
-            window.addEventListener('focus', refreshSeason);
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden) refreshSeason();
-            });
-            // Shared resources may have finished loading across the cutoff.
-            await refreshSeason();
+            if (!monsterPicker) watchUsagePublications();
         } catch (error) {
             console.error('융재금구 데이터 로드 실패:', error);
             document.getElementById('dzone-content').innerHTML = '<div class="dzone-error">융재금구 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</div>';

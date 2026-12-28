@@ -1170,8 +1170,8 @@ test('선택한 스테이지의 공개 기록을 채용률과 편성 조합으�
     assert.match(source, /updated\.dateTime = new Date\(metadata\.fetchedAt \* 1000\)\.toISOString\(\)/);
     assert.match(source, /<progress max="1"/);
     assert.match(source, /stageUsageCache = new Map\(\)/);
-    assert.match(source, /STAGE_USAGE_REFRESH_START = Date\.parse\('2026-09-01T21:00:00\+09:00'\)/);
-    assert.match(source, /STAGE_USAGE_REFRESH_INTERVAL = 30 \* 1000/);
+    assert.doesNotMatch(source, /scheduleStageUsageRefresh|stageUsageTimer|STAGE_USAGE_REFRESH_INTERVAL/);
+    assert.match(source, /watchUsagePublications/);
     assert.match(source, /CONFIG\.DZONE_USAGE_ENDPOINT_URL/);
     assert.match(source, /response\.status === 404/);
     assert.match(source, /아직 전송된 실전 통계가 없습니다\./);
@@ -1359,7 +1359,7 @@ test('운영 API에서 기존 범위와 1~7급 35개 집계를 읽고 누락·�
     const context = vm.createContext({
         data: seasonFor(stages),
         window: { location: { hostname: 'morimens.info' } },
-        dzoneUsageOverviewCache: null, STAGE_USAGE_REFRESH_INTERVAL: 30000,
+        dzoneUsageOverviewCache: null, USAGE_CACHE_MS: 30000,
         fetch: async (url, options) => {
             urls.push(url);
             cacheModes.push(options.cache);
@@ -1404,7 +1404,7 @@ test('스테이지 API가 아직 없으면 같은 시즌 전체 집계의 채용
         querySelector: () => body, querySelectorAll: () => [] };
     const context = vm.createContext({
         document: { querySelector: () => section },
-        stageUsageCache: new Map(), STAGE_USAGE_REFRESH_INTERVAL: 30000,
+        stageUsageCache: new Map(), USAGE_CACHE_MS: 30000,
         fetch: async () => ({ status: 404 }),
         loadDzoneUsageOverview: async () => ({ period: 73, since: 100, fetchedAt: 200,
             stages: [{ stageTid: 123, recordCount: 4, usageRecordCount: 4,
@@ -1412,7 +1412,7 @@ test('스테이지 API가 아직 없으면 같은 시즌 전체 집계의 채용
         updateStageUsageMeta: () => {}, renderStageUsage: () => 'rendered'
     });
     vm.runInContext(source.slice(source.indexOf('    async function loadStageUsage('),
-        source.indexOf('    function scheduleStageUsageRefresh(')), context);
+        source.indexOf('    function watchUsagePublications(')), context);
     await context.loadStageUsage(123);
     const usage = JSON.parse(section.dataset.usage);
     assert.equal(usage.recordCount, 4);
@@ -1445,4 +1445,43 @@ test('몬스터 이름의 특수 문자 코드는 난이도와 같은 아틀라�
     assert.equal(context.renderGameName('일반 이름 @12 @8'), '일반 이름 @12 @8');
     assert.doesNotMatch(context.renderGameName('<script>@2</script>'), /<script>/);
     assert.match(context.renderGameName('@2'), /role="img" aria-label="특수 문양"/);
+});
+
+test('게시 버전이 바뀔 때만 선택한 스테이지를 갱신하고 재연결과 중복 알림은 무시한다', async () => {
+    const sockets = [], calls = [], timers = [], listeners = {};
+    class Socket {
+        constructor(url) { this.url = url; this.readyState = 1; sockets.push(this); }
+        sendNotice(fetchedAt) { this.onmessage({ data: JSON.stringify({ period: 76, fetchedAt }) }); }
+        close() { this.readyState = 3; this.onclose(); }
+    }
+    const context = vm.createContext({
+        WebSocket: Socket, URL, navigator: { onLine: true }, CONFIG: { DZONE_USAGE_ENDPOINT_URL: 'https://worker.test' },
+        window: { WebSocket: Socket, DzoneSeason: { CURRENT_SEASON: 76 }, addEventListener: (name, fn) => { listeners[name] = fn; } },
+        document: { addEventListener() {} }, setTimeout: fn => timers.push(fn), clearTimeout() {},
+        refreshingSeason: false, checkingSeason: false, selectedWave: 2, selectedAlert: 5,
+        data: { period: 76, waves: [{ wave: 2, alerts: [{ alert: 5, stageId: 88 }] }] },
+        stageUsageCache: new Map(), dzoneUsageOverviewCache: { request: Promise.resolve({ fetchedAt: 100 }) },
+        loadStageUsage: async (id, force) => {
+            calls.push([id, force]);
+            context.dzoneUsageOverviewCache = { request: Promise.resolve({ fetchedAt: 200 }) };
+        }
+    });
+    vm.runInContext(source.slice(source.indexOf('    function watchUsagePublications('),
+        source.indexOf('    function zoneLabel(')), context);
+    context.watchUsagePublications();
+    const flush = () => new Promise(resolve => setImmediate(resolve));
+    assert.equal(sockets[0].url, 'wss://worker.test/api/dzone/usage/events');
+    sockets[0].sendNotice(100);
+    await flush();
+    assert.deepEqual(calls, []);
+    assert.equal(timers.length, 0);
+    sockets[0].sendNotice(200);
+    sockets[0].sendNotice(200);
+    await flush();
+    sockets[0].sendNotice(150);
+    listeners.pagehide(); listeners.pageshow();
+    sockets[1].sendNotice(200);
+    await flush();
+    assert.deepEqual(calls, [[88, true]]);
+    assert.equal(timers.length, 0);
 });

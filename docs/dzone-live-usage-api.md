@@ -1,6 +1,6 @@
 # 융재금구 실전 편성 통계 연결
 
-기존 `dzone_info.html` UI는 변경하지 않는다. 비공개 추출기는 정제·집계한 결과만 Cloudflare Worker로 보내고, 공개 사이트는 Worker의 조회 API를 30초마다 확인한다.
+기존 `dzone_info.html` UI는 변경하지 않는다. 비공개 추출기는 정제·집계한 결과만 Cloudflare Worker로 보내고, 공개 사이트는 최초 접속과 스테이지 변경 시 조회하고 새 게시 알림을 받으면 현재 선택한 통계를 갱신한다.
 
 ## 로컬 전용으로 바로 쓰기
 
@@ -59,7 +59,7 @@ node tools/publish-dzone-usage.mjs --dry-run
 node tools/publish-dzone-usage.mjs
 ```
 
-전송에는 실행 환경의 `DZONE_INGEST_TOKEN`이 필요하다. GitHub Actions secret은 로컬 추출기에 자동 전달되지 않는다. 이 도구는 공개 집계 필드만 선별하고, 편성·채용률 표본과 제한 클리어 표본을 각각 보존한다. 스테이지별 전송이 모두 성공했을 때만 전체 제한 집계를 마지막에 전송한다. 브라우저 전달은 현재 30초 폴링이며 SSE/WebSocket 이벤트 연결은 구현되어 있지 않다.
+전송에는 실행 환경의 `DZONE_INGEST_TOKEN`이 필요하다. GitHub Actions secret은 로컬 추출기에 자동 전달되지 않는다. 이 도구는 공개 집계 필드만 선별하고, 편성·채용률 표본과 제한 클리어 표본을 각각 보존한다. 스테이지별 전송이 모두 성공했을 때만 전체 제한 집계를 마지막에 전송한다. 전체 요약을 저장한 뒤 게시 버전을 WebSocket으로 전달한다.
 
 ```http
 POST https://carriepigeon.khj613401.workers.dev/api/dzone/stage/82810/usage
@@ -163,7 +163,11 @@ Worker는 선택한 10개, 20개 또는 35개 조합의 누락·중복, 중복 `
 - 로컬 JSON은 임시 파일에 완성본을 쓴 뒤 이름을 바꿔, 브라우저가 작성 중인 파일을 읽지 않게 한다.
 - 누락·삭제·순위 재작성에 대비해 하루 한 번 또는 시즌 종료 시 전체 재집계 결과와 대조한다.
 
-GitHub Pages의 HTML 파일을 매번 수정할 필요는 없다. 비공개 추출기가 집계 JSON을 Worker에 저장하면 정적 사이트의 JavaScript가 공개 GET API를 30초마다 다시 읽어 최신 결과를 표시한다. 진짜 서버 푸시가 필요하면 별도의 SSE/WebSocket 연결이 필요하지만, 추출 자체가 주기적으로 실행되는 구조에서는 30초 폴링이 더 단순하고 결과 지연도 추출 주기보다 작다.
+## 게시 완료 알림
+
+- 3시간 수집기가 KV를 게시하고 운영 요약과 대조한 뒤 `data/dzone_usage_current.json`을 main에 반영한다. 이 파일이 바뀌면 `dzone-notify.yml`이 기수, 수집 시각, 건수를 인증된 POST로 전달한다. Worker는 KV와 대조한 후에만 알린다. 수동 복구는 main의 같은 워크플로를 다시 실행한다.
+- `/api/dzone/usage/events`에 연결된 브라우저는 새 게시 버전이 오면 선택한 스테이지와 요약을 조회한다. Durable Object는 마지막 버전을 저장해 재접속 시 전달한다. 기존 버전과 과거 알림은 무시한다.
+- 연결이 끊기면 간격을 늘려 다시 연결한다. 새 게시 알림을 받았는데 버전이 따라오지 않으면 최대 세 번 재시도한다. 연결 대기 중 정기 통계 조회는 없다. 과거 기수를 직접 선택한 사용자는 새 기수가 게시돼도 해당 화면을 유지한다.
 
 ## 배포 후 확인
 
@@ -175,7 +179,7 @@ https://carriepigeon.khj613401.workers.dev/api/dzone/usage
 https://morimenz-kr.github.io/Morimens.Info.kr/dzone_info.html
 ```
 
-첫 URL은 `data.stageTid`, `data.recordCount`, `data.awakeners`, `data.parties`, `fetchedAt`을 반환해야 한다. 브라우저는 30초마다 확인하며, 아래 엣지 캐시가 추가로 최대 30초 유지될 수 있다. KV 자체의 전파 지연은 별도이므로 게시 직후 모든 지역에서 바로 새 집계가 보인다고 보장하지 않는다.
+첫 URL은 `data.stageTid`, `data.recordCount`, `data.awakeners`, `data.parties`, `fetchedAt`을 반환해야 한다. 게시 알림을 받더라도 엣지 캐시가 최대 30초 유지될 수 있다. KV 자체의 전파 지연은 별도이므로 게시 직후 모든 지역에서 바로 새 집계가 보인다고 보장하지 않는다.
 
 ## 공개 통계 조회 캐시
 
@@ -210,7 +214,7 @@ Cache API의 TTL과 지역별 저장 특성은 [Cloudflare 공식 문서](https:
 3시간마다 35개 스테이지를 검증한 뒤 게시한다. Worker를 먼저 배포하고
 `OPTIONS /api/dzone/usage`의 204 응답에서 `X-Dzone-Storage: wave-v1`을 확인한다.
 게시기는 확인에 실패하면 기존 35개 상세와 요약을 직접 저장한다.
-등록된 10분 크론, 30초 캐시와 브라우저 갱신 주기는 유지한다.
+등록된 10분 크론과 30초 엣지 캐시는 유지한다.
 
 - `dzone:usage:` 목록의 메타데이터로 기존 값과 비교한다. 갱신 시각도 비교에 포함한다.
 - 기수·웨이브·스테이지 구성별로 상세 7개를 묶어 저장한 다음 스테이지 참조를 연결하고 마지막에 요약을 쓴다.

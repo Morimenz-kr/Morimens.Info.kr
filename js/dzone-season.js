@@ -223,7 +223,6 @@
       availableSeasons,
       selectSeason,
       discover,
-      nextCheckDelay: () => 60000,
       load,
       loadCurrent: (fetcher, now) => load(current, fetcher, now),
       create: createSeasonApi,
