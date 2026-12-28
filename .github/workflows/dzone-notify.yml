@@ -1,0 +1,31 @@
+name: Notify D-Zone publication
+
+on:
+  push:
+    branches: [main]
+    paths: [data/dzone_usage_current.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: data/dzone_usage_current.json
+          sparse-checkout-cone-mode: false
+      - name: Announce the verified KV snapshot
+        env:
+          DZONE_INGEST_TOKEN: ${{ secrets.DZONE_INGEST_TOKEN }}
+        run: |
+          test -n "$DZONE_INGEST_TOKEN"
+          jq -ce '{period:.data.period, recordCount:.data.recordCount, fetchedAt}' data/dzone_usage_current.json > notice.json
+          curl --fail-with-body --silent --show-error --retry 6 --retry-delay 20 --max-time 20 \
+            -H "Authorization: Bearer $DZONE_INGEST_TOKEN" -H 'Content-Type: application/json' \
+            --data-binary @notice.json https://carriepigeon.khj613401.workers.dev/api/dzone/usage/events

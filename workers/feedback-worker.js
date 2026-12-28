@@ -59,6 +59,70 @@ const ARCA_FETCH_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWe
 
 const ARCA_CLAIM_LEASE_MS = 2 * 60 * 1000;
 
+// Only the Worker can publish. A reconnect receives the latest committed
+// version, not the intermediate snapshots missed while the tab was asleep.
+export class DzonePublicationObject {
+    constructor(ctx) {
+        this.ctx = ctx;
+    }
+
+    async fetch(request) {
+        if (request.method === 'POST') {
+            const version = await request.json();
+            const latest = await this.ctx.storage.get('latest');
+            if (latest && version.fetchedAt <= latest.fetchedAt) {
+                return Response.json({ published: false, latest });
+            }
+            await this.ctx.storage.put('latest', version);
+            const message = JSON.stringify(version);
+            for (const socket of this.ctx.getWebSockets()) {
+                try { socket.send(message); } catch { /* closed during broadcast */ }
+            }
+            return Response.json({ published: true, latest: version });
+        }
+        const [client, server] = Object.values(new WebSocketPair());
+        this.ctx.acceptWebSocket(server);
+        const latest = await this.ctx.storage.get('latest');
+        if (latest) server.send(JSON.stringify(latest));
+        return new Response(null, { status: 101, webSocket: client });
+    }
+
+    webSocketMessage(socket) { socket.close(1008, 'Read only'); }
+    webSocketClose(socket, code) {
+        if (code !== 1006) socket.close(1000);
+    }
+}
+
+async function publishDzoneVersion(env, payload) {
+    const { period, recordCount } = payload.data;
+    const version = { period, recordCount, fetchedAt: payload.fetchedAt };
+    return env.DZONE_EVENTS.getByName('live').fetch('https://events.internal/latest', {
+        method: 'POST', body: JSON.stringify(version)
+    });
+}
+
+async function handleDzoneEvents(request, env) {
+    if (request.method === 'GET') {
+        if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
+            return new Response('WebSocket required', { status: 426 });
+        }
+        return env.DZONE_EVENTS.getByName('live').fetch(request);
+    }
+    if (request.method !== 'POST') return new Response(null, { status: 405 });
+    if (!isAuthorizedDzoneIngest(request, env)) return new Response(null, { status: 401 });
+    const notice = await request.json().catch(() => null);
+    if (!Number.isSafeInteger(notice?.fetchedAt) || !Number.isSafeInteger(notice?.period)) {
+        return new Response('Invalid version', { status: 400 });
+    }
+    const payload = await env.RESOURCE_LINK_STATE.get(DZONE_USAGE_OVERVIEW_KEY, 'json');
+    if (payload?.fetchedAt > notice.fetchedAt) return Response.json({ published: false, superseded: true });
+    if (payload?.fetchedAt !== notice.fetchedAt || payload.data?.period !== notice.period
+        || payload.data.recordCount !== notice.recordCount) {
+        return new Response('Snapshot not visible yet', { status: 503 });
+    }
+    return publishDzoneVersion(env, payload);
+}
+
 export class ArcaDedupObject {
     constructor(state) {
         this.state = state;
@@ -227,6 +291,7 @@ export default {
             const url = new URL(request.url);
             const origin = request.headers.get('Origin') || '';
             const corsHeaders = getCorsHeaders(origin, env);
+            if (url.pathname === '/api/dzone/usage/events') return await handleDzoneEvents(request, env);
             if (url.pathname === '/api/dzone/clears') {
                 const { handleClearIndex } = await import('./character-usage.mjs');
                 return await handleClearIndex(request, env);
@@ -4507,6 +4572,9 @@ async function handlePutDzoneUsageOverview(request, env, corsHeaders) {
         const payload = normalizeDzoneUsageOverview(body);
         await env.RESOURCE_LINK_STATE.put(DZONE_USAGE_OVERVIEW_KEY, JSON.stringify(payload));
         await invalidateDzoneUsageCache(request);
+        if (env.DZONE_EVENTS) {
+            await publishDzoneVersion(env, payload).catch(error => console.error('Usage notification failed', error));
+        }
         return jsonResponse({ ok: true, period: payload.data.period, recordCount: payload.data.recordCount, fetchedAt: payload.fetchedAt }, 200, corsHeaders);
     } catch (error) {
         return jsonResponse({ error: error.message || 'Invalid usage overview' }, 400, corsHeaders);

@@ -7,6 +7,7 @@ function loadWorkerInternals() {
     const workerPath = path.join(__dirname, 'feedback-worker.js');
     const source = fs
         .readFileSync(workerPath, 'utf8')
+        .replace('export class DzonePublicationObject', 'class DzonePublicationObject')
         .replace('export class ArcaDedupObject', 'class ArcaDedupObject')
         .replace('export class ResourceProposalObject', 'class ResourceProposalObject')
         .replace('export default {', 'const worker = {');
@@ -2996,4 +2997,32 @@ test('웨이브 게시 전파 중 초기값, 만료 후 최신값과 단건 수�
     }), env, {});
     assert.equal(post.status, 200);
     assert.equal((await read()).data.recordCount, 20);
+});
+
+test('게시 알림은 인증 후 KV와 일치하는 새 버전만 한 번 전달한다', async () => {
+    const { DzonePublicationObject } = await import('./feedback-worker.js');
+    const storage = new Map(), sent = [];
+    storage.put = storage.set;
+    const hub = new DzonePublicationObject({ storage, getWebSockets: () => [
+        { send() { throw new Error('closed'); } }, { send: text => sent.push(JSON.parse(text)) }
+    ] });
+    const version = { period: 76, recordCount: 123, fetchedAt: 1700000000 };
+    const env = { DZONE_INGEST_TOKEN: 'test', RESOURCE_LINK_STATE: createJsonKv({}),
+        DZONE_EVENTS: { getByName: () => ({ fetch: (url, options) => hub.fetch(new Request(url, options)) }) } };
+    const url = 'https://worker.test/api/dzone/usage/events';
+    const post = (body, token = 'test') => worker.fetch(new Request(url, { method: 'POST',
+        headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify(body) }), env, {});
+    assert.equal((await worker.fetch(new Request(url), env, {})).status, 426);
+    assert.equal((await post(version, 'invalid')).status, 401);
+    assert.equal((await post(version)).status, 503);
+    await env.RESOURCE_LINK_STATE.put('dzone:usage:overview', JSON.stringify({
+        data: { period: 76, recordCount: 123 }, fetchedAt: version.fetchedAt
+    }));
+    assert.equal((await post({ ...version, recordCount: 0 })).status, 503);
+    assert.deepEqual(sent, []);
+    assert.equal((await (await post(version)).json()).published, true);
+    assert.equal((await (await post(version)).json()).published, false);
+    assert.equal((await (await post({ ...version, fetchedAt: 1 })).json()).superseded, true);
+    assert.deepEqual(sent, [version]);
+    assert.deepEqual(storage.get('latest'), version);
 });
