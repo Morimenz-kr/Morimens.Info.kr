@@ -54,7 +54,10 @@ export async function handleCharacterUsage(request, env, characterId) {
                 } finally { await reader.cancel(); }
             }
             if (!Number.isSafeInteger(collectedAt)) return reply({ error: 'Snapshot date unavailable' }, 503);
-            return reply({ data: { collectedAt }, snapshotHash: stored.metadata?.snapshotHash, periods: index?.periods || [Number(selected)] });
+            const response = reply({ data: { collectedAt }, snapshotHash: stored.metadata?.snapshotHash, periods: index?.periods || [Number(selected)] });
+            // An explicit period can resolve a snapshot even when its index is missing.
+            response.headers.set('X-Usage-Index', Array.isArray(index?.periods) ? 'present' : 'missing');
+            return response;
         }
         const reader = encoded.getReader(), encoder = new TextEncoder();
         let started = false;
@@ -87,7 +90,9 @@ export async function handleCharacterUsage(request, env, characterId) {
         await store.put(key, JSON.stringify(compactUsage(data)));
         const index = await store.get(`${root}:index`, 'json');
         const periods = [...new Set([...(index?.periods || []), data.period])].sort((a, b) => b - a);
-        await store.put(`${root}:index`, JSON.stringify({ periods }));
+        if (JSON.stringify(index?.periods) !== JSON.stringify(periods)) {
+            await store.put(`${root}:index`, JSON.stringify({ periods }));
+        }
         return reply({ ok: true, period: data.period, rows: data.rows.length });
     } catch (e) { return reply({ error: e.message }, e.status || 400); }
 }

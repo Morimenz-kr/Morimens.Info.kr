@@ -85,7 +85,7 @@ export async function preparePublication(directory, { period, records, catalog, 
 }
 
 export async function publishPublication(plan, { request = fetch, upload, wait = sleep, attempts = 19 } = {}) {
-    const indexes = []; let unchanged = true;
+    const indexes = []; let unchanged = true, characters = 0;
     for (const item of plan.expected) {
         const url = endpoint + item.url + (item.characterId ? `?period=${plan.period}&metadata=1` : '');
         const r = await request(url, { signal: AbortSignal.timeout(60000) });
@@ -95,6 +95,11 @@ export async function publishPublication(plan, { request = fetch, upload, wait =
         unchanged &&= r.status === 200 && (previous.snapshotHash || digest(JSON.stringify(item.characterId ? previous.data : previous))) === item.hash;
         if (item.characterId) {
             const periods = [...new Set([...(previous.periods || []), plan.period])].sort((a, b) => b - a);
+            characters++;
+            // Older Workers can synthesize periods from the requested snapshot.
+            // Only skip a write if the actual index was confirmed by the Worker.
+            if (r.status === 200 && r.headers.get('X-Usage-Index') === 'present'
+                && JSON.stringify(previous.periods) === JSON.stringify(periods)) continue;
             indexes.push({ key: `dzone:character-usage:v1:${item.characterId}:index`, value: JSON.stringify({ periods }) });
         }
     }
@@ -102,7 +107,7 @@ export async function publishPublication(plan, { request = fetch, upload, wait =
     // Do not point default reads at a new season until every data batch has succeeded.
     const indexFile = path.join(plan.output, 'indexes.json');
     await fs.writeFile(indexFile, JSON.stringify(indexes));
-    await upload(indexFile);
+    if (indexes.length) await upload(indexFile);
     for (const item of plan.expected) {
         let verified = false;
         for (let attempt = 0; attempt < attempts; attempt++) {
@@ -123,7 +128,7 @@ export async function publishPublication(plan, { request = fetch, upload, wait =
         }
         assert.ok(verified);
     }
-    const report = { period: plan.period, records: plan.records, characters: indexes.length, verifiedAt: new Date().toISOString(), unchanged };
+    const report = { period: plan.period, records: plan.records, characters, indexWrites: indexes.length, verifiedAt: new Date().toISOString(), unchanged };
     await fs.writeFile(path.join(plan.output, 'verified.json'), JSON.stringify(report, null, 2));
     return report;
 }

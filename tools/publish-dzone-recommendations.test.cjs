@@ -51,7 +51,9 @@ function receiver({ failUpload = false, newer = false, staleReads = 0 } = {}) {
             const key = id ? `dzone:character-usage:v1:${id}:${period || periods[0]}` : `dzone:clear-index:v1:${period}`;
             const data = values.get(key);
             if (!data || (!period && reads++ < staleReads)) return Response.json({ periods }, { status: 404 });
-            return Response.json(id ? { data: JSON.parse(data), periods } : JSON.parse(data));
+            return Response.json(id ? { data: JSON.parse(data), periods } : JSON.parse(data), {
+                headers: { 'X-Usage-Index': 'present' }
+            });
         }
     };
 }
@@ -66,8 +68,11 @@ test('future season publication validates all characters, strips private fields,
     assert.ok([...remote.values.values()].every(value => !value.includes('secret')));
     assert.deepEqual(JSON.parse(remote.values.get('dzone:character-usage:v1:xu:index')).periods, [75, 73]);
     remote.uploaded.length = 0;
-    assert.equal((await publishPublication(plan, remote)).unchanged, true);
-    assert.deepEqual(remote.uploaded, ['indexes.json']);
+    const repeat = await publishPublication(plan, remote);
+    assert.equal(repeat.unchanged, true);
+    assert.equal(repeat.characters, 4);
+    assert.equal(repeat.indexWrites, 0);
+    assert.deepEqual(remote.uploaded, []);
 });
 
 test('missing character or inconsistent counts stop before publication', async t => {
@@ -147,4 +152,31 @@ test('empty future season retains existing recommendations without reading archi
         '--audit', path.join(dir, 'audit.json')], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /retaining previous recommendations/);
+});
+
+test('changed snapshots reuse confirmed indexes and repair only absent or noncanonical entries', async t => {
+    const { plan } = await fixture(t);
+    const { publishPublication } = await import('./publish-dzone-recommendations.mjs');
+    const remote = receiver();
+    await publishPublication(plan, remote);
+    remote.uploaded.length = 0;
+    remote.values.set('dzone:character-usage:v1:xu:75', JSON.stringify({ collectedAt: 1699999999 }));
+    const refreshed = await publishPublication(plan, remote);
+    assert.equal(refreshed.unchanged, false);
+    assert.equal(refreshed.indexWrites, 0);
+    assert.ok(remote.uploaded.length > 0);
+    assert.ok(!remote.uploaded.includes('indexes.json'));
+    remote.values.set('dzone:character-usage:v1:lily:index', JSON.stringify({ periods: [73, 75, 75] }));
+    const request = async url => {
+        const response = await remote.request(url);
+        if (url.includes('metadata=1') && url.includes('/xu/')) response.headers.set('X-Usage-Index', 'missing');
+        if (url.includes('metadata=1') && url.includes('/lotan/')) response.headers.delete('X-Usage-Index');
+        return response;
+    };
+    const report = await publishPublication(plan, { ...remote, request });
+    assert.equal(report.indexWrites, 3);
+    assert.equal(report.characters, 4);
+    const writes = JSON.parse(await fs.readFile(path.join(plan.output, 'indexes.json')));
+    assert.deepEqual(writes.map(row => row.key.split(':')[3]), ['xu', 'lotan', 'lily']);
+    assert.ok(writes.every(row => row.value === '{"periods":[75,73]}'));
 });

@@ -133,3 +133,24 @@ test('gzip opt-in passes the exact stored bytes and exposes the hash and season 
     await store.put(key, encoded);
     assert.deepEqual((await (await read()).json()).data, fixture());
 });
+
+test('metadata distinguishes a missing index and repeated POST skips equal index writes', async () => {
+    const { handleCharacterUsage } = await import('./character-usage.mjs');
+    const store = storage(), put = store.put;
+    const env = { RESOURCE_LINK_STATE: store, DZONE_INGEST_TOKEN: 'test-token' };
+    const url = 'https://test/api/dzone/character/xu/usage';
+    const probe = () => handleCharacterUsage(new Request(url + '?period=71&metadata=1'), env, 'xu');
+    await put('dzone:character-usage:v1:xu:71', JSON.stringify(fixture()));
+    assert.equal((await probe()).headers.get('X-Usage-Index'), 'missing');
+    let indexes = 0;
+    store.put = async (key, value) => { if (key.endsWith(':index')) indexes++; await put(key, value); };
+    for (const period of [71, 71, 72, 71]) {
+        const response = await handleCharacterUsage(new Request(url, { method: 'POST',
+            headers: { Authorization: 'Bearer test-token' }, body: JSON.stringify({ ...fixture(), period }) }), env, 'xu');
+        assert.equal(response.status, 200);
+    }
+    assert.equal(indexes, 2);
+    const meta = await probe();
+    assert.equal(meta.headers.get('X-Usage-Index'), 'present');
+    assert.deepEqual((await meta.json()).periods, [72, 71]);
+});
