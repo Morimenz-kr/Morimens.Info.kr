@@ -241,7 +241,7 @@ export default {
             if (url.pathname === '/api/dzone/usage') {
                 const dzoneCorsHeaders = getPublicDzoneCorsHeaders();
                 if (request.method === 'OPTIONS') {
-                    return new Response(null, { status: 204, headers: dzoneCorsHeaders });
+                    return new Response(null, { status: 204, headers: { ...dzoneCorsHeaders, 'X-Dzone-Storage': 'wave-v1' } });
                 }
                 if (request.method === 'GET') {
                     if (url.searchParams.get('period') === '70') {
@@ -755,17 +755,18 @@ async function handleArcaMonitor(env) {
         failed: 0
     };
 
+    const pendingIds = new Set();
     const delivery = await processPendingArcaPosts(
         env,
         seenIds,
         maxProposals,
-        registeredLinkIdentities
+        registeredLinkIdentities,
+        pendingIds
     );
     result.proposed = delivery.proposed;
     result.failed += delivery.failed;
     result.skippedRegistered = delivery.skippedRegistered;
 
-    const pendingIds = await getPendingArcaPostIds(env);
     for (const listUrl of listUrls) {
         try {
             const discovery = await scanArcaFeedPage(
@@ -973,7 +974,8 @@ async function processPendingArcaPosts(
     env,
     seenIds,
     maxProposals,
-    registeredLinkIdentities = new Set()
+    registeredLinkIdentities = new Set(),
+    pendingIds = null
 ) {
     if (!env.ARCA_DEDUPE) {
         throw new Error('ARCA_DEDUPE binding is required before sending monitored posts');
@@ -985,6 +987,11 @@ async function processPendingArcaPosts(
         prefix: ARCA_PENDING_KEY_PREFIX,
         limit: 1000
     });
+    // Reuse a complete listing for discovery. For paginated queues, rescan
+    // after delivery as before so deletions cannot invalidate a cursor.
+    if (pendingIds && page.list_complete) {
+        for (const key of page.keys) pendingIds.add(key.name.slice(ARCA_PENDING_KEY_PREFIX.length));
+    }
     const keys = [...page.keys].sort((left, right) => compareArcaPostIds(
         left.name.slice(ARCA_PENDING_KEY_PREFIX.length),
         right.name.slice(ARCA_PENDING_KEY_PREFIX.length)
@@ -994,20 +1001,24 @@ async function processPendingArcaPosts(
     for (const key of keys) {
         if (result.proposed >= maxProposals) break;
         const postId = key.name.slice(ARCA_PENDING_KEY_PREFIX.length);
-        if (seenIds.has(postId)) {
+        const removePending = async () => {
             await env.RESOURCE_LINK_STATE.delete(key.name);
+            pendingIds?.delete(postId);
+        };
+        if (seenIds.has(postId)) {
+            await removePending();
             continue;
         }
 
         const post = await env.RESOURCE_LINK_STATE.get(key.name, 'json');
         if (!post?.url || !post?.title) {
-            await env.RESOURCE_LINK_STATE.delete(key.name);
+            await removePending();
             continue;
         }
 
         const claim = await claimArcaPost(env, postId);
         if (claim && !claim.ok) {
-            if (claim.reason === 'sent') await env.RESOURCE_LINK_STATE.delete(key.name);
+            if (claim.reason === 'sent') await removePending();
             continue;
         }
 
@@ -1025,7 +1036,7 @@ async function processPendingArcaPosts(
                     registeredAt: new Date().toISOString()
                 }));
                 await markArcaPostSent(env, postId, claim?.token, null);
-                await env.RESOURCE_LINK_STATE.delete(key.name);
+                await removePending();
                 seenIds.add(postId);
                 result.skippedRegistered += 1;
                 continue;
@@ -1076,7 +1087,7 @@ async function processPendingArcaPosts(
                     claim?.token,
                     error.currentState?.discordMessageId || null
                 );
-                await env.RESOURCE_LINK_STATE.delete(key.name);
+                await removePending();
                 seenIds.add(postId);
                 result.skippedRegistered += 1;
                 continue;
@@ -1125,7 +1136,7 @@ async function processPendingArcaPosts(
                 }
                 throw error;
             }
-            await env.RESOURCE_LINK_STATE.delete(key.name);
+            await removePending();
             seenIds.add(postId);
             result.proposed += 1;
         } catch (error) {
@@ -1160,6 +1171,9 @@ async function processPendingArcaPosts(
         }
     }
 
+    if (pendingIds && !page.list_complete) {
+        for (const id of await getPendingArcaPostIds(env)) pendingIds.add(id);
+    }
     return result;
 }
 
@@ -4408,7 +4422,14 @@ async function handleGetDzoneUsage(stageId, env, corsHeaders) {
     if (!env.RESOURCE_LINK_STATE) {
         return jsonResponse({ error: 'Usage storage is unavailable' }, 503, corsHeaders);
     }
-    const payload = await env.RESOURCE_LINK_STATE.get(dzoneUsageKey(stageId), 'json');
+    const entry = await env.RESOURCE_LINK_STATE.get(dzoneUsageKey(stageId), 'json');
+    let payload = entry;
+    if (entry?.waveKey && /^dzone:usage:wave:v1:[0-9]+:[1-5]:[a-f0-9]{16}$/.test(entry.waveKey)) {
+        // A standalone POST replaces the reference with an ordinary stage.
+        // During first publication the reference may propagate before its wave.
+        const wave = await env.RESOURCE_LINK_STATE.get(entry.waveKey, 'json');
+        payload = wave?.[stageId] ?? entry.initial;
+    }
     if (!payload?.data || payload.data.stageTid !== stageId) {
         return jsonResponse({ error: 'Usage data not found' }, 404, corsHeaders);
     }

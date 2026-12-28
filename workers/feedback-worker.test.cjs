@@ -938,11 +938,11 @@ test('10분 크론의 고정 KV 쓰기는 무료 일일 예산 이내다', () =>
     const runsPerDay = 24 * 60 / 10;
     const fixedCronWritesPerDay = runsPerDay;
     const maximumWatchdogTransitionWritesPerDay = 2;
-    const scheduledListOperationsPerRun = 4;
+    const scheduledListOperationsPerRun = 3; // seen, pending, proposal recovery
     const scheduledListOperationsPerDay = runsPerDay * scheduledListOperationsPerRun;
     assert.equal(fixedCronWritesPerDay, 144);
     assert.ok(fixedCronWritesPerDay + maximumWatchdogTransitionWritesPerDay < 1000);
-    assert.equal(scheduledListOperationsPerDay, 576);
+    assert.equal(scheduledListOperationsPerDay + 8, 440); // one metadata list per publication
     assert.ok(scheduledListOperationsPerDay < 1000);
 });
 
@@ -2943,4 +2943,57 @@ test('다른 처리 토큰의 중복 Queue 작업은 상태를 덮어쓰지 않�
 
     await processQueuedResourceUpdate(env, message);
     assert.equal(ackCount, 1);
+});
+
+test('아카 대기 목록 한 페이지를 재사용하고 삭제한 ID만 제외한다', async () => {
+    const kv = createJsonKv({ 'arca:pending:10': '{}', 'arca:pending:20': '{}' });
+    let lists = 0;
+    const list = kv.list.bind(kv);
+    kv.list = options => { lists++; return list(options); };
+    const ids = new Set();
+    const env = { RESOURCE_LINK_STATE: kv, ARCA_DEDUPE: {}, RESOURCE_PROPOSAL_STATE: {} };
+    await processPendingArcaPosts(env, new Set(), 0, new Set(), ids);
+    assert.deepEqual([...ids], ['10', '20']);
+    assert.equal(lists, 1);
+    await processPendingArcaPosts(env, new Set(['10']), 1, new Set(), ids);
+    assert.equal(ids.size, 0);
+    assert.equal(lists, 2);
+});
+
+test('아카 대기 목록이 여러 페이지면 처리 후 빈 페이지를 지나 끝까지 확인한다', async () => {
+    const kv = createJsonKv();
+    let lists = 0;
+    kv.list = async options => {
+        lists++;
+        return options.cursor === 'next'
+            ? { keys: [{ name: 'arca:pending:42' }], list_complete: true }
+            : { keys: [], cursor: 'next', list_complete: false };
+    };
+    const ids = new Set();
+    await processPendingArcaPosts({ RESOURCE_LINK_STATE: kv, ARCA_DEDUPE: {}, RESOURCE_PROPOSAL_STATE: {} },
+        new Set(), 1, new Set(), ids);
+    assert.equal(lists, 3);
+    assert.deepEqual([...ids], ['42']);
+});
+
+test('웨이브 게시 전파 중 초기값, 만료 후 최신값과 단건 수정 응답을 유지한다', async t => {
+    const cache = installDzoneTestCache(t);
+    const { env, payload } = createCachedDzoneTestEnv();
+    const url = 'https://worker.test/api/dzone/stage/82810/usage';
+    const probe = await worker.fetch(new Request('https://worker.test/api/dzone/usage', { method: 'OPTIONS' }), env, {});
+    assert.equal(probe.headers.get('X-Dzone-Storage'), 'wave-v1');
+    const waveKey = 'dzone:usage:wave:v1:76:1:0123456789abcdef';
+    await env.RESOURCE_LINK_STATE.put('dzone:usage:stage:82810', JSON.stringify({ waveKey, initial: payload }));
+    const read = async () => (await worker.fetch(new Request(url), env, {})).json();
+    assert.deepEqual(await read(), payload);
+    payload.data.recordCount = 15;
+    await env.RESOURCE_LINK_STATE.put(waveKey, JSON.stringify({ 82810: payload }));
+    cache.advance(30000);
+    assert.deepEqual(await read(), payload);
+    const post = await worker.fetch(new Request(url, {
+        method: 'POST', headers: { Authorization: 'Bearer test-token' },
+        body: JSON.stringify({ ...payload.data, recordCount: 20 })
+    }), env, {});
+    assert.equal(post.status, 200);
+    assert.equal((await read()).data.recordCount, 20);
 });
