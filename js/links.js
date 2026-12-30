@@ -1659,7 +1659,9 @@ function renderCodeLinks(items, container) {
     };
 
     // 1. 데이터 분류
-    const permanent = items.filter(item => !item.expiry);
+    const undated = items.filter(item => !item.expiry && !item.expiryAt);
+    const unknown = undated.filter(item => item.expiryUnknown);
+    const permanent = undated.filter(item => !item.expiryUnknown);
     const now = new Date();
     const temporary = items.filter(item => {
         const expiryDate = getExpiryDate(item);
@@ -1728,23 +1730,19 @@ function renderCodeLinks(items, container) {
         return card;
     };
 
-    // 2. 기간 한정 코드 렌더링
-    if (temporary.length > 0) {
-        container.insertAdjacentHTML('beforeend', '<div class="section-label">📅 기간 한정 코드</div>');
-        const tempGroup = document.createElement('div');
-        tempGroup.className = 'code-card-container';
-        temporary.forEach(item => tempGroup.appendChild(createCard(item, true)));
-        container.appendChild(tempGroup);
-    }
-
-    // 3. 상시 코드 렌더링
-    if (permanent.length > 0) {
-        container.insertAdjacentHTML('beforeend', '<div class="section-label">♾️ 상시 코드</div>');
-        const permGroup = document.createElement('div');
-        permGroup.className = 'code-card-container';
-        permanent.forEach(item => permGroup.appendChild(createCard(item, false)));
-        container.appendChild(permGroup);
-    }
+    const appendGroup = (label, codes, showTimer = false) => {
+        if (!codes.length) return;
+        const heading = document.createElement('div');
+        heading.className = 'section-label';
+        heading.textContent = label;
+        const group = document.createElement('div');
+        group.className = 'code-card-container';
+        codes.forEach(item => group.appendChild(createCard(item, showTimer)));
+        container.append(heading, group);
+    };
+    appendGroup('📅 기간 한정 코드', temporary, true);
+    appendGroup('📌 기한 미확인', unknown);
+    appendGroup('♾️ 상시 코드', permanent);
 }
 
 function createLinkCardInstant(data, container) {
