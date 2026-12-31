@@ -875,6 +875,7 @@
     {
       "id": "tinct_genesis",
       "name": "저무는 별·틴커트",
+      "image_thumb": "images/tinct_genesis-thumb.png",
       "start_date": "2027-01-04",
       "start_time": "10:00",
       "end_date": "2027-02-01",

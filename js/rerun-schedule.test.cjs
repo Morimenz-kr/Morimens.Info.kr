@@ -38,6 +38,8 @@ test('저무는 별·틴커트의 신규 픽업과 삼상균형 복각을 독립
     assert.equal(pickup.name, '저무는 별·틴커트');
     assert.equal(pickup.kind, 'release');
     assert.notEqual(pickup.id, 'tinct');
+    assert.notEqual(pickup.image_thumb, require('../data/character_manifest.json').find(row => row.id === 'tinct').image_thumb);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', pickup.image_thumb)));
     assert.deepEqual(Array.from(before.nextReruns, row => row.id), ['saya', 'murphy', 'tawil']);
     assert.ok(at('2027-01-04T01:00:00Z').current.includes(pickup));
     assert.equal(at('2027-01-04T01:00:00Z').nextChange, Date.parse('2027-01-18T01:00:00Z'));

@@ -373,6 +373,12 @@
                 ? data.verified_periods
                 : {};
             const schedules = [...configuredCurrent, ...configuredNext];
+            // 도감 등록 전에도 공지에 연결한 초상화를 일정과 월별 기록에서 함께 사용한다.
+            for (const item of schedules) {
+                if (item.id && item.image_thumb && !characterMap.has(item.id)) {
+                    characterMap.set(item.id, item);
+                }
+            }
             const recordedHistory = Array.isArray(data?.history) ? data.history : [];
 
             function renderSchedules() {
