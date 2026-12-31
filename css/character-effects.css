@@ -409,6 +409,13 @@
     transform: translateY(0.075em);
 }
 
+.character-effect-tooltip-box p > .keyword-icon {
+    width: 1.6em;
+    height: 1.6em;
+    vertical-align: middle;
+    margin-right: 0.35em;
+}
+
 .character-effect-tooltip-box {
     position: fixed;
     z-index: 10010;

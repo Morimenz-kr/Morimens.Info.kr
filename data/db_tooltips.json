@@ -409,5 +409,23 @@
     "description": "카드 1장을 뽑습니다. 검은 인장을 5개 이상 보유하고 있다면 자동으로 검은 인장 5개를 차감하고 카드 2장을 추가로 뽑습니다.",
     "skillId": 154007,
     "sourceVersion": 29
+  },
+  "신기루": {
+    "name": "신기루",
+    "category": "상태",
+    "description": "신기루\n\n최대 5중첩. 턴 시작 시 1중첩이 사라진다. 사라지기 직전에 5중첩이었다면 그 턴에 환광이 네온으로 바뀐다.",
+    "states": [
+      {
+        "name": "응결",
+        "icon": "images/tinct_genesis/condensed.png",
+        "description": "받는 액티브 피해와 촉수 피해가 중첩당 10% 증가한다."
+      },
+      {
+        "name": "공허화",
+        "icon": "images/tinct_genesis/void.png",
+        "description": "받는 액티브 피해와 촉수 피해가 중첩당 10% 감소한다. 다음 턴 시작 시 응결로 돌아간다."
+      }
+    ],
+    "sourceVersion": 55
   }
 }

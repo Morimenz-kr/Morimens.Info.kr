@@ -10,6 +10,29 @@ const api = window.CharacterEffects;
 const root = (id, sourceId) => data[id].skills.find(row => row.sourceId === sourceId);
 const over = id => data[id].enlighten.find(row => row.type === '초월 폭발');
 
+test('신기루의 두 상태 설명과 아이콘은 황금시대와 환광에서 접근할 수 있다', () => {
+    const tips = require('../data/db_tooltips.json');
+    const kit = data.tinct_genesis;
+    for (const card of [kit.skills[4], kit.derivedCards[0]]) {
+        assert.match(api.renderRichText(card.effect, tips), /data-keyword="신기루"/);
+    }
+    const states = tips['신기루'].states;
+    assert.deepEqual(states.map(row => row.name), ['응결', '공허화']);
+    assert.match(states[0].description, /10% 증가/);
+    assert.match(states[1].description, /10% 감소.*응결/);
+    for (const state of states) assert.ok(fs.existsSync(path.join(__dirname, '..', state.icon)));
+});
+
+test('저무는 별·틴커트 명륜은 초차원 SSR과 SR의 기존 마지막 항목 뒤에 위치한다', () => {
+    const wheels = require('../data/wheel_list.json');
+    for (const [id, previous] of [[147238, 'arachne'], [147234, 'tulu_godking']]) {
+        const index = wheels.findIndex(item => item.clientItemId === id);
+        assert.ok(wheels[index - 1].owner_character_ids.includes(previous));
+    }
+    const grades = wheels.map(item => item.grade);
+    assert.deepEqual(grades, [...grades].sort((a, b) => ['SSR', 'SR', 'R', 'N'].indexOf(a) - ['SSR', 'SR', 'R', 'N'].indexOf(b)));
+});
+
 test('RES55 저무는 별·틴커트의 파생 카드, 특성, 차원 영상과 전용 장비가 일치한다', () => {
     const kit = data.tinct_genesis;
     assert.notEqual(kit, data.tinct);

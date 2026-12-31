@@ -930,6 +930,17 @@
                     else bodyElement.textContent = body;
                     tooltipBox.appendChild(bodyElement);
                 }
+                for (const state of tooltip.states || []) {
+                    const row = document.createElement('p');
+                    const icon = document.createElement('img');
+                    icon.className = 'keyword-icon';
+                    icon.src = state.icon;
+                    icon.alt = '';
+                    const label = document.createElement('strong');
+                    label.textContent = state.name;
+                    row.append(icon, label, ' ', state.description);
+                    tooltipBox.appendChild(row);
+                }
                 if (tooltip.contextNote) {
                     const context = document.createElement('p');
                     context.className = 'character-effect-tooltip-context';
