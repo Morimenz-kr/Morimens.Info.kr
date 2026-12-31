@@ -9,13 +9,33 @@ new Function('window', fs.readFileSync(path.join(__dirname, 'character-effects.j
 const api = window.CharacterEffects;
 const root = (id, sourceId) => data[id].skills.find(row => row.sourceId === sourceId);
 const over = id => data[id].enlighten.find(row => row.type === '초월 폭발');
+
+test('RES55 저무는 별·틴커트의 파생 카드, 특성, 차원 영상과 전용 장비가 일치한다', () => {
+    const kit = data.tinct_genesis;
+    assert.notEqual(kit, data.tinct);
+    assert.deepEqual(kit.skills.map(row => row.name), ['타격', '방어', '장송곡', '환광의 장막', '황금시대', '프리즘 환상']);
+    assert.deepEqual(kit.derivedCards.map(row => row.name), ['환광', '네온']);
+    assert.deepEqual(kit.traits.map(row => row.levels?.length ?? 1), [10, 12, 5, 1]);
+    assert.match(kit.traits[0].levels[9].description, /500점/);
+    assert.equal(kit.dimensionalImage.clientRelicId, 147547);
+    assert.deepEqual(kit.baseAttributes, {physique: 26, attack: 32, defense: 19});
+    const equipment = [...require('../data/wheel_list.json'), ...require('../data/silverkey_list.json')]
+        .filter(row => row.owner_character_ids?.includes('tinct_genesis'));
+    assert.deepEqual(equipment.map(item => item.clientItemId), [147238, 147234, 147549]);
+    for (const item of equipment.slice(0, 2)) {
+        assert.equal(item.refinements.length, 4);
+        assert.doesNotMatch(item.refinements[0].description, /\d\//);
+    }
+    for (const file of ['images/tinct_genesis_tide.webp', kit.dimensionalImage.image,
+        ...equipment.map(row => row.image_path)]) assert.ok(fs.existsSync(path.join(__dirname, '..', file)), file);
+});
 const display = (row, stage = 0, level = 6) => {
     const variant = api.getBreakthroughVariant(row, stage);
     return api.interpolateEffect(variant.effect, variant.levels, level);
 };
 
 test('전체 각성체의 기본·변환 스킬은 안정 ID를 가지며 초한 원본과 연결된다', () => {
-    assert.equal(Object.keys(data).length, 63);
+    assert.equal(Object.keys(data).length, 64);
     let count = 0;
     for (const [id, character] of Object.entries(data)) {
         const ids = character.skills.map(row => row.sourceId);
@@ -25,7 +45,7 @@ test('전체 각성체의 기본·변환 스킬은 안정 ID를 가지며 초한
         assert.equal(over(id).sourceId, burst.sourceId, id);
         count += ids.length;
     }
-    assert.equal(count, 380); // Liz's two Slot_Extend commands belong to derivedCards.
+    assert.equal(count, 386); // Liz's two Slot_Extend commands belong to derivedCards.
     assert.deepEqual(data.liz.derivedCards.map(row => row.sourceId), [4824, 4367]);
 });
 

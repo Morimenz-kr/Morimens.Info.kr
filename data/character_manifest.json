@@ -829,5 +829,24 @@
       "오지에"
     ],
     "client_id": 15585
+  },
+  {
+    "id": "tinct_genesis",
+    "client_id": 147397,
+    "name": "저무는 별·틴커트",
+    "name_en": "Tinct: Vespera",
+    "grade": "ur",
+    "relems": "ultra",
+    "class": "warden",
+    "image_thumb": "images/tinct_genesis-thumb.png",
+    "image_tide": "images/tinct_genesis/card.png",
+    "name_aliases": [
+      "저무는 별 틴커트",
+      "저무는별틴커트"
+    ],
+    "release_date": "2027-01-04",
+    "pending_data": [
+      "growth"
+    ]
   }
 ]

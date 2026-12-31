@@ -7,6 +7,20 @@ new Function('window',fs.readFileSync(path.join(__dirname,'character-effects.js'
 const api=window.CharacterEffects;
 const growth=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/character_growth.json'),'utf8'));
 const effects=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/character_effects.json'),'utf8'));
+test('저무는 별·틴커트의 기본치 환산은 같은 속성 원본값의 기존 성장표와 90레벨까지 일치한다', () => {
+    const kit = effects.tinct_genesis;
+    const {levels} = api.baseStatGrowth(kit.baseAttributes);
+    assert.equal(levels.length, 90);
+    for (const [index, stats] of levels.entries()) {
+        assert.equal(stats.physique, growth.characters.tinct.levels[index].physique);
+        assert.equal(stats.attack, growth.characters.alva.levels[index].attack);
+        assert.equal(stats.defense, growth.characters['24'].levels[index].defense);
+    }
+    const amount = (name, level) => api.statScaledParts(
+        [...kit.skills, ...kit.derivedCards].find(row => row.name === name).effect, levels[level - 1])[0].amount;
+    assert.deepEqual([1,60,90].map(level => amount('타격', level)), [3,13,18]);
+    assert.deepEqual(['방어','장송곡','환광의 장막','프리즘 환상','네온'].map(name => amount(name,60)), [8,51,27,91,6]);
+});
 test('기본 Lv.60의 공격력·방어력·체력 계수를 각각 환산한다',()=>{
  const stats=growth.characters.tulu.levels[59];
  assert.deepEqual(api.statScaledParts('공격력의 20% 피해, 방어력 50% 방어막, 체력의 10% 회복',stats).map(x=>x.amount),[30,60,14]);

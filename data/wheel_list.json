@@ -5783,5 +5783,79 @@
         "description": "팀 유일: 장착자가 각성체 「회귀·라모나」라면, 다른 각성체가 조사로 획득하는 동조율이 50% 증가하지만, 자신은 동조율을 획득하지 않는다."
       }
     ]
+  },
+  {
+    "english_name": "wheel_tinct_genesis_ssr",
+    "korean_name": "환광 가희의 파편",
+    "grade": "SSR",
+    "clientItemId": 147238,
+    "clientStateId": 160713,
+    "sourceResourceVersion": 55,
+    "main_stat": "치명타 피해 21.6%",
+    "owner_character_ids": [
+      "tinct_genesis"
+    ],
+    "recommended_character_ids": [
+      "tinct_genesis"
+    ],
+    "optimized_for": [],
+    "image_path": "images/tinct_genesis/ssr.png",
+    "image_thumb": "images/tinct_genesis/ssr-thumb.png",
+    "refinements": [
+      {
+        "refinementIndex": 0,
+        "description": "파티 유일. 장착자가 부여하는 방어막이 15%, 명령 카드 기본 피해가 20% 증가한다. 공명 시 치명타율이 20% 증가한다. 직전 턴이 초차원 턴이면 턴 시작 시 방어막을 40% 보존한다."
+      },
+      {
+        "refinementIndex": 1,
+        "description": "파티 유일. 장착자가 부여하는 방어막이 20%, 명령 카드 기본 피해가 30% 증가한다. 공명 시 치명타율이 30% 증가한다. 직전 턴이 초차원 턴이면 턴 시작 시 방어막을 60% 보존한다."
+      },
+      {
+        "refinementIndex": 2,
+        "description": "파티 유일. 장착자가 부여하는 방어막이 25%, 명령 카드 기본 피해가 40% 증가한다. 공명 시 치명타율이 40% 증가한다. 직전 턴이 초차원 턴이면 턴 시작 시 방어막을 80% 보존한다."
+      },
+      {
+        "refinementIndex": 3,
+        "description": "파티 유일. 장착자가 부여하는 방어막이 30%, 명령 카드 기본 피해가 50% 증가한다. 공명 시 치명타율이 50% 증가한다. 직전 턴이 초차원 턴이면 턴 시작 시 방어막을 100% 보존한다."
+      }
+    ],
+    "description": "파티 유일. 장착자가 부여하는 방어막이 15/20/25/30%, 명령 카드 기본 피해가 20/30/40/50% 증가한다. 공명 시 치명타율이 20/30/40/50% 증가한다. 직전 턴이 초차원 턴이면 턴 시작 시 방어막을 40/60/80/100% 보존한다."
+  },
+  {
+    "english_name": "wheel_tinct_genesis_sr",
+    "korean_name": "슬픔에 잠긴 폴리",
+    "grade": "SR",
+    "clientItemId": 147234,
+    "clientStateId": 160714,
+    "sourceResourceVersion": 55,
+    "main_stat": "치명타 피해 10.8%",
+    "owner_character_ids": [
+      "tinct_genesis"
+    ],
+    "recommended_character_ids": [
+      "tinct_genesis"
+    ],
+    "optimized_for": [],
+    "image_path": "images/tinct_genesis/sr.png",
+    "image_thumb": "images/tinct_genesis/sr-thumb.png",
+    "refinements": [
+      {
+        "refinementIndex": 0,
+        "description": "파티 유일. 부여하는 방어막이 4%, 명령 카드 기본 피해가 11% 증가한다. 공명 시 치명타율이 11% 증가한다. 저무는 별·틴커트 장착 시 조사 동조율이 10% 증가한다. 이벤트 기간에는 20%로 증가한다."
+      },
+      {
+        "refinementIndex": 1,
+        "description": "파티 유일. 부여하는 방어막이 6%, 명령 카드 기본 피해가 14% 증가한다. 공명 시 치명타율이 14% 증가한다. 저무는 별·틴커트 장착 시 조사 동조율이 15% 증가한다. 이벤트 기간에는 30%로 증가한다."
+      },
+      {
+        "refinementIndex": 2,
+        "description": "파티 유일. 부여하는 방어막이 8%, 명령 카드 기본 피해가 17% 증가한다. 공명 시 치명타율이 17% 증가한다. 저무는 별·틴커트 장착 시 조사 동조율이 20% 증가한다. 이벤트 기간에는 40%로 증가한다."
+      },
+      {
+        "refinementIndex": 3,
+        "description": "파티 유일. 부여하는 방어막이 10%, 명령 카드 기본 피해가 20% 증가한다. 공명 시 치명타율이 20% 증가한다. 저무는 별·틴커트 장착 시 조사 동조율이 25% 증가한다. 이벤트 기간에는 50%로 증가한다."
+      }
+    ],
+    "description": "파티 유일. 부여하는 방어막이 4/6/8/10%, 명령 카드 기본 피해가 11/14/17/20% 증가한다. 공명 시 치명타율이 11/14/17/20% 증가한다. 저무는 별·틴커트 장착 시 조사 동조율이 10/15/20/25% 증가한다. 이벤트 기간에는 20/30/40/50%로 증가한다."
   }
 ]

@@ -1253,6 +1253,18 @@
         return { skills, enlighten, enlightenSkills };
     }
 
+    // 승급 재료표가 없는 각성체도 원본 기본치로 스킬 계산을 제공한다.
+    function baseStatGrowth(base) {
+        if (!base) return undefined;
+        const maxLevel = 90;
+        const levels = Array.from({ length: maxLevel }, (_, index) => {
+            const level = index + 1;
+            const scale = value => Math.ceil(value * (20 + level) / 20);
+            return { level, physique: scale(base.physique), attack: scale(base.attack), defense: scale(base.defense) };
+        });
+        return { maxLevel, levels };
+    }
+
     function render(container, character, characterName, tooltips = {}, options = {}) {
         if (!container) return;
         window.TuluStarChase?.reset(container);
@@ -1262,7 +1274,7 @@
             return;
         }
 
-        const entry = options.growth;
+        const entry = options.growth ?? baseStatGrowth(character.baseAttributes);
         const sharedSkillUpgradeLevel = character.sharedSkillUpgradeLevel;
         statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60), potency: 0, sharedSkillUpgradeLevel });
         const { skills, enlighten, enlightenSkills } = classifyCharacterEffects(character);
@@ -1323,6 +1335,7 @@
         classifyCharacterEffects,
         getBreakthroughVariant,
         interpolateEffect,
+        baseStatGrowth,
         statScaledParts,
         sanitizeDisplayedEffect,
         renderBreakthroughBadges,

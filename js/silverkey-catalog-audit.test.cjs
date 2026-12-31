@@ -23,13 +23,15 @@ const effect = (id, level = 81) => {
     return context.formatSilverKeyEffect(key(id));
 };
 
-test('은열쇠 57개는 아이템·스킬 ID가 중복 없이 연결되고 시스템·임시 항목을 제외한다', () => {
-    assert.equal(keys.length, 57);
+test('은열쇠 58개는 아이템·스킬 ID가 중복 없이 연결되고 시스템·임시 항목을 제외한다', () => {
+    assert.equal(keys.length, 58);
     for (const field of ['clientItemId', 'clientSkillId']) {
         assert.ok(keys.every(row => Number.isInteger(row[field])), field);
         assert.equal(new Set(keys.map(row => row[field])).size, keys.length, field);
     }
-    for (const id of [48014, 89964, 147549]) assert.ok(!keys.some(row => row.clientItemId === id));
+    for (const id of [48014, 89964]) assert.ok(!keys.some(row => row.clientItemId === id));
+    assert.equal(key('key_tinct_genesis').clientItemId, 147549);
+    assert.equal(key('key_tinct_genesis').clientSkillId, 160703);
     assert.equal(key('key_tulu_godking').clientItemId, 152378);
     assert.equal(key('key_tulu_godking').clientSkillId, 158554);
     assert.equal(key('key_GOgier').clientSkillId, 149333);

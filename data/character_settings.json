@@ -1032,5 +1032,25 @@
         ]
       }
     }
+  ],
+  "tinct_genesis": [
+    {
+      "settingName": "추천 명륜",
+      "settings_source": "client-res55",
+      "myeongryun_ssr": {
+        "main_id": "wheel_tinct_genesis_ssr",
+        "substitutes": [
+          "wheel_intolerable_freedom",
+          "wheel_fontain",
+          "wheel_voltex_of_memory"
+        ]
+      },
+      "myeongryun_sr": {
+        "main_id": "wheel_tinct_genesis_sr",
+        "substitutes": [
+          "wheel_lords_cane"
+        ]
+      }
+    }
   ]
 }

@@ -2220,5 +2220,16 @@
       "formulas": []
     },
     "linkedToSiteCharacter": true
+  },
+  {
+    "characterId": "tinct_genesis",
+    "name": "차원 영상 · 저무는 별·틴커트",
+    "characterName": "저무는 별·틴커트",
+    "clientRelicId": 147547,
+    "clientAwakenerId": 147397,
+    "clientStateId": 160881,
+    "image": "images/tinct_genesis/dimension.png",
+    "effect": "전투 시작 시 환광 한 장을 손에 넣고 매 턴 시작 시 틴커트가 광기 15를 얻는다. 장송곡과 환광의 장막은 강화 25중첩을 보유한다.",
+    "linkedToSiteCharacter": true
   }
 ]

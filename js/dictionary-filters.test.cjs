@@ -23,7 +23,7 @@ test('힘 필터는 획득·감소·탈취 18개를 포함하고 세부 동작�
     assert.ok(criticalOnly.length > 0);
     // Strength details refine only the strength branch of an OR selection.
     for (const key of criticalOnly) assert.ok(matches(['힘', '크리티컬 확률 증가'], '탈취').includes(key));
-    assert.equal(matches([]).length, 57);
+    assert.equal(matches([]).length, 58);
 });
 
 test('임시·동의어 필터를 통합하되 다른 동작은 구분한다', () => {
@@ -42,9 +42,9 @@ test('임시·동의어 필터를 통합하되 다른 동작은 구분한다', (
     assert.equal(matches(['크리티컬 확률 증가']).length, 7);
     assert.equal(matches(['크리티컬 피해 증가']).length, 4);
     assert.equal(matches(['중독']).length, 3);
-    assert.equal(matches(['방어막']).length, 13);
+    assert.equal(matches(['방어막']).length, 14);
     assert.equal(matches(['산출력']).length, 12);
-    assert.equal(matches(['카드 비용 감소']).length, 6);
+    assert.equal(matches(['카드 비용 감소']).length, 7);
 });
 
 test('카드 추가·회수·드로우와 상태 획득을 구분한다', () => {
@@ -394,9 +394,9 @@ const auditedTags = {
     "카운트다운 감소"
   ]
 };
-test('57개 은열쇠의 점검된 효과 태그를 빠짐없이 유지한다', () => {
-    assert.equal(keys.length, 57);
-    const expectedTags = {...auditedTags, key_tulu_godking:['보존','예비','공명']};
+test('58개 은열쇠의 점검된 효과 태그를 빠짐없이 유지한다', () => {
+    assert.equal(keys.length, 58);
+    const expectedTags = {...auditedTags, key_tinct_genesis:['방어막 획득','피해 감소','카드 비용 감소'], key_tulu_godking:['보존','예비','공명']};
     assert.deepEqual(keys.map(key => key.english_name).sort(), Object.keys(expectedTags).sort());
     for (const key of keys) {
         assert.deepEqual(key.tags, expectedTags[key.english_name], key.korean_name);
