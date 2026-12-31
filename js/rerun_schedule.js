@@ -24,6 +24,7 @@
     const currentBox = document.getElementById('current-schedules');
     const currentRerunBox = document.getElementById('current-reruns');
     const nextBox = document.getElementById('next-schedules');
+    const nextRerunBox = document.getElementById('next-reruns');
     const gapBox = document.getElementById('rerun-gap-list');
     const historyBox = document.getElementById('rerun-history');
     if (!currentBox || !currentRerunBox || !nextBox || !gapBox || !historyBox) return;
@@ -48,7 +49,7 @@
     }
 
     function setBusy(busy) {
-        [currentBox, currentRerunBox, nextBox, gapBox, historyBox].forEach(element => {
+        [currentBox, currentRerunBox, nextBox, nextRerunBox, gapBox, historyBox].filter(Boolean).forEach(element => {
             element.setAttribute('aria-busy', String(busy));
         });
     }
@@ -109,11 +110,22 @@
         const upcoming = uniqueSchedules
             .filter(item => scheduleBoundary(item, 'start') > nowKey)
             .sort((a, b) => scheduleBoundary(a, 'start').localeCompare(scheduleBoundary(b, 'start')));
-        const nextStart = upcoming[0] ? scheduleBoundary(upcoming[0], 'start') : '';
+        function nextGroup(kind) {
+            const candidates = upcoming.filter(item => item.kind === kind);
+            if (!candidates.length) return [];
+            const first = scheduleBoundary(candidates[0], 'start');
+            return candidates.filter(item => scheduleBoundary(item, 'start') === first);
+        }
 
+        const boundaries = [
+            ...active.map(item => scheduleBoundary(item, 'end')),
+            ...upcoming.map(item => scheduleBoundary(item, 'start'))
+        ];
         return {
+            nextChange: Math.min(...boundaries.map(time => Date.parse(time + '+09:00'))),
             current: active,
-            next: nextStart ? upcoming.filter(item => scheduleBoundary(item, 'start') === nextStart) : []
+            nextReleases: nextGroup('release'),
+            nextReruns: nextGroup('rerun')
         };
     }
 
@@ -140,7 +152,7 @@
         return characterMap.get(id) || {
             id,
             name: String(entry?.name || '이름 미상'),
-            image_thumb: entry?.image_thumb || FALLBACK_IMAGE
+            image_thumb: entry?.image_thumb
         };
     }
 
@@ -171,7 +183,7 @@
             const content = createElement('div');
             const name = createElement('h3', '', character.name);
             const meta = createElement('p');
-            if (item.kind === 'daily-rerun') {
+            if (item.start_time && item.end_time) {
                 meta.append(
                     createElement('span', 'rerun-date-time', `${item.start_date} ${item.start_time} ~`),
                     ' ',
@@ -181,7 +193,8 @@
                 meta.textContent = formatSchedulePeriod(item);
             }
             content.append(name, meta);
-            card.append(makePortrait(character), content);
+            if (character.image_thumb) card.append(makePortrait(character));
+            card.append(content);
             fragment.append(card);
         });
         targetBox.replaceChildren(fragment);
@@ -303,7 +316,7 @@
             );
             const period = createElement('div', 'gap-period');
             period.append(createElement('strong', '', `${row.elapsedDays}일 전`));
-            article.append(rank, makePortrait(character), details, period);
+            article.append(rank, character.image_thumb ? makePortrait(character) : createElement('span'), details, period);
             fragment.append(article);
         });
         gapBox.replaceChildren(fragment);
@@ -323,7 +336,9 @@
             const entries = Array.isArray(group?.characters) ? group.characters : [];
             entries.forEach(entry => {
                 const character = getCharacter(entry?.id, entry, characterMap);
-                const portrait = makePortrait(character, 'rerun-portrait history-portrait');
+                const portrait = character.image_thumb
+                    ? makePortrait(character, 'rerun-portrait history-portrait')
+                    : createElement('span', '', character.name);
                 portrait.title = `${character.name} · ${Number(entry?.appearance) > 1 ? `${Number(entry.appearance) - 1}차 복각` : '출시'}`;
                 characters.append(portrait);
             });
@@ -362,7 +377,7 @@
 
             function renderSchedules() {
                 const now = new Date();
-                const { current, next } = normalizeScheduleBuckets(configuredCurrent, configuredNext, now);
+                const { current, nextReleases, nextReruns, nextChange } = normalizeScheduleBuckets(configuredCurrent, configuredNext, now);
                 const { item: daily, nextAt } = getDailyRerun(data.daily_rerun, now);
                 const currentReleases = current.filter(item => item.kind === 'release');
                 const currentReruns = current.filter(item => item.kind !== 'release' && item.id !== daily?.id);
@@ -371,10 +386,14 @@
 
                 renderPickupCards(currentReleases, characterMap, currentBox, '현재 픽업 데이터가 없습니다.');
                 renderPickupCards(currentReruns, characterMap, currentRerunBox, '현재 복각 데이터가 없습니다.');
-                renderPickupCards(next, characterMap, nextBox, '다음 픽업 데이터가 없습니다.');
+                renderPickupCards(nextReleases, characterMap, nextBox, '다음 픽업 데이터가 없습니다.');
+                if (nextRerunBox) renderPickupCards(nextReruns, characterMap, nextRerunBox, '다음 복각 데이터가 없습니다.');
                 renderGapRanking(history, current, characterMap, verifiedPeriods, schedules);
                 renderHistory(history, characterMap);
-                if (nextAt) setTimeout(renderSchedules, Math.min(DAY_MS, Math.max(0, nextAt - Date.now())));
+                const refreshAt = Math.min(nextAt ?? Infinity, nextChange);
+                if (Number.isFinite(refreshAt)) {
+                    setTimeout(renderSchedules, Math.min(DAY_MS, Math.max(0, refreshAt - Date.now())));
+                }
             }
 
             renderSchedules();
@@ -383,6 +402,7 @@
             currentBox.replaceChildren(createEmptyState('픽업 정보를 표시할 수 없습니다.', { retry: true }));
             currentRerunBox.replaceChildren();
             nextBox.replaceChildren();
+            nextRerunBox?.replaceChildren();
             gapBox.replaceChildren();
             historyBox.replaceChildren();
         } finally {

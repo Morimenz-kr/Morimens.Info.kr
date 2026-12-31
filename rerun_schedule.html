@@ -13,7 +13,7 @@
     <script defer src="config/config.js?v=v1.3.38-20261014"></script>
     <script defer src="js/ui/dialog.js?v=v1.4.0-site-quality-20260713-r4"></script>
     <script defer src="js/feedback.js?v=v1.4.0-site-quality-20260713-r4"></script>
-    <script defer src="js/rerun_schedule.js?v=daily-rerun-20261130"></script>
+    <script defer src="js/rerun_schedule.js?v=pickup-rerun-20261231"></script>
 <script src="js/character-identity.js?v=identity-226"></script>
 </head>
 <body>
@@ -53,10 +53,20 @@
             <div class="section-heading">
                 <div>
                     <h2 id="next-heading">다음 픽업</h2>
-                    <p>다음 픽업 배너에 예정된 캐릭터입니다.</p>
+                    <p>새로 출시되는 캐릭터입니다.</p>
                 </div>
             </div>
             <div id="next-schedules" class="character-card-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="next-rerun-section" aria-labelledby="next-rerun-heading">
+            <div class="section-heading">
+                <div>
+                    <h2 id="next-rerun-heading">다음 복각</h2>
+                    <p>다시 등장하는 캐릭터입니다.</p>
+                </div>
+            </div>
+            <div id="next-reruns" class="character-card-grid" aria-live="polite"></div>
         </section>
 
         <section class="gap-section" aria-labelledby="gap-heading">

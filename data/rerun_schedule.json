@@ -873,6 +873,17 @@
   ],
   "next_pickups": [
     {
+      "id": "tinct_genesis",
+      "name": "저무는 별·틴커트",
+      "start_date": "2027-01-04",
+      "start_time": "10:00",
+      "end_date": "2027-02-01",
+      "end_time": "10:00",
+      "timezone": "Asia/Seoul",
+      "kind": "release",
+      "source_note": "사용자 제공 한국어 캐릭터 이벤트 공지 이미지 (2026-12-31 확인)"
+    },
+    {
       "id": "vivian",
       "name": "비비안",
       "image_thumb": "images/vivian-thumb.webp",

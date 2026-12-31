@@ -18,16 +18,33 @@ test('삼상균형 복각은 사야·머피·타비 순서로 한국 시간 10�
     const ids = rows => Array.from(rows, row => row.id);
     const expected = ['saya', 'murphy', 'tawil'];
     const catalog = require('../data/character_manifest.json');
-    const next = at('2026-12-31T08:00:00Z').next;
+    const next = at('2026-12-31T08:00:00Z').nextReruns;
     assert.deepEqual(ids(next), expected);
     for (const row of next) {
         assert.equal(row.kind, 'rerun');
         assert.equal(row.name, catalog.find(character => character.id === row.id).name);
     }
-    assert.deepEqual(ids(at('2027-01-18T00:59:59Z').next), expected);
-    assert.deepEqual(ids(at('2027-01-18T01:00:00Z').current), expected);
-    assert.deepEqual(ids(at('2027-02-15T00:59:59Z').current), expected);
+    const reruns = time => at(time).current.filter(row => row.kind === 'rerun');
+    assert.deepEqual(ids(at('2027-01-18T00:59:59Z').nextReruns), expected);
+    assert.deepEqual(ids(reruns('2027-01-18T01:00:00Z')), expected);
+    assert.deepEqual(ids(reruns('2027-02-15T00:59:59Z')), expected);
     assert.deepEqual(ids(at('2027-02-15T01:00:00Z').current).filter(id => expected.includes(id)), []);
+});
+
+test('저무는 별·틴커트의 신규 픽업과 삼상균형 복각을 독립적으로 표시한다', () => {
+    const at = time => context.normalizeScheduleBuckets(schedule.current_pickups, schedule.next_pickups, new Date(time));
+    const before = at('2027-01-04T00:59:59Z');
+    const [pickup] = before.nextReleases;
+    assert.equal(pickup.name, '저무는 별·틴커트');
+    assert.equal(pickup.kind, 'release');
+    assert.notEqual(pickup.id, 'tinct');
+    assert.deepEqual(Array.from(before.nextReruns, row => row.id), ['saya', 'murphy', 'tawil']);
+    assert.ok(at('2027-01-04T01:00:00Z').current.includes(pickup));
+    assert.equal(at('2027-01-04T01:00:00Z').nextChange, Date.parse('2027-01-18T01:00:00Z'));
+    assert.equal(at('2027-01-18T01:00:00Z').nextChange, Date.parse('2027-02-01T01:00:00Z'));
+    assert.ok(at('2027-01-18T01:00:00Z').current.includes(pickup));
+    assert.ok(at('2027-02-01T00:59:59Z').current.includes(pickup));
+    assert.ok(!at('2027-02-01T01:00:00Z').current.includes(pickup));
 });
 
 test('원본 월별 표의 34명·100건과 출시 및 복각 차수가 모두 일치한다', () => {
