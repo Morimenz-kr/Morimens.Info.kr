@@ -187,7 +187,7 @@
                 meta.append(
                     createElement('span', 'rerun-date-time', `${item.start_date} ${item.start_time} ~`),
                     ' ',
-                    createElement('span', 'rerun-date-time', `${item.end_date} ${item.end_time} (한국 시간)`)
+                    createElement('span', 'rerun-date-time', `${item.end_date} ${item.end_time}`)
                 );
             } else {
                 meta.textContent = formatSchedulePeriod(item);
