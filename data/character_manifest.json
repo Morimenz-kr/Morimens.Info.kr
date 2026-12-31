@@ -701,6 +701,25 @@
     "client_id": 15579
   },
   {
+    "id": "tinct_genesis",
+    "client_id": 147397,
+    "name": "저무는 별·틴커트",
+    "name_en": "Tinct: Vespera",
+    "grade": "ur",
+    "relems": "ultra",
+    "class": "warden",
+    "image_thumb": "images/tinct_genesis-thumb.png",
+    "image_tide": "images/tinct_genesis/card.png",
+    "name_aliases": [
+      "저무는 별 틴커트",
+      "저무는별틴커트"
+    ],
+    "release_date": "2027-01-04",
+    "pending_data": [
+      "growth"
+    ]
+  },
+  {
     "id": "jenkin",
     "name": "젠킨",
     "image_thumb": "images/client_art/thumb/jenkin-7cb1a3e7f4.webp",
@@ -829,24 +848,5 @@
       "오지에"
     ],
     "client_id": 15585
-  },
-  {
-    "id": "tinct_genesis",
-    "client_id": 147397,
-    "name": "저무는 별·틴커트",
-    "name_en": "Tinct: Vespera",
-    "grade": "ur",
-    "relems": "ultra",
-    "class": "warden",
-    "image_thumb": "images/tinct_genesis-thumb.png",
-    "image_tide": "images/tinct_genesis/card.png",
-    "name_aliases": [
-      "저무는 별 틴커트",
-      "저무는별틴커트"
-    ],
-    "release_date": "2027-01-04",
-    "pending_data": [
-      "growth"
-    ]
   }
 ]

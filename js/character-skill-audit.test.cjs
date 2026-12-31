@@ -34,6 +34,39 @@ const display = (row, stage = 0, level = 6) => {
     return api.interpolateEffect(variant.effect, variant.levels, level);
 };
 
+test('초차원 각성체는 저무는 별·틴커트를 포함해 가나다순으로 표시한다', () => {
+    const names = require('../data/character_manifest.json').filter(row => row.relems === 'ultra').map(row => row.name);
+    assert.ok(names.includes('저무는 별·틴커트'));
+    assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'ko')));
+});
+
+test('저무는 별·틴커트의 돌파 효과는 해당 단계부터 누적되고 파생 카드와 초월 폭발에도 적용된다', () => {
+    const {skills: [strike, guard, song, veil, realm, burst], derivedCards: [light, neon]} = data.tinct_genesis;
+    for (const card of [strike, song]) {
+        assert.doesNotMatch(display(card), /치명타율/);
+        assert.match(display(card, 1), /치명타율.*10%.*치명타 피해 1%당 0.1%/);
+    }
+    for (const card of [strike, guard]) {
+        assert.doesNotMatch(display(card, 1), /소멸/);
+        assert.match(display(card, 2), /초차원 공간 발동 또는 소멸.*한 번 더/);
+    }
+    assert.match(display(veil, 1), /방어막 배율이 10%/);
+    for (const card of [burst, over('tinct_genesis')]) {
+        assert.doesNotMatch(display(card, 2), /250%/);
+        assert.match(display(card, 3), /100%.*방어막 배율.*50%p.*3회.*250%/);
+    }
+    for (const card of [light, neon]) {
+        assert.doesNotMatch(display(card, 2), /비용이 1 감소/);
+        assert.match(display(card, 3), /비용이 1 감소.*50%p/);
+    }
+    for (const card of [realm, light]) {
+        assert.doesNotMatch(display(card, 14), /200%/);
+        assert.match(display(card, 15), /소멸 충전 후 다음 환광.*200%/);
+    }
+    assert.match(display(realm, 15), /신기루 1중첩당 행동력 1/);
+    assert.match(display(light, 15), /50%p.*200%/);
+});
+
 test('전체 각성체의 기본·변환 스킬은 안정 ID를 가지며 초한 원본과 연결된다', () => {
     assert.equal(Object.keys(data).length, 64);
     let count = 0;
