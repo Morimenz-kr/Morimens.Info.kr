@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-31",
   "source": "https://docs.google.com/spreadsheets/d/1gRDzdVHGfCC4qjt5aZYKuU9FWEfWdqREztNGeiczmRk/edit?gid=653016488#gid=653016488",
   "daily_rerun": {
     "starts_at": "2026-11-30T10:00:00+09:00",
@@ -980,6 +980,39 @@
       "timezone": "Asia/Seoul",
       "kind": "rerun",
       "source_note": "사용자 제공 한국어 공식 공지 이미지 (2026-10-18 확인)"
+    },
+    {
+      "id": "saya",
+      "name": "사야",
+      "start_date": "2027-01-18",
+      "start_time": "10:00",
+      "end_date": "2027-02-15",
+      "end_time": "10:00",
+      "timezone": "Asia/Seoul",
+      "kind": "rerun",
+      "source_note": "사용자 제공 한국어 복각 공지 이미지 「삼상균형」 (2026-12-31 확인)"
+    },
+    {
+      "id": "murphy",
+      "name": "머피",
+      "start_date": "2027-01-18",
+      "start_time": "10:00",
+      "end_date": "2027-02-15",
+      "end_time": "10:00",
+      "timezone": "Asia/Seoul",
+      "kind": "rerun",
+      "source_note": "사용자 제공 한국어 복각 공지 이미지 「삼상균형」 (2026-12-31 확인)"
+    },
+    {
+      "id": "tawil",
+      "name": "타비",
+      "start_date": "2027-01-18",
+      "start_time": "10:00",
+      "end_date": "2027-02-15",
+      "end_time": "10:00",
+      "timezone": "Asia/Seoul",
+      "kind": "rerun",
+      "source_note": "사용자 제공 한국어 복각 공지 이미지 「삼상균형」 (2026-12-31 확인)"
     }
   ]
 }

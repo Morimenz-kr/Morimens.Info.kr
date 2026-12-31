@@ -7,11 +7,28 @@ const vm = require('node:vm');
 const context = vm.createContext({ document: { getElementById: () => ({}) } });
 const source = fs.readFileSync(path.join(__dirname, 'rerun_schedule.js'), 'utf8');
 vm.runInContext(source.replace('    initialize();',
-    '    Object.assign(globalThis, { collectLastAppearances, mergeScheduleHistory, getDailyRerun });'), context);
+    '    Object.assign(globalThis, { collectLastAppearances, mergeScheduleHistory, getDailyRerun, normalizeScheduleBuckets });'), context);
 const collect = context.collectLastAppearances;
 const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/rerun_schedule.json'), 'utf8'));
 const schedules = [...schedule.current_pickups, ...schedule.next_pickups];
 const now = new Date('2026-10-29T03:00:00Z');
+
+test('삼상균형 복각은 사야·머피·타비 순서로 한국 시간 10시에 시작하고 종료한다', () => {
+    const at = time => context.normalizeScheduleBuckets(schedule.current_pickups, schedule.next_pickups, new Date(time));
+    const ids = rows => Array.from(rows, row => row.id);
+    const expected = ['saya', 'murphy', 'tawil'];
+    const catalog = require('../data/character_manifest.json');
+    const next = at('2026-12-31T08:00:00Z').next;
+    assert.deepEqual(ids(next), expected);
+    for (const row of next) {
+        assert.equal(row.kind, 'rerun');
+        assert.equal(row.name, catalog.find(character => character.id === row.id).name);
+    }
+    assert.deepEqual(ids(at('2027-01-18T00:59:59Z').next), expected);
+    assert.deepEqual(ids(at('2027-01-18T01:00:00Z').current), expected);
+    assert.deepEqual(ids(at('2027-02-15T00:59:59Z').current), expected);
+    assert.deepEqual(ids(at('2027-02-15T01:00:00Z').current).filter(id => expected.includes(id)), []);
+});
 
 test('원본 월별 표의 34명·100건과 출시 및 복각 차수가 모두 일치한다', () => {
     const reference = require('./fixtures/rerun-history-20261030.json');
