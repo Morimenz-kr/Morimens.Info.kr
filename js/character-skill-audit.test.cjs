@@ -57,6 +57,17 @@ const display = (row, stage = 0, level = 6) => {
     return api.interpolateEffect(variant.effect, variant.levels, level);
 };
 
+test('환광은 비용과 광기 효과가 바뀌어도 보존·소모 툴팁을 유지한다', () => {
+    const tips = require('../data/db_tooltips.json');
+    const light = data.tinct_genesis.derivedCards.find(card => card.name === '환광');
+    for (const stage of [0, 3, 15]) {
+        const html = api.renderRichText(display(light, stage), tips);
+        for (const keyword of ['보존', '소모', '신기루']) {
+            assert.ok(html.includes(`data-keyword="${keyword}"`), `${stage}돌 ${keyword}`);
+        }
+    }
+});
+
 test('초차원 각성체는 저무는 별·틴커트를 포함해 가나다순으로 표시한다', () => {
     const names = require('../data/character_manifest.json').filter(row => row.relems === 'ultra').map(row => row.name);
     assert.ok(names.includes('저무는 별·틴커트'));
