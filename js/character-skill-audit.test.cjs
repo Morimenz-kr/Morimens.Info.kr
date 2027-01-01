@@ -317,11 +317,11 @@ test('모든 캐릭터의 카드 레벨 및 돌파별 표시 문장과 스킬 �
         for (const card of [...kit.skills, ...kit.derivedCards || [], ...kit.enlighten]) {
             for (const choice of card.variants || [card]) {
                 if (!choice.effect) continue;
-                const stages = [0, ...(choice.breakthroughs || []).map(change => change.stage)];
+                const stages = Array.from({ length: 16 }, (_, stage) => stage);
                 for (const stage of stages) for (let level = 1; level <= 6; level++) {
                     const text = display(choice, stage, level);
                     const where = [id, choice.name, stage, level].join('/');
-                    assert.doesNotMatch(text, /undefined|NaN|\b[lmn]\b|\{[a-zA-Z]\w*\}|(?:공격력|방어력|체력)×\d|반격>\s*공격력/, where);
+                    assert.doesNotMatch(text, /undefined|NaN|%pt|%점|\b[lmn]\b|\{[a-zA-Z]\w*\}|(?:공격력|방어력|체력)×\d|반격>\s*공격력/, where);
                     for (const [, tag] of text.matchAll(/<([a-zA-Z0-9_]+):/g)) {
                         assert.ok(tips[tag], where + '/' + tag);
                         if (tips[tag].icon) assert.ok(fs.existsSync(path.join(__dirname, '..', tips[tag].icon)), tag);
@@ -351,4 +351,16 @@ test('파인트의 승급·돌파 죽음 저항은 반격과 상한에만 적용
 test('아그리파의 인장 보정은 포식 뒤의 방어막과 중독에만 적용된다', () => {
     const text = api.applyGrowthFormula(display(over('agrippa')), 4667, 0, {blackcoin_upgrade_per: 3});
     assert.match(text, /20%.*4%.*81\.2%.*154\.5%/);
+});
+
+test('혈쇄·히로 초월 폭발의 출혈과 피해는 기본 폭발과 같고 3돌부터 방어막을 파괴한다', () => {
+    const kit = data.helot_catena;
+    for (const stage of [0, 2, 3, 15]) for (let level = 1; level <= 6; level++) {
+        const text = display(over('helot_catena'), stage, level);
+        assert.ok(text.startsWith(display(kit.skills.find(row => row.type === '광기 폭발'), stage, level)));
+        assert.ok(text.includes('공격력의 ' + (80 + 20 * level) + '%에 해당하는 피해'));
+        assert.ok(text.includes('진홍빛 광열 1중첩마다 출혈 부여 비율이 0.25%p'));
+        assert.equal(text.includes('방어막을 파괴'), stage >= 3);
+        assert.match(text, /「원한 발산」 1장과 「선혈의 사슬」 1장/);
+    }
 });
