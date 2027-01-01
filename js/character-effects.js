@@ -397,9 +397,7 @@
     }
 
     function updateStarlight(container, context) {
-        const equipment = container.querySelector('[data-crit-equipment]');
-        const values = starlightStats(context.starlight, context.level, context.potency,
-            equipment?.validity.valid ? equipment.valueAsNumber || 0 : 0);
+        const values = starlightStats(context.starlight, context.level, context.potency);
         context.level = Math.min(context.level, values.maxLevel);
         const soul = Number(container.querySelector('[data-scaling-trait="soul"] select')?.value ?? context.soul ?? 0);
         const spirit = Number(container.querySelector('[data-scaling-trait="spirit"] select')?.value ?? context.spirit ?? 0);
@@ -414,12 +412,6 @@
             slider.max = values.maxLevel;
             slider.value = context.level;
             container.querySelector('.character-stat-selected-level').max = values.maxLevel;
-            const line = container.querySelector('[data-starlight-summary]');
-            line.textContent = `${values.rank}승급 · 레벨 상한 ${values.maxLevel} · 치명타 피해 ${values.crit}% · 은열쇠 충전 등급 ${values.charge}`;
-            if (values.bonus) line.textContent += ` · 명령 카드 치명타율 +${values.bonus}%p · 환광의 장막·프리즘 환상 방어막 ×${values.multiplier}`;
-            const trait = level => level ? `Lv.${level}` : '미적용';
-            container.querySelector('[data-trait-summary]').textContent =
-                `영혼 적성${soul ? '(성신편)' : ''} ${trait(soul)} · 내재 영격 ${trait(spirit)}\n체력 ${values.stats.physique} · 공격 ${values.stats.attack} · 방어 ${values.stats.defense}`;
         }
         return values;
     }
@@ -1359,10 +1351,6 @@
         });
 
         container.addEventListener('input', event => {
-            if (event.target.matches('[data-crit-equipment]')) {
-                updateStatScaling(container);
-                return;
-            }
             if (event.target.matches('.character-dimension-research-level')) {
                 const card = event.target.closest('[data-research-levels]');
                 const level = Number(event.target.value);
@@ -1483,11 +1471,6 @@
             </div>
             <div class="character-effect-panel active" data-effect-content="skills" role="tabpanel">
                 ${renderStatControls(entry)}
-                ${character.starlight ? `<div class="starlight-stats">
-                    <label>명륜·비밀계약 추가 치명타 피해 <input data-crit-equipment type="number" min="0" step="any" inputmode="decimal" value="0"> %</label>
-                    <output data-starlight-summary></output>
-                    <output data-trait-summary></output>
-                </div>` : ''}
                 ${skills.length ? `
                     <div class="character-effect-list">
                         ${skills.map((skill, index) => renderSkill(skill, index)).join('')}

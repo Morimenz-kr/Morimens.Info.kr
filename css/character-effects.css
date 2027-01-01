@@ -800,24 +800,3 @@
 .character-combat-amount--madness { color: #b6ad65; }
 .character-combat-amount--healing { color: #77c68e; }
 .character-combat-amount--key-energy { color: #fff; }
-.starlight-stats {
-    display: grid;
-    gap: .4rem;
-    margin: 0 0 1rem;
-    font-size: .875rem;
-    line-height: 1.6;
-    color: #dddde3;
-    overflow-wrap: anywhere;
-}
-.starlight-stats input {
-    width: 5rem;
-    min-height: 2.25rem;
-    font-size: 1rem;
-    color: inherit;
-    background: #18181c;
-    border: 1px solid #72727a;
-    border-radius: .4rem;
-    text-align: center;
-}
-.starlight-stats output { color: #ffda74; }
-.starlight-stats [data-trait-summary] { color: #dddde3; white-space: pre-line; }

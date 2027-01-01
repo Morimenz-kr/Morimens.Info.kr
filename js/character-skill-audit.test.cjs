@@ -45,6 +45,10 @@ test('RES55 저무는 별·틴커트의 파생 카드, 특성, 차원 영상과 
     assert.deepEqual(kit.derivedCards.map(row => row.name), ['환광', '네온']);
     assert.deepEqual(kit.traits.map(row => row.levels?.length ?? 1), [10, 12, 5, 1]);
     assert.match(kit.traits[0].levels[9].description, /500점/);
+    assert.match(kit.traits.find(row => row.name === '역방향 붕괴').effect, /저무는 별·틴커트가 파티에 있을 때/);
+    assert.match(kit.dimensionalImage.effect, /저무는 별·틴커트가 광기 15/);
+    assert.match(require('../data/silverkey_list.json').find(row => row.clientItemId === 147549).description,
+        /저무는 별·틴커트가 있으면.*저무는 별·틴커트의 명령 카드/);
     assert.equal(kit.dimensionalImage.clientRelicId, 147547);
     assert.deepEqual(kit.baseAttributes, {physique: 26, attack: 32, defense: 19});
     const equipment = [...require('../data/wheel_list.json'), ...require('../data/silverkey_list.json')]
