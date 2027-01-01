@@ -62,6 +62,7 @@ test('RES55 신기루 공허화, 카드 속성, 메아리 증식 비용과 영�
     const {skills: [hit, , song, veil, realm], derivedCards: [light, neon], traits} = data.tinct_genesis;
     assert.match(hit.effect, /전방의 적/);
     assert.match(song.effect, /보존.*공명 3.*성신편.*예비 1/);
+    assert.equal(traits[0].name, '영혼 적성');
     assert.match(veil.effect, /턴당 유일/);
     assert.doesNotMatch(veil.effect, /보존|소모/);
     assert.match(realm.effect, /보존.*예비 1.*광기 폭발 기본 소모량의 25%/);
