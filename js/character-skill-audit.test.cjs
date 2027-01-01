@@ -65,7 +65,8 @@ test('RES55 신기루 공허화, 카드 속성, 메아리 증식 비용과 영�
     assert.equal(traits[0].name, '영혼 적성');
     assert.match(veil.effect, /턴당 유일/);
     assert.doesNotMatch(veil.effect, /보존|소모/);
-    assert.match(realm.effect, /보존.*예비 1.*광기 폭발 기본 소모량의 25%/);
+    assert.match(display(realm, 0, 1), /보존.*예비 1.*광기 폭발 기본 소모량의 25%/);
+    assert.match(display(realm), /50%인 광기 75/);
     for (const card of [realm, light]) {
         const html = api.renderRichText(card.effect, tips);
         assert.match(html, /data-keyword="공허화"/);
@@ -75,7 +76,8 @@ test('RES55 신기루 공허화, 카드 속성, 메아리 증식 비용과 영�
     for (const card of [light, neon]) {
         assert.deepEqual([0, 2, 3, 15, 0].map(stage => api.getBreakthroughVariant(card, stage).cost.value), [1, 1, 0, 0, 1]);
     }
-    assert.match(display(light, 15), /소멸 충전 후 다음 환광.*고정 광기 15/);
+    assert.match(display(light, 15, 1), /소멸 충전 후 다음 환광.*고정 광기 15/);
+    assert.match(display(light, 15, 6), /소멸 충전 후 다음 환광.*고정 광기 30/);
     for (const row of traits[0].levels) {
         assert.match(row.description, /탐색당 1회.*부활 직후 HP.*올리며 최소 1/);
         assert.ok(row.description.includes(`턴 시작 시 HP의 ${row.level * 10}%`));
@@ -110,6 +112,9 @@ test('저무는 별·틴커트의 돌파 효과는 해당 단계부터 누적되
         assert.match(display(card, 2), /초차원 공간 발동 또는 소멸.*한 번 더/);
     }
     assert.match(display(veil, 1), /방어막 배율이 10%/);
+    assert.doesNotMatch(display(burst, 6), /각 각성체당/);
+    assert.match(display(burst, 7), /각 각성체당 최대 한 장/);
+    assert.match(data.tinct_genesis.traits[0].levels[9].description, /160%.*480%/);
     for (const card of [burst, over('tinct_genesis')]) {
         assert.doesNotMatch(display(card, 2), /250%/);
         assert.match(display(card, 3), /100%.*방어막 배율.*50%p.*3회.*250%/);

@@ -373,8 +373,36 @@
         return parts;
     }
 
+    function starlightStats(rule, level, potency, equipment = 0) {
+        const maxLevel = 60 + (potency >= 11 ? 5 : 0) + (potency >= 15 ? 5 : 0);
+        const rank = Math.min(5, Math.floor((level - 1) / 10));
+        const steps = rank + Math.max(0, potency - 3);
+        const crit = Number((rule.baseCritDamage + steps * rule.critPerStep + equipment).toFixed(4));
+        const charge = Number((rule.baseCharge + steps * rule.chargePerStep).toFixed(1));
+        const bonus = potency >= 1 ? Number((10 + crit / 10).toFixed(5)) : 0;
+        return { maxLevel, rank, crit, charge, bonus, multiplier: Number((1 + bonus / 100).toFixed(7)) };
+    }
+
+    function updateStarlight(container, context) {
+        const equipment = container.querySelector('[data-crit-equipment]');
+        const values = starlightStats(context.starlight, context.level, context.potency,
+            equipment?.validity.valid ? equipment.valueAsNumber || 0 : 0);
+        context.level = Math.min(context.level, values.maxLevel);
+        const slider = container.querySelector('.character-stat-level');
+        if (slider) {
+            slider.max = values.maxLevel;
+            slider.value = context.level;
+            container.querySelector('.character-stat-selected-level').max = values.maxLevel;
+            const line = container.querySelector('[data-starlight-summary]');
+            line.textContent = `${values.rank}승급 · 레벨 상한 ${values.maxLevel} · 치명타 피해 ${values.crit}% · 은열쇠 충전 등급 ${values.charge}`;
+            if (values.bonus) line.textContent += ` · 명령 카드 치명타율 +${values.bonus}%p · 환광의 장막·프리즘 환상 방어막 ×${values.multiplier}`;
+        }
+        return values;
+    }
+
     function updateStatScaling(container, context = statContexts.get(container)) {
         if (!context?.entry) return;
+        const starlight = context.starlight && updateStarlight(container, context);
         container.querySelectorAll('.character-stat-amount').forEach(node => node.replaceWith(document.createTextNode(node.dataset.statFormula)));
         container.normalize();
         const stats = context.entry.levels.find(row => row.level === context.level);
@@ -382,7 +410,7 @@
         const output = container.querySelector('.character-stat-selected-level');
         if (output) output.value = context.level;
         const slider = container.querySelector('.character-stat-level');
-        if (slider) slider.style.setProperty('--range-fill', `${(context.level - 1) / Math.max(1, context.entry.maxLevel - 1) * 100}%`);
+        if (slider) slider.style.setProperty('--range-fill', `${(context.level - 1) / Math.max(1, (starlight?.maxLevel ?? context.entry.maxLevel) - 1) * 100}%`);
         container.querySelectorAll('.character-trait-card[data-effect-definition]').forEach(scope => {
             const effect = JSON.parse(scope.dataset.effectDefinition);
             const growth = effect.talentAttributeGrowth;
@@ -409,6 +437,10 @@
             let displayStats = stats;
             const scope = node.parentElement.closest('[data-effect-definition]');
             const definition = scope ? JSON.parse(scope.dataset.effectDefinition || '{}') : {};
+            if (starlight?.bonus && context.starlight.shieldSources.includes(definition.sourceId)) {
+                // Apply the multiplier to the unrounded skill value, including the overburst.
+                displayStats = {...stats, defense: stats.defense * starlight.multiplier};
+            }
             if (definition.potencyFixedDamage && context.potency >= 1) {
                 const rank = Math.min(5, Math.max(0, Math.ceil(context.level / 10) - 1));
                 let recharge = context.entry.configuredNonLevelAttributes?.ulti_energy_plus_3 || 0;
@@ -535,7 +567,7 @@
         syncDerivedLevels(container);
     }
 
-    function syncDerivedLevels(container) {
+    function syncDerivedLevels(container, changedSource) {
         const context = statContexts.get(container);
         if (!context) return;
         const roots = [...container.querySelectorAll('[data-effect-content="skills"] > .character-effect-list > .character-effect-card')]
@@ -553,7 +585,17 @@
             const definition = JSON.parse(scope.dataset.effectDefinition);
             let level;
             let title;
-            if (sharedRule?.targetIds.includes(definition.sourceId)) {
+            if (context.starlight && definition.levelSourceIds?.length > 1) {
+                if (definition.levelSourceIds.includes(changedSource?.sourceId)) {
+                    const source = roots.find(({ effect }) => effect.sourceId === changedSource.sourceId);
+                    select.value = source.scope.querySelector('.character-effect-level-select').value;
+                    syncLevelButtons(scope);
+                    const variant = getBreakthroughVariant(definition, context.potency);
+                    scope.querySelector('.character-effect-description').innerHTML =
+                        renderRichText(interpolateEffect(variant.effect, variant.levels, select.value));
+                }
+                return;
+            } else if (sharedRule?.targetIds.includes(definition.sourceId)) {
                 level = sharedLevel;
                 title = `기본 스킬을 합계 ${sharedRule.upgradesPerLevel}회 강화할 때마다 레벨이 1 오릅니다.`;
             } else {
@@ -1187,6 +1229,10 @@
         });
 
         container.addEventListener('input', event => {
+            if (event.target.matches('[data-crit-equipment]')) {
+                updateStatScaling(container);
+                return;
+            }
             if (event.target.matches('.character-dimension-research-level')) {
                 const card = event.target.closest('[data-research-levels]');
                 const level = Number(event.target.value);
@@ -1231,7 +1277,7 @@
                     plainKeywords: effect.plainKeywords
                 });
                 updateStatScaling(container);
-                syncDerivedLevels(container);
+                syncDerivedLevels(container, effect);
             }
         });
 
@@ -1287,7 +1333,7 @@
 
         const entry = options.growth ?? baseStatGrowth(character.baseAttributes);
         const sharedSkillUpgradeLevel = character.sharedSkillUpgradeLevel;
-        statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60), potency: 0, sharedSkillUpgradeLevel });
+        statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60), potency: 0, sharedSkillUpgradeLevel, starlight: character.starlight });
         const { skills, enlighten, enlightenSkills } = classifyCharacterEffects(character);
         const traits = character.traits || [];
         const derivedCards = (character.derivedCards || []).filter(card => !card.automatic);
@@ -1301,6 +1347,10 @@
             </div>
             <div class="character-effect-panel active" data-effect-content="skills" role="tabpanel">
                 ${renderStatControls(entry)}
+                ${character.starlight ? `<div class="starlight-stats">
+                    <label>명륜·비밀계약 추가 치명타 피해 <input data-crit-equipment type="number" min="0" step="any" inputmode="decimal" value="0"> %</label>
+                    <output data-starlight-summary></output>
+                </div>` : ''}
                 ${skills.length ? `
                     <div class="character-effect-list">
                         ${skills.map((skill, index) => renderSkill(skill, index)).join('')}
@@ -1348,6 +1398,7 @@
         interpolateEffect,
         baseStatGrowth,
         statScaledParts,
+        starlightStats,
         sanitizeDisplayedEffect,
         renderBreakthroughBadges,
         renderEffectBody,

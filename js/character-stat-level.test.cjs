@@ -16,10 +16,32 @@ test('저무는 별·틴커트의 기본치 환산은 같은 속성 원본값의
         assert.equal(stats.attack, growth.characters.alva.levels[index].attack);
         assert.equal(stats.defense, growth.characters['24'].levels[index].defense);
     }
-    const amount = (name, level) => api.statScaledParts(
-        [...kit.skills, ...kit.derivedCards].find(row => row.name === name).effect, levels[level - 1])[0].amount;
+    const amount = (name, level) => {
+        const row = [...kit.skills, ...kit.derivedCards].find(row => row.name === name);
+        return api.statScaledParts(api.interpolateEffect(row.effect, row.levels, 1), levels[level - 1])[0].amount;
+    };
     assert.deepEqual([1,60,90].map(level => amount('타격', level)), [3,13,18]);
     assert.deepEqual(['방어','장송곡','환광의 장막','프리즘 환상','네온'].map(name => amount(name,60)), [8,51,27,91,6]);
+});
+test('별빛 합성은 승급·계령·장비 치명타 피해로 두 방어막에 곱산하며 반올림은 마지막에 한다', () => {
+    const kit = effects.tinct_genesis;
+    const stats = (stage, gear = 0) => api.starlightStats(kit.starlight, 60, stage, gear);
+    assert.equal(stats(0).multiplier, 1);
+    assert.equal(stats(1).crit, 64.4);
+    assert.equal(stats(1).multiplier, 1.1644);
+    assert.equal(stats(4).crit, 66.8);
+    assert.equal(stats(15).crit, 93.2);
+    assert.equal(stats(15).charge, 36.6);
+    assert.deepEqual([0, 10, 11, 14, 15].map(stage => stats(stage).maxLevel), [60, 60, 65, 65, 70]);
+    const shields = (stage, defense, gear, level) => [kit.skills[3], kit.skills[5], kit.enlighten[3]].map(row => {
+        assert.ok(kit.starlight.shieldSources.includes(row.sourceId));
+        const text = api.interpolateEffect(row.effect, row.levels, level);
+        return api.statScaledParts(text, {defense: defense * stats(stage, gear).multiplier})[0].amount;
+    });
+    assert.deepEqual(shields(0, 100, 35.6, 6), [70, 240, 240]);
+    assert.deepEqual(shields(1, 100, 35.6, 6), [84, 288, 288]);
+    assert.deepEqual(shields(1, 76, 0, 1), [31, 106, 106]);
+    assert.deepEqual(shields(1, 76, 0, 6), [62, 212, 212]);
 });
 test('기본 Lv.60의 공격력·방어력·체력 계수를 각각 환산한다',()=>{
  const stats=growth.characters.tulu.levels[59];
