@@ -1135,16 +1135,16 @@ test('현재 융재의 상태 기믹은 전체 각성체 데이터에서 확인�
     assert.match(mechanicText(149069), /봉인/);
     assert.match(mechanicText(149070), /손상/);
 
-    assert.match(characterEffects.vortice.skills.find(skill => skill.name === '심연! 소용돌이! 대포!').effect, /모든 카드의 연소 상태를 해제/);
-    assert.match(characterEffects.caraboo.skills.find(skill => skill.name === '짜잔☆요정님 등장!').effect, /모든 카드의 연소 상태를 해제/);
+    assert.match(characterEffects.vortice.skills.find(skill => skill.name === '심연! 소용돌이! 포!').effect, /모든 카드의 연소 상태를 해제/);
+    assert.match(characterEffects.caraboo.skills.find(skill => skill.name === '짜잔★요정님 등장!').effect, /모든 카드의 연소 상태를 해제/);
     assert.match(characterEffects['kathigu-ra'].traits.find(trait => trait.name === '영혼 단련').effect, /손패의 모든 \[연소\] 상태를 제거/);
     assert.match(characterEffects.arachne.skills.find(skill => skill.name === '운명, 이로써 고하노라').effect, /모든 손패의 둔화 상태를 제거/);
-    assert.match(characterEffects.karen.skills.find(skill => skill.name === '손님, 천천히 드세요!').effect, /손패의 모든 둔화 상태를 제거/);
+    assert.match(characterEffects.karen.skills.find(skill => skill.name === '맛있게 드세요!').effect, /손패의 모든 둔화 상태를 제거/);
     assert.match(characterEffects.celeste.skills.find(skill => skill.name === '순백의 꿈').effect, /손패의 둔화 상태를 제거/);
     assert.match(characterEffects.alva.skills.find(skill => skill.name === '임전 태세').effect, /모든 각성체의 봉인 상태를 해제/);
     assert.match(characterEffects.sanga.skills.find(skill => skill.name === '폐쇄적 창작').effect, /자신의 손상 상태를 해제/);
     assert.match(characterEffects.tinct.skills.find(skill => skill.name === '진혼곡').effect, /자신의 손상, 허약, 취약 상태를 해제/);
-    assert.match(characterEffects.helot.skills.find(skill => skill.name === '절망 속의 생존').effect, /자신의 허약 및 비영구 힘 감소 상태를 해제/);
+    assert.match(characterEffects.helot.skills.find(skill => skill.name === '절체절명의 순간').effect, /자신의 허약 및 비영구 힘 감소 상태를 해제/);
     assert.match(characterEffects.faros.skills.find(skill => skill.name === '잃어버린 고대의 도시').effect, /자신의 취약 상태를 해제/);
 
     assert.match(source, /손상: \['sanga', 'faint', 'winkle', 'erica', 'tinct', 'ogier'\]/);

@@ -1,6 +1,6 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TuluStarChase=api;})(typeof window==='undefined'?globalThis:window,function(){
     const instances=new WeakMap();
-    const names=['재앙의 별','성벽의 별','응집의 별'];
+    const names=['안타레스','스쿠툼','플레이아데스'];
     const number=n=>Math.round(n).toLocaleString('ko-KR');
     function calculate({stars,attack,defense,skillLevel=6,memory=0,memoryAmp=0,tentacle=0,tentacleRealmBonus=0,greenBoost=0,potency=0,recharge=0,extraHits=0,coefficients}){
         if(stars.length!==3||stars.some(s=>![1,2,3].includes(s.type)||!Number.isInteger(s.rank)||s.rank<1||s.rank>5))throw new RangeError('성상 세 장의 종류와 광휘를 확인하세요.');

@@ -10610,7 +10610,7 @@
         {
           "type": 2,
           "talentId": 74129,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -12728,7 +12728,7 @@
         {
           "type": 2,
           "talentId": 122481,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -14846,7 +14846,7 @@
         {
           "type": 2,
           "talentId": 148885,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -21258,7 +21258,7 @@
         {
           "type": 2,
           "talentId": 145381,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -31964,7 +31964,7 @@
         {
           "type": 2,
           "talentId": 74110,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -38418,7 +38418,7 @@
         {
           "type": 2,
           "talentId": 78620,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -40536,7 +40536,7 @@
         {
           "type": 2,
           "talentId": 74140,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -53476,7 +53476,7 @@
         {
           "type": 2,
           "talentId": 78911,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -59888,7 +59888,7 @@
         {
           "type": 2,
           "talentId": 130920,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -62006,7 +62006,7 @@
         {
           "type": 2,
           "talentId": 141303,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -70158,7 +70158,7 @@
         {
           "slot": "Slot_Awake",
           "skillId": 125373,
-          "name": "불몽향의 주인",
+          "name": "불몽경의 주인",
           "maxLevel": 6,
           "steps": [
             {
@@ -70536,7 +70536,7 @@
         {
           "type": 2,
           "talentId": 125362,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -81300,7 +81300,7 @@
         {
           "type": 2,
           "talentId": 78623,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -89830,7 +89830,7 @@
         {
           "type": 2,
           "talentId": 74102,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -93594,7 +93594,7 @@
         {
           "slot": "Slot_Skill2",
           "skillId": 4010,
-          "name": "끝없는 원한",
+          "name": "원념",
           "maxLevel": 6,
           "steps": [
             {
@@ -94066,7 +94066,7 @@
         {
           "type": 2,
           "talentId": 74134,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -110734,7 +110734,7 @@
         {
           "slot": "Slot_Skill1",
           "skillId": 89782,
-          "name": "어둠 속의 비행",
+          "name": "기나긴 밤을 가르며",
           "maxLevel": 6,
           "steps": [
             {
@@ -110828,7 +110828,7 @@
         {
           "slot": "Slot_Skill2",
           "skillId": 89781,
-          "name": "태양을 가리는 깃털",
+          "name": "태양을 가리는 날개",
           "maxLevel": 6,
           "steps": [
             {
@@ -111016,7 +111016,7 @@
         {
           "slot": "Slot_Super",
           "skillId": 89778,
-          "name": "고독한 새의 각오",
+          "name": "불굴의 고독한 새",
           "maxLevel": 6,
           "steps": [
             {
@@ -115594,7 +115594,7 @@
         {
           "type": 2,
           "talentId": 78645,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -119888,7 +119888,7 @@
         {
           "type": 2,
           "talentId": 78618,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -121628,7 +121628,7 @@
         {
           "slot": "Slot_Awake",
           "skillId": 126490,
-          "name": "인형극 개막",
+          "name": "인형극장 개막",
           "maxLevel": 6,
           "steps": [
             {
@@ -122006,7 +122006,7 @@
         {
           "type": 2,
           "talentId": 78642,
-          "name": "영혼 단련",
+          "name": "영혼 적성",
           "maxLevel": 10,
           "steps": [
             {
@@ -134428,7 +134428,7 @@
         {
           "slot": "Slot_Skill2",
           "skillId": 153839,
-          "name": "옛 신의 칙령",
+          "name": "지난날의 칙령",
           "maxLevel": 6,
           "steps": [
             {
@@ -134522,7 +134522,7 @@
         {
           "slot": "Slot_Awake",
           "skillId": 153838,
-          "name": "옥좌에 군림하다",
+          "name": "왕위 군림",
           "maxLevel": 6,
           "steps": [
             {
@@ -134616,7 +134616,7 @@
         {
           "slot": "Slot_Super",
           "skillId": 153835,
-          "name": "세상을 뒤덮는 광란의 파도",
+          "name": "세상을 삼키는 파도",
           "maxLevel": 6,
           "steps": [
             {

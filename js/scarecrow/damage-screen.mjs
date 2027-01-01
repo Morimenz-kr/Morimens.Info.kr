@@ -73,7 +73,7 @@ const characterMechanics = Object.freeze({
     {key:'pain',label:'고통구원 잔여 적용 카드',stateId:117853,max:99,scope:'owner',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTAfterBoutEnd','BSTBeforeBattleEnd'],consumption:'owner command card only'},
     {key:'sinner',label:'죄인',stateId:117346,max:999999,scope:'owner',input:'current',hud:true,icon:'IconS_Buff_078.png',clear:['BSTBeforeBattleEnd'],consumption:'preserve original trigger rules'},
     {key:'polluxRepeat',label:'다음 명령 카드 추가 발동',stateId:117355,max:999999,scope:'owner',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTBeforeBattleEnd'],consumption:'next own command card'},
-    {key:'whiteNight',label:'백야의 빛을 비추며 · 남은 턴',stateId:117851,max:99,scope:'owner',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTBeforeBattleEnd'],consumption:'original duration reduction'},
+    {key:'whiteNight',label:'백야를 가르는 빛 · 남은 턴',stateId:117851,max:99,scope:'owner',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTBeforeBattleEnd'],consumption:'original duration reduction'},
   ]),
   15576: Object.freeze([
     {key:'murphyInheritance',label:'허망한 계승자 · 남은 턴',stateId:35811,max:999999999,scope:'team',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTBeforeBattleEnd'],consumption:'damage reception trigger; duration separate from sacrifice amount'},
@@ -90,7 +90,7 @@ const characterMechanics = Object.freeze({
   ]),
   77918: Object.freeze([
     {key:'weaveFate',label:'직명',stateId:134237,max:999999999,scope:'team',input:'current',hud:true,icon:'IconS_Buff_084.png',clear:[],consumption:'ultimate follow-up; actual capacity depends on growth state'},
-    {key:'weaveNet',label:'영겁의 베틀 추가 생성 · 남은 횟수',stateId:134240,max:999999999,scope:'team',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTBeforeBattleEnd'],consumption:'next eternal weaving uses'},
+    {key:'weaveNet',label:'영원한 직조 추가 생성 · 남은 횟수',stateId:134240,max:999999999,scope:'team',input:'current',hud:true,icon:'IconS_Buff_016.png',clear:['BSTBeforeBattleEnd'],consumption:'next eternal weaving uses'},
   ]),
   77921: Object.freeze([
     {key:'offering',label:'봉헌',stateId:145229,max:5,scope:'team',input:'current',hud:true,icon:'IconS_Buff_092.png',clear:['LisStageEndAfter'],consumption:'ultimate; survives battle end'},

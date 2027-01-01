@@ -24,7 +24,7 @@
         90645: { label: '인간형', counters: [
             { id: 'xu', name: '서', image: 'images/Xu-thumb.png', effect: "[도취]의 각 스택은 '인간형' 적이 입히는 피해를 1% 감소시키고, [도취]가 제거될 때 '인간형' 적의 최대 HP 1%에 해당하는 [고정 피해]를 입힌다." },
             { id: 'faint', name: '파인트', image: 'images/Faint-thumb.png', effect: "파인트의 명령 카드를 사용한 후, '인간형' 적의 힘을 파인트의 공격력 5 ~ 10%만큼 [강탈]하며, 매 턴 최대 3회 발동한다." },
-            { id: 'tinct', name: '틴커트', image: 'images/Tinct-thumb.png', effect: "'서서히 퍼지는 선율'을 사용하면 모든 '인간형' 적의 피해를 임시로 10 ~ 20% 감소시키며, 중첩할 수 없다." }
+            { id: 'tinct', name: '틴커트', image: 'images/Tinct-thumb.png', effect: "'울려 퍼지는 선율'을 사용하면 모든 '인간형' 적의 피해를 임시로 10 ~ 20% 감소시키며, 중첩할 수 없다." }
         ] },
         90646: { label: '등불 교회', counters: [
             { id: 'castor', name: '카스토르', image: 'images/Castor-thumb.png', effect: "카스토르가 '등불 교회' 적에게 부여하는 [침식]이 20 ~ 50% 증가한다." },

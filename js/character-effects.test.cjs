@@ -58,7 +58,7 @@ test('노틸라는 일반 3돌의 150%와 초한의 500%를 별도로 적용하�
             assert.doesNotMatch(text, /고정 피해가 50% 증가|550%|750%|\bn%/);
         }
     }
-    assert.match(characterEffects.interpolateEffect(over.effect, over.levels, 6), /방어력 30%.*공격력 50%/);
+    assert.match(characterEffects.interpolateEffect(over.effect, over.levels, 6), /방어력 30%.*공격력의 50%에 해당하는 반격/);
     assert.match(over.effect, /방어막 상한을 무시/);
 });
 
@@ -141,7 +141,7 @@ test('서약 오지에는 9월 24일 상향과 차원영상의 상태 상한을 
     const vowOgier = effectsData.GOgier;
     const remembrance = vowOgier.enlighten.find(item => item.name === '희미한 빛을 위한 명심');
     const finalLaw = vowOgier.enlighten.find(item => item.type === '최종 법칙');
-    const soulTraining = vowOgier.traits.find(item => item.name === '영혼 단련');
+    const soulTraining = vowOgier.traits.find(item => item.name === '영혼 적성');
 
     assert.match(remembrance.effect, /턴당 1회.*죄로 물든 창끝.*1장을 드로우/);
     assert.match(finalLaw.effect, /기본 피해가 200% 증가/);
@@ -231,8 +231,8 @@ test('타비의 만물을 꿰뚫는 이치와 힘 획득 문구가 두 화면 �
 });
 
 test('확정된 24와 님피아 돌파 수치를 단계별 전문에 적용한다', () => {
-    const chaosCut = effectsData['24'].skills.find(skill => skill.name === '혼돈의 절단');
-    const nightWave = effectsData.nymphaea.skills.find(skill => skill.name === '요동치는 밤물결');
+    const chaosCut = effectsData['24'].skills.find(skill => skill.name === '난도질');
+    const nightWave = effectsData.nymphaea.skills.find(skill => skill.name === '밤의 파도');
     const chaosCutAtOne = characterEffects.getBreakthroughVariant(chaosCut, 1);
     const nightWaveAtTwo = characterEffects.getBreakthroughVariant(nightWave, 2);
 
@@ -243,7 +243,7 @@ test('확정된 24와 님피아 돌파 수치를 단계별 전문에 적용한�
 
 test('확정된 산 1·2돌은 카드 전문과 레벨별 수치에 반영한다', () => {
     const closedCreation = effectsData.sanga.skills.find(skill => skill.name === '폐쇄적 창작');
-    const aestheticCompassion = effectsData.sanga.skills.find(skill => skill.name === '미적 연민');
+    const aestheticCompassion = effectsData.sanga.skills.find(skill => skill.name === '미의 자비');
     const closedAtOne = characterEffects.getBreakthroughVariant(closedCreation, 1);
     const compassionAtTwo = characterEffects.getBreakthroughVariant(aestheticCompassion, 2);
 
@@ -268,16 +268,16 @@ test('확정된 산 3돌은 잊혀진 예술의 전문과 레벨별 수치에 �
 
 test('확정된 셀레스트 1~3돌은 카드 전문과 레벨별 수치에 반영한다', () => {
     const celeste = effectsData.celeste;
-    const eternalVision = characterEffects.getBreakthroughVariant(celeste.skills.find(skill => skill.name === '영원한 환영'), 1);
+    const eternalVision = characterEffects.getBreakthroughVariant(celeste.skills.find(skill => skill.name === '영원한 환상'), 1);
     const pureDream = characterEffects.getBreakthroughVariant(celeste.skills.find(skill => skill.name === '순백의 꿈'), 2);
     const immortalBird = characterEffects.getBreakthroughVariant(celeste.skills.find(skill => skill.name === '불멸의 극락조'), 3);
 
     assert.equal(eternalVision.levels[0].회복, '40%');
     assert.equal(eternalVision.levels[5].회복, '80%');
-    assert.match(celeste.skills.find(skill => skill.name === '영원한 환영').effect, /임시 촉수 피해가 공격력 n% 증가/);
+    assert.match(celeste.skills.find(skill => skill.name === '영원한 환상').effect, /임시 촉수 피해가 공격력 n% 증가/);
     assert.match(eternalVision.effect, /유지$/);
     assert.doesNotMatch(eternalVision.effect, /항해의 호각/);
-    assert.equal(celeste.enlighten[0].effect, "'영원한 환영'에 유지가 추가되고, 회복량이 25% 증가한다.");
+    assert.equal(celeste.enlighten[0].effect, "'영원한 환상'에 유지가 추가되고, 회복량이 25% 증가한다.");
     assert.equal(pureDream.levels[0]['턴당 추가 회복'], '10%');
     assert.equal(pureDream.levels[5]['턴당 추가 회복'], '20%');
     assert.match(pureDream.effect, /^HP를 체력의 n% 회복한다/);
@@ -290,8 +290,8 @@ test('확정된 셀레스트 1~3돌은 카드 전문과 레벨별 수치에 반�
 
 test('확정된 오레타 1~3돌은 필요한 카드에만 전문을 반영한다', () => {
     const aurita = effectsData.aurita;
-    const companion = characterEffects.getBreakthroughVariant(aurita.skills.find(skill => skill.name === '동료의 힘'), 1);
-    const hullSplit = characterEffects.getBreakthroughVariant(aurita.skills.find(skill => skill.name === '선체 분열'), 2);
+    const companion = characterEffects.getBreakthroughVariant(aurita.skills.find(skill => skill.name === '친구의 힘'), 1);
+    const hullSplit = characterEffects.getBreakthroughVariant(aurita.skills.find(skill => skill.name === '샘 분열'), 2);
     const noisySea = characterEffects.getBreakthroughVariant(aurita.skills.find(skill => skill.name === '소란스러운 바다'), 2);
     const defense = characterEffects.getBreakthroughVariant(aurita.skills.find(skill => skill.name === '방어'), 3);
 
@@ -308,7 +308,7 @@ test('확정된 오레타 1~3돌은 필요한 카드에만 전문을 반영한�
 
 test('확정된 카이커스 1~3돌은 카드 전문과 전역 계령에 반영한다', () => {
     const caecus = effectsData.caecus;
-    const spear = characterEffects.getBreakthroughVariant(caecus.skills.find(skill => skill.name === '파쇄의 장창'), 1);
+    const spear = characterEffects.getBreakthroughVariant(caecus.skills.find(skill => skill.name === '파쇄된 장창'), 1);
     const guard = characterEffects.getBreakthroughVariant(caecus.skills.find(skill => skill.name === '역린의 수호'), 2);
     const defense = caecus.skills.find(skill => skill.name === '방어');
 
@@ -330,7 +330,7 @@ test('무셰트 카드와 참조 효과는 승인된 인간 폭발 명칭을 사
 
     assert.ok(humanExplosion);
     assert.doesNotMatch(serialized, /필멸의 폭발/);
-    assert.match(mouchette.skills.find(skill => skill.name === '무경의 잔재').effect, /임시 '인간 폭발' 1장/);
+    assert.match(mouchette.skills.find(skill => skill.name === '안개 속의 유적').effect, /임시 '인간 폭발' 1장/);
     assert.match(mouchette.enlighten.find(item => item.name === '돌아갈 수 없는 과거').effect, /^'인간 폭발'은/);
     assert.match(mouchette.enlighten.find(item => item.name === '안개 너머의 자아').effect, /'인간 폭발' 2장/);
 });
@@ -369,7 +369,7 @@ test('기본 타격과 방어의 돌파 전문은 불필요한 사용 시로 시
 
 test('탄망 머피와 미리암의 촉수 태세별 효과와 레벨 수치를 모두 표시한다', () => {
     const waltz = effectsData.Murphy_Fauxborn.skills.find(skill => skill.name === '레무리아의 왈츠');
-    const prayer = effectsData.miryam.skills.find(skill => skill.name === '깊은 심연에 기도를');
+    const prayer = effectsData.miryam.skills.find(skill => skill.name === '심연을 향한 기도');
     const waltzLv1 = characterEffects.interpolateEffect(waltz.effect, waltz.levels, 1);
     const waltzLv6 = characterEffects.interpolateEffect(waltz.effect, waltz.levels, 6);
     const prayerLv1 = characterEffects.interpolateEffect(prayer.effect, prayer.levels, 1);
@@ -447,7 +447,7 @@ test('서로 다른 레벨 수치 자리에는 n과 m을 순서대로 치환한�
 
 test('파로스와 모스의 돌파 전문은 레벨 수치와 완성 문장을 표시한다', () => {
     const sea = effectsData.faros.skills.find(skill => skill.name === '광열의 바다');
-    const burst = effectsData.vortice.skills.find(skill => skill.name === '심연! 소용돌이! 대포!');
+    const burst = effectsData.vortice.skills.find(skill => skill.name === '심연! 소용돌이! 포!');
     const seaAtOne = characterEffects.getBreakthroughVariant(sea, 1);
     const burstAtOne = characterEffects.getBreakthroughVariant(burst, 1);
     const burstAtThree = characterEffects.getBreakthroughVariant(burst, 3);
@@ -504,11 +504,13 @@ test('확정된 폰토스 1~3돌은 레벨 수치와 건트 여파를 누적한�
 
 test('도어세인의 파생 카드는 2돌 HP 연동과 3돌 피해 배율을 반영한다', () => {
     const doresain = effectsData.doresain;
-    const feast = doresain.derivedCards.find(card => card.name === '영원한 밤의 향연');
+    const feast = doresain.derivedCards.find(card => card.name === '영야의 향연');
     const feastAtTwo = characterEffects.getBreakthroughVariant(feast, 2);
     const feastAtThree = characterEffects.getBreakthroughVariant(feast, 3);
 
-    assert.equal(doresain.skills.some(skill => skill.breakthroughs?.some(item => item.stage <= 3)), false);
+    const path = doresain.skills.find(skill => skill.sourceId === 95814);
+    assert.deepEqual(path.levels.map(row => row.피해), ['80%', '96%', '112%', '128%', '144%', '160%']);
+    assert.match(characterEffects.getBreakthroughVariant(path, 2).effect, /잃은 HP 비율/);
     assert.match(doresain.enlighten[0].effect, /도어세인의 크리티컬 확률이 0\.1% 증가한다/);
     assert.match(doresain.enlighten[1].effect, /방어막 획득량 및 광기 획득량/);
     assert.match(feast.effect, /공격력의 40%에 해당하는 관통 피해/);
@@ -607,7 +609,7 @@ test('확정된 아이기스 1~3돌은 대상 조건과 카드 회수를 반영�
 
 test('혈육 포식 전문은 겹낫표를 유지하고 유우하시 1~3돌을 반영한다', () => {
     const uvhash = effectsData.uvhash;
-    const scream = characterEffects.getBreakthroughVariant(uvhash.skills.find(skill => skill.name === '피여, 소리 질러라!'), 1);
+    const scream = characterEffects.getBreakthroughVariant(uvhash.skills.find(skill => skill.name === '피여, 소리질러라!'), 1);
     const boil = characterEffects.getBreakthroughVariant(uvhash.skills.find(skill => skill.name === '피여, 끓어올라라!'), 2);
     const hymn = characterEffects.getBreakthroughVariant(uvhash.skills.find(skill => skill.name === '피와 모래의 찬가'), 3);
     const bloodBurstEffects = [
@@ -674,7 +676,7 @@ test('확정된 혈쇄·히로 1~3돌은 실제로 변경되는 카드에만 표
     const defense = characterEffects.getBreakthroughVariant(helot.skills.find(skill => skill.name === '방어'), 3);
     const resentment = characterEffects.getBreakthroughVariant(helot.skills.find(skill => skill.name === '원한 발산'), 2);
     const flail = characterEffects.getBreakthroughVariant(helot.skills.find(skill => skill.name === '피에 굶주린 철구'), 2);
-    const chain = characterEffects.getBreakthroughVariant(helot.skills.find(skill => skill.name === '구속의 사슬'), 3);
+    const chain = characterEffects.getBreakthroughVariant(helot.skills.find(skill => skill.name === '결박의 사슬'), 3);
 
     assert.match(attack.effect, /임시 크리티컬 확률과 임시 크리티컬 피해가 15% 증가/);
     assert.match(defense.effect, /모든 적의 출혈을 15% 발동/);
@@ -723,7 +725,8 @@ test('확정된 다포딜 1돌은 기본 카드에 표시하고 2·3돌은 계�
     const defense = characterEffects.getBreakthroughVariant(dafoodil.skills.find(skill => skill.name === '방어'), 1);
 
     assert.match(attack.effect, /200%의 힘 계수.*워프: 산출력 1/s);
-    assert.match(defense.effect, /공격력의 1%에 해당하는 힘.*워프: 산출력 1/s);
+    assert.match(characterEffects.interpolateEffect(defense.effect, defense.levels, 1), /공격력의 1%에 해당하는 힘.*워프: 산출력 1/s);
+    assert.match(characterEffects.interpolateEffect(defense.effect, defense.levels, 6), /공격력의 2%에 해당하는 힘/);
     assert.equal(dafoodil.skills.some(skill => skill.breakthroughs?.some(item => item.stage >= 2 && item.stage <= 3)), false);
     assert.match(dafoodil.enlighten[1].effect, /모든 각성체의 크리티컬 확률이 영구적으로 5% 증가/);
     assert.match(dafoodil.enlighten[2].effect, /매 턴 최대 5회 발동/);
@@ -731,7 +734,7 @@ test('확정된 다포딜 1돌은 기본 카드에 표시하고 2·3돌은 계�
 
 test('확정된 리즈 1~3돌은 실제 효과가 변하는 카드에만 표시한다', () => {
     const liz = effectsData.liz;
-    const greenFlame = liz.skills.find(skill => skill.name === '녹염');
+    const greenFlame = liz.skills.find(skill => skill.name === '녹색 불꽃');
     const decayed = characterEffects.getBreakthroughVariant(liz.derivedCards.find(skill => skill.sourceId === 4824), 1);
     const extinct = liz.derivedCards.find(skill => skill.sourceId === 4367);
     const attack = characterEffects.getBreakthroughVariant(liz.skills.find(skill => skill.name === '타격'), 2);
@@ -740,7 +743,7 @@ test('확정된 리즈 1~3돌은 실제 효과가 변하는 카드에만 표시�
 
     assert.match(greenFlame.breakthroughs.find(variant => variant.stage === 1).append, /턴당 유일.*피해 횟수가 2배.*모든 적/);
     assert.match(extinct.breakthroughs.find(variant => variant.stage === 1).append, /턴당 유일.*2배.*모든 적/);
-    assert.match(decayed.effect, /턴 종료 시 손패 또는 초차원 공간에 있으면 「사멸 녹염」/);
+    assert.match(decayed.effect, /턴 종료 시 손패 또는 초차원 공간에 있으면 「사멸의 녹색 불꽃」/);
     assert.match(attack.effect, /입힌 피해의 50%에 해당하는 중독/);
     assert.match(defense.effect, /모든 적의 중독을 25% 발동/);
     assert.match(dance.effect, /카드 2장을 버릴 때마다 카드 1장을 뽑는다/);
@@ -779,7 +782,7 @@ test('에리카의 기능 과부하는 X 비용과 레벨 수치 및 3돌 워프
 test('확정된 에리카 1·2돌은 생성 카드와 전자기 폭발에 연결한다', () => {
     const erica = effectsData.erica;
     const deploy = characterEffects.getBreakthroughVariant(erica.skills.find(skill => skill.name === '기계 무장-전개'), 1);
-    const retrieve = characterEffects.getBreakthroughVariant(erica.skills.find(skill => skill.name === '기계 무장-회수'), 1);
+    const retrieve = characterEffects.getBreakthroughVariant(erica.skills.find(skill => skill.name === '기계 무장-수축'), 1);
     const burst = characterEffects.getBreakthroughVariant(erica.skills.find(skill => skill.name === '전자기 폭발'), 2);
 
     assert.match(deploy.effect, /에리카의 n레벨 「타격」 1장을 손패에 추가/);
@@ -795,7 +798,7 @@ test('확정된 오를라 1~3돌은 시편별 상태와 공통 유지 및 감정
     const sorrow = characterEffects.getBreakthroughVariant(horla.skills.find(skill => skill.name === '애통의 시편'), 2);
     const joy = characterEffects.getBreakthroughVariant(horla.skills.find(skill => skill.name === '환몽의 시편'), 2);
     const fear = characterEffects.getBreakthroughVariant(horla.skills.find(skill => skill.name === '기묘한 시편'), 2);
-    const finale = characterEffects.getBreakthroughVariant(horla.skills.find(skill => skill.name === '화려한 장편'), 3);
+    const finale = characterEffects.getBreakthroughVariant(horla.skills.find(skill => skill.name === '화려한 시곡'), 3);
 
     assert.match(rage.effect, /모든 적에게 1턴 취약.*유지\.$/s);
     assert.match(sorrow.effect, /모든 적에게 1턴 허약.*유지\.$/s);
@@ -827,7 +830,7 @@ test('확정된 젠킨 1~3돌은 발동 주체 카드에만 전문을 연결한�
     const jenkin = effectsData.jenkin;
     const brown = characterEffects.getBreakthroughVariant(jenkin.skills.find(skill => skill.name === '브라운 출동!'), 1);
     const defense = characterEffects.getBreakthroughVariant(jenkin.skills.find(skill => skill.name === '방어'), 2);
-    const children = characterEffects.getBreakthroughVariant(jenkin.skills.find(skill => skill.name === '안개 도시 거리의 아이들'), 3);
+    const children = characterEffects.getBreakthroughVariant(jenkin.skills.find(skill => skill.name === '안개 도시의 악동'), 3);
     const rush = jenkin.derivedCards.find(card => card.name === '쥐 떼 돌격');
 
     assert.match(brown.effect, /「쥐 떼 돌격」의 기본 피해가 공격력의 n%만큼 증가/);
@@ -838,8 +841,8 @@ test('확정된 젠킨 1~3돌은 발동 주체 카드에만 전문을 연결한�
 
 test('확정된 카스토르 2돌은 변경되는 두 카드에만 연결하고 1·3돌은 계령에 둔다', () => {
     const castor = effectsData.castor;
-    const night = characterEffects.getBreakthroughVariant(castor.skills.find(skill => skill.name === '끝없는 밤을 지나'), 2);
-    const sun = characterEffects.getBreakthroughVariant(castor.skills.find(skill => skill.name === '태양을 가리는 깃털'), 2);
+    const night = characterEffects.getBreakthroughVariant(castor.skills.find(skill => skill.name === '기나긴 밤을 가르며'), 2);
+    const sun = characterEffects.getBreakthroughVariant(castor.skills.find(skill => skill.name === '태양을 가리는 날개'), 2);
     const feather = castor.derivedCards.find(card => card.name === '검은 깃털');
 
     assert.match(night.effect, /「검은 깃털」을 1장 사용할 때마다.*산출력 소모가 1 감소/s);
@@ -861,9 +864,9 @@ test('확정된 카시아 1~3돌은 추가 광기와 드로우 대상 및 여파
     assert.match(grasp.effect, /여파: 「영감」 1장을 드로우 덱에 섞는다/);
 });
 
-test('확정된 클레멘타인 1·2돌은 생체 재구성에 연결하고 3돌은 계령에만 둔다', () => {
+test('확정된 클레멘타인 1·2돌은 생명체 재구성에 연결하고 3돌은 계령에만 둔다', () => {
     const clementine = effectsData.clementine;
-    const reconstruction = clementine.skills.find(skill => skill.name === '생체 재구성');
+    const reconstruction = clementine.skills.find(skill => skill.name === '생명체 재구성');
     const stage1 = characterEffects.getBreakthroughVariant(reconstruction, 1);
     const stage2 = characterEffects.getBreakthroughVariant(reconstruction, 2);
 
@@ -878,7 +881,7 @@ test('확정된 틴커트 1~3돌은 타격·방어와 크리티컬 강화 카드
     const tinct = effectsData.tinct;
     const attack = characterEffects.getBreakthroughVariant(tinct.skills.find(skill => skill.name === '타격'), 1);
     const defense = characterEffects.getBreakthroughVariant(tinct.skills.find(skill => skill.name === '방어'), 2);
-    const melody = characterEffects.getBreakthroughVariant(tinct.skills.find(skill => skill.name === '서서히 퍼지는 선율'), 3);
+    const melody = characterEffects.getBreakthroughVariant(tinct.skills.find(skill => skill.name === '울려 퍼지는 선율'), 3);
     const aurora = characterEffects.getBreakthroughVariant(tinct.skills.find(skill => skill.name === '별빛의 오로라'), 3);
 
     assert.match(attack.effect, /피해를 2회.*워프: 추가로 1회 피해/s);
@@ -897,7 +900,7 @@ test('확정된 폴룩스 2·3돌은 광기와 성심 후속 효과에 연결하
 
     assert.match(attack.effect, /손패 1장마다 추가로 1 광기/);
     assert.match(defense.effect, /손패 1장마다 추가로 1 광기/);
-    assert.match(stage2.effect, /다음에 사용하는 '부정의 심판'의 산출력 소모가 1 감소/);
+    assert.match(stage2.effect, /다음에 사용하는 '속죄의 심판'의 산출력 소모가 1 감소/);
     assert.match(stage3.effect, /'고통 구원' 효과가 적용되며 추가로 1회 더 발동/);
     assert.equal(pollux.skills.some(skill => skill.breakthroughs?.some(item => item.stage === 1)), false);
     assert.doesNotMatch(pollux.enlighten[1].effect, /먼지에서의 심판/);
@@ -906,8 +909,8 @@ test('확정된 폴룩스 2·3돌은 광기와 성심 후속 효과에 연결하
 test('확정된 아라크네 1~3돌은 광기 폭발과 운명 재단 및 특이점 프리즘에 연결한다', () => {
     const arachne = effectsData.arachne;
     const burst = characterEffects.getBreakthroughVariant(arachne.skills.find(skill => skill.name === '운명, 이로써 고하노라'), 1);
-    const loom = characterEffects.getBreakthroughVariant(arachne.skills.find(skill => skill.name === '영겁의 베틀'), 2);
-    const thread = characterEffects.getBreakthroughVariant(arachne.skills.find(skill => skill.name === '운명을 얽는 실'), 2);
+    const loom = characterEffects.getBreakthroughVariant(arachne.skills.find(skill => skill.name === '영원한 직조'), 2);
+    const thread = characterEffects.getBreakthroughVariant(arachne.skills.find(skill => skill.name === '운명의 그물'), 2);
 
     assert.equal(burst.levels[0]['피해 증폭'], '93.75%');
     assert.match(burst.effect, /특이점 도약:.*직명 1스택/s);
@@ -951,7 +954,7 @@ test('픽맨의 발견 선택지는 영감 폭발과 은빛·황금 유물 8종�
 
 test('폰토스의 건트는 버프 뱃지를 유지한 파생 카드로만 표시한다', () => {
     const pontos = effectsData.pontos;
-    const gauntNames = ['약식의 건트', '교란의 건트', '사냥의 건트'];
+    const gauntNames = ['약탈의 건트', '교란의 건트', '사냥의 건트'];
 
     gauntNames.forEach(name => {
         const gaunt = pontos.derivedCards.find(card => card.name === name);
@@ -986,7 +989,7 @@ test('영감은 설명에서 툴팁 링크로 만들지 않는다', () => {
 
 test('확정된 돌 1~3돌은 회복량과 허약·방어막·광기 대상을 반영한다', () => {
     const doll = effectsData.doll;
-    const surgery = characterEffects.getBreakthroughVariant(doll.skills.find(skill => skill.name === '외부 수술'), 1);
+    const surgery = characterEffects.getBreakthroughVariant(doll.skills.find(skill => skill.name === '외계 수술'), 1);
     const exchange = characterEffects.getBreakthroughVariant(doll.skills.find(skill => skill.name === '등가 교환'), 2);
     const reality = characterEffects.getBreakthroughVariant(doll.skills.find(skill => skill.name === '이성, 진리와 현실'), 3);
 
@@ -1016,7 +1019,7 @@ test('확정된 라모나 1~3돌은 여왕의 검 기본 효과와 계령 효과
 test('확정된 로탄 1~3돌은 타격 판정과 힘 및 혼돈의 짐승을 반영한다', () => {
     const lotan = effectsData.lotan;
     const attack = characterEffects.getBreakthroughVariant(lotan.skills.find(skill => skill.name === '타격'), 1);
-    const blade = characterEffects.getBreakthroughVariant(lotan.skills.find(skill => skill.name === '반항의 칼날'), 1);
+    const blade = characterEffects.getBreakthroughVariant(lotan.skills.find(skill => skill.name === '오만의 검'), 1);
     const wave = characterEffects.getBreakthroughVariant(lotan.skills.find(skill => skill.name === '난폭한 물결'), 2);
     const beast = characterEffects.getBreakthroughVariant(lotan.skills.find(skill => skill.name === '혼돈의 짐승'), 3);
 
@@ -1034,7 +1037,7 @@ test('확정된 오지에 1~3돌과 기본 카드명·비용을 인게임 전문
     const barrier = ogier.skills.find(skill => skill.name === '부정형 장벽');
     const stage3 = characterEffects.getBreakthroughVariant(barrier, 3);
     const spear = characterEffects.getBreakthroughVariant(ogier.skills.find(skill => skill.name === '관통의 창'), 1);
-    const virtues = characterEffects.getBreakthroughVariant(ogier.skills.find(skill => skill.name === '일곱 덕목, 미덕의 전승'), 2);
+    const virtues = characterEffects.getBreakthroughVariant(ogier.skills.find(skill => skill.name === '칠예, 전승된 미덕'), 2);
 
     assert.equal(ogier.skills.some(skill => skill.name === '천공의 창'), false);
     assert.equal(defense.cost.value, 1);
@@ -1204,9 +1207,9 @@ test('캐릭터명과 카드·스킬명 안의 동음 키워드는 툴팁에서 
     const keywords = ['침식', '경계', '준비', '허무', '소멸', '회귀', '힘', '반격', '장벽', '잔해', '사냥'];
     characterEffects.configureTooltips(Object.fromEntries(keywords.map(keyword => [keyword, '설명'])));
     const result = characterEffects.renderRichText(
-        '침식 · 로탄, 침식과 감염, 침식하는 색채, 잠재의식의 침식, 경계를 베는 검, 경계 너머의 목소리, ' +
-        '출전 준비 완료, 허무의 종언, 고통의 해소, 고대 근원으로의 회귀, 해연의 힘, 동료의 힘, ' +
-        '보호의 힘, 힘이 곧 정의, 깊은 잠의 반격, 부정형 장벽, 부패된 잔해, 사냥의 건트, 끝없는 사냥, 영혼 사냥 선언'
+        '침식 · 로탄, 침식과 감염, 침식하는 색채, 잠재의식의 침식, 경계를 베는 검, 경계 너머의 소리, ' +
+        '출격 준비 완료, 허무의 종언, 고통의 해소, 고대 근원으로의 회귀, 해연의 힘, 친구의 힘, ' +
+        '보호의 힘, 힘이 곧 정의, 깊은 잠의 반격, 부정형 장벽, 부패된 잔해, 사냥의 건트, 끝없는 사냥, 영혼을 거두리'
     );
 
     assert.doesNotMatch(result, /data-keyword=/);
@@ -1438,7 +1441,7 @@ test('지연 희생과 은유는 승인된 아이콘을 사용한다', () => {
 
 test('카라부 스킬과 계령은 소개 이미지의 카드 유형과 키워드를 유지한다', () => {
     const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'character_effects.json'), 'utf8')).caraboo;
-    const fairyEntrance = data.skills.find(skill => skill.name === '짜잔☆요정님 등장!');
+    const fairyEntrance = data.skills.find(skill => skill.name === '짜잔★요정님 등장!');
     const miracleBlessing = data.skills.find(skill => skill.name === '기적의 축복');
     const curse = data.skills.find(skill => skill.name === '흩날리는 눈의 저주');
 
@@ -1452,11 +1455,11 @@ test('카라부 스킬과 계령은 소개 이미지의 카드 유형과 키워�
     assert.equal(curse.levels[0].고정피해, '5000%');
     assert.equal(curse.levels[5].고정피해, '10000%');
     assert.deepEqual(data.skills.map(skill => skill.name), [
-        '타격', '방어', '기적의 축복', '흩날리는 눈의 저주', '유혹하는 달콤한 열매', '짜잔☆요정님 등장!'
+        '타격', '방어', '기적의 축복', '흩날리는 눈의 저주', '유혹하는 달콤한 열매', '짜잔★요정님 등장!'
     ]);
     assert.equal(data.derivedCards[0].name, '축복');
     assert.deepEqual(data.enlighten.map(item => item.name), [
-        '은밀한 신앙', '7번의 예배', '3번의 서약', '흠 없는 동화', '중첩의 초승달'
+        '은밀한 신앙', '7번의 예배', '3번의 서약', '흠 없는 동화', '중천의 초승달'
     ]);
     assert.equal(data.enlighten[3].type, '초월 폭발');
     assert.equal(data.enlighten[4].type, '최종 법칙');
@@ -1567,11 +1570,11 @@ test('실명은 게임 원본 아이콘과 인게임 효과 설명을 사용한�
     assert.match(result, /--keyword-color:#aa71ae/);
 });
 
-test('카라부 특성은 번식 혈육, 광기의 징조, 성신편 영혼 단련 정보를 사용한다', () => {
+test('카라부 특성은 번식 혈육, 광기의 징조, 성신편 영혼 적성 정보를 사용한다', () => {
     const caraboo = effectsData.caraboo;
     const breeding = caraboo.traits.find(trait => trait.name === '번식 정토');
     const omen = caraboo.traits.find(trait => trait.name === '광기의 징조');
-    const training = caraboo.traits.find(trait => trait.name === '영혼 단련');
+    const training = caraboo.traits.find(trait => trait.name === '영혼 적성');
 
     assert.match(breeding.effect, /\[번식 · 혈육\]/);
     assert.equal(omen.level_range, 'Lv. 1 ~ 12');
@@ -1585,17 +1588,17 @@ test('카라부 특성은 번식 혈육, 광기의 징조, 성신편 영혼 단�
 test('RES30에서 확인한 캐릭터 효과의 누락 문구와 조건을 표시한다', () => {
     const cases = [
         ['pickman', 'skills', '침식하는 색채', 0, /확정 크리티컬 피해/],
-        ['xu', 'skills', '꿈 없는 땅의 주인', 0, /각 명령 카드 종류가 매 턴 처음으로/],
+        ['xu', 'skills', '불몽경의 주인', 0, /각 명령 카드 종류가 매 턴 처음으로/],
         ['dafoodil', 'skills', '차원 투영', 0, /임시 「목을 자르는 일격」 1장을 생성하여 손패에 추가/],
         ['dafoodil', 'skills', '차원 투영', 15, /초차원 공간에도 추가/],
         ['lily', 'skills', '점액 응집', 0, /최대 HP의 15%.*모든 적에게/],
         ['lily', 'skills', '보복의 일격', 0, /중독을 100%.*발동 배율이 0\.5%p/],
         ['lily', 'skills', '보복의 일격', 3, /인내를 절반 제거/],
-        ['lily', 'enlighten', '소원을 들어줄게', 0, /인내 상한이 100%.*「보복의 일격」 2장/],
-        ['lily', 'enlighten', '소원을 들어줄게', 3, /인내를 절반 제거.*「보복의 일격」 2장/],
+        ['lily', 'enlighten', '소원 성취', 0, /인내 상한이 100%.*「보복의 일격」 2장/],
+        ['lily', 'enlighten', '소원 성취', 3, /인내를 절반 제거.*「보복의 일격」 2장/],
         ['doll_inferno', 'derivedCards', '허무의 종언', 0, /대상 최대 HP의 25%와 아군 최대 HP의 500% 중 큰 값/],
         ['doll_inferno', 'derivedCards', '허무의 종언', 3, /대상 최대 HP의 30%와 아군 최대 HP의 500% 중 큰 값/],
-        ['liz', 'derivedCards', '부패 녹염', 0, /턴 종료 시 손패 또는 초차원 공간/],
+        ['liz', 'derivedCards', '부패의 녹색 불꽃', 0, /턴 종료 시 손패 또는 초차원 공간/],
         ['thais', 'derivedCards', '성결의 자식', 0, /광기 45.*임시 크리티컬 확률을 15%/],
         ['wanda', 'traits', '영혼 단련', 0, /「방황의 수호자」.*50회(?:까지)? 중첩/s],
     ];

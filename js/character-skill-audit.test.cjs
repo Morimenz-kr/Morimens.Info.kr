@@ -280,9 +280,75 @@ test('누락 파생 스킬 다섯 개는 원본 ID로 확인할 수 있다', () 
 test('파인트 폭발은 최신 일반·초월 문구와 스킬별 계수를 유지한다', () => {
     const normal = root('faint', 4361);
     const upgraded = over('faint');
-    assert.match(display(normal, 0, 1), /진홍빛 광열> 1중첩마다 추가 \+1%/);
-    assert.match(display(upgraded, 0, 1), /모든 적의 .*방어력×40%/);
-    assert.match(display(upgraded, 0, 6), /모든 적의 .*방어력×80%/);
+    for (let level = 1; level <= 6; level++) {
+        for (const card of [normal, upgraded]) {
+            const text = display(card, 0, level);
+            assert.ok(text.includes('공격력의 ' + (48 + 12 * level) + '%에 해당하는 <RetaliateIconKeywords:반격>을 획득한다.'));
+            assert.match(text, /진홍빛 광열> 1중첩마다 추가로 1%/);
+            assert.ok(text.includes((180 + level * 20) + '% 미만이면 ' + (90 + level * 10) + '% 증가'));
+            assert.equal(text.includes('방어력의 ' + (32 + level * 8) + '%만큼'), card === upgraded);
+        }
+    }
     assert.equal(data.tulu_godking.dimensionalImage.clientRelicId, 153931);
     assert.match(data.tulu_godking.dimensionalImage.effect, /현신 상태.*퇴장할 때/);
+});
+
+test('돌파 전문은 새 수치 순서를 따르고 추가 효과만 기본 수치를 상속한다', () => {
+    assert.match(display(root('doll', 4277), 2), /체력의 60%.*체력의 12%/);
+    assert.match(display(data.sanga.skills.find(card => card.name === '폐쇄적 창작'), 1), /방어력 20%.*방어력 60%/);
+    assert.match(display(root('ogier', 4604), 15), /11\.25%.*4\.5%/);
+    assert.match(display(root('wanda', 4774), 2), /72%.*48%.*144%/s);
+    assert.match(display(over('pontos'), 1), /「건트」 2장/);
+    for (const choice of root('miryam', 4306).variants) {
+        assert.match(display(choice, 15), /「성례」 2장/);
+        assert.doesNotMatch(display(choice, 0), /「성례」 2장을 뒤집을/);
+    }
+});
+
+test('모든 캐릭터의 카드 레벨 및 돌파별 표시 문장과 스킬 연결을 검사한다', () => {
+    const growth = require('../data/character_growth.json').characters;
+    const tips = require('../data/db_tooltips.json');
+    for (const [id, kit] of Object.entries(data)) {
+        for (const entry of growth[id]?.skillUpgrades || []) {
+            assert.equal(root(id, entry.skillId)?.name, entry.name, id + '/' + entry.skillId);
+        }
+        const ultimate = kit.skills.find(row => row.type === '광기 폭발');
+        if (ultimate?.cost) assert.equal(over(id).cost.value, 2 * ultimate.cost.value, id);
+        for (const card of [...kit.skills, ...kit.derivedCards || [], ...kit.enlighten]) {
+            for (const choice of card.variants || [card]) {
+                if (!choice.effect) continue;
+                const stages = [0, ...(choice.breakthroughs || []).map(change => change.stage)];
+                for (const stage of stages) for (let level = 1; level <= 6; level++) {
+                    const text = display(choice, stage, level);
+                    const where = [id, choice.name, stage, level].join('/');
+                    assert.doesNotMatch(text, /undefined|NaN|\b[lmn]\b|\{[a-zA-Z]\w*\}|(?:공격력|방어력|체력)×\d|반격>\s*공격력/, where);
+                    for (const [, tag] of text.matchAll(/<([a-zA-Z0-9_]+):/g)) {
+                        assert.ok(tips[tag], where + '/' + tag);
+                        if (tips[tag].icon) assert.ok(fs.existsSync(path.join(__dirname, '..', tips[tag].icon)), tag);
+                    }
+                }
+            }
+        }
+    }
+});
+
+test('파인트의 승급·돌파 죽음 저항은 반격과 상한에만 적용된다', () => {
+    const entry = require('../data/character_growth.json').characters.faint;
+    for (const [level, potency, resist, counter, threshold] of [
+        [10, 0, 0, 96, 300], [11, 0, 5.6, 97, 312],
+        [60, 0, 28, 101, 356], [60, 15, 95.2, 114, 492]
+    ]) {
+        const attributes = api.growthAttributes({entry, level, potency});
+        assert.equal(attributes.death_resist || 0, resist);
+        const text = api.applyGrowthFormula(display(over('faint')), 4361, potency, attributes);
+        assert.ok(text.includes(threshold + '% 미만'));
+        assert.deepEqual(api.statScaledParts(text, {attack:80, defense:124}).map(p => p.amount), [counter, 99]);
+        const awaken = api.applyGrowthFormula(display(root('faint',4615)), 4615, potency, attributes);
+        assert.deepEqual(api.statScaledParts(awaken, {attack:80}).map(p => p.amount), [counter, 8]);
+    }
+});
+
+test('아그리파의 인장 보정은 포식 뒤의 방어막과 중독에만 적용된다', () => {
+    const text = api.applyGrowthFormula(display(over('agrippa')), 4667, 0, {blackcoin_upgrade_per: 3});
+    assert.match(text, /20%.*4%.*81\.2%.*154\.5%/);
 });

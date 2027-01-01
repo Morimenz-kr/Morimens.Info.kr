@@ -445,5 +445,59 @@
     "color": "#b0626c",
     "category": "신기루",
     "sourceVersion": 55
+  },
+  "FragileIconKeywords": {
+    "name": "손상",
+    "description": "획득하는 모든 방어막이 25% 감소하며, 턴 종료 시 1스택 제거된다.",
+    "clientTag": "FragileIconKeywords",
+    "stateId": 2586,
+    "sourceVersion": 55,
+    "color": "#af6bb0",
+    "icon": "images/keyword-icons/inline/battle_card_buff_015.png"
+  },
+  "BreedingKeywords1": {
+    "name": "진홍빛 광열",
+    "description": "1중첩마다 이번 턴 해당 각성체의 다음 광기 폭발이 주는 피해, 고정 방어막·HP 회복·힘, 힘 감소, 촉수 피해 증가, 고정 중독·반격의 최종 효과가 1% 증가한다.",
+    "clientTag": "BreedingKeywords1",
+    "stateId": 154482,
+    "sourceVersion": 55,
+    "color": "#b75a64",
+    "icon": "images/keyword-icons/inline/battle_card_buff_088.png"
+  },
+  "RetaliateIconKeywords": {
+    "name": "반격",
+    "description": "능동 피해를 받을 때마다 공격자에게 반격 중첩 수만큼 순수 피해를 준다.",
+    "clientTag": "RetaliateIconKeywords",
+    "stateId": 3825,
+    "sourceVersion": 55,
+    "color": "#628da5",
+    "icon": "images/keyword-icons/inline/battle_card_buff_019.png"
+  },
+  "DeathResistanceIconKeywords": {
+    "name": "죽음 저항",
+    "description": "치명적인 피해를 받을 때 일정 확률로 HP 1을 남기고 생존한다. 발동 후 이번 탐색에서 죽음 저항 확률과 이후 획득량이 절반으로 줄어든다.",
+    "clientTag": "DeathResistanceIconKeywords",
+    "stateId": 2639,
+    "sourceVersion": 55,
+    "color": "#5e9177",
+    "icon": "images/keyword-icons/inline/battle_card_buff_012.png"
+  },
+  "DevouredIconKeywords": {
+    "name": "포식",
+    "description": "손에 「배아」가 있을 경우, 1장을 소모하고 후속 효과를 발동한다.",
+    "clientTag": "DevouredIconKeywords",
+    "stateId": 2888,
+    "sourceVersion": 55,
+    "color": "#c48662",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png"
+  },
+  "DepleteIconKeywords": {
+    "name": "소모",
+    "description": "사용 후 버린 카드 더미로 들어가지 않고, 덱에서 제거된다.",
+    "clientTag": "DepleteIconKeywords",
+    "stateId": 3003,
+    "sourceVersion": 55,
+    "color": "#c48662",
+    "icon": "images/keyword-icons/inline/battle_card_buff_016.png"
   }
 }

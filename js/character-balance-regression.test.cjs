@@ -61,7 +61,7 @@ test('엘바와 로탄의 방어막·돌파 상향은 실제 발동 카드에 �
   assert.match(display(find('alva',4413),0,6),/방어막 1마다 3씩/);
   assert.doesNotMatch(display(find('alva',4455),2,6),/버린 카드 1장마다 방어막 배율이 20%/);
   for(const entry of [find('alva',4455),over('alva')])assert.match(display(entry,3,6),/버린 카드 1장마다 방어막 배율이 20%/);
-  assert.match(display(find('lotan',4722),15,6),/난폭한 물결.*반항의 칼날.*각각 추가 1회/);
+  assert.match(display(find('lotan',4722),15,6),/난폭한 물결.*오만의 검.*각각 추가 1회/);
 });
 
 test('오레타 2돌의 두 배 계수와 관통 피해는 타격·선체 분열·폭발과 초월 폭발에 적용된다',()=>{
@@ -85,7 +85,7 @@ test('릴리 최종 법칙은 일반·초월 방어막과 다음 보복의 일�
 test('소렐은 배아 융합·임시 힘·최종 피해 발동 상한의 새 수치를 표시한다',()=>{
   for(const id of [4178,4114])assert.match(display(find('sorel',id),1,6),/배아 융합을 20%/);
   assert.equal(find('sorel',4281).levels[0]['배아 융합'],'40%');
-  assert.equal(find('sorel',4281).levels[5]['배아 융합'],'50%');
+  assert.deepEqual(find('sorel',4281).levels.map(row=>row['배아 융합']),['40%','44%','48%','52%','56%','60%']);
   assert.match(display(find('sorel',4167),0,6),/임시 힘.*공격력 6%/);
   assert.match(display(find('sorel',4167),15,6),/최대 25회/);
 });

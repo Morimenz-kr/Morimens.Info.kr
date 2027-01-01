@@ -193,13 +193,13 @@
             if (keyword === '고유' && /(?:팀|파티)\s*$/.test(precedingText)) return true;
             if (keyword === '침식' && (/침식\s*$/.test(precedingText) || /(?:과 감염|하는 색채|\s*·\s*로탄)/.test(followingText))) return true;
             if (keyword === '침식' && /잠재의식의\s*$/.test(precedingText)) return true;
-            if (keyword === '경계' && /^(?:를 베는 검|\s+너머의 목소리|\s*\d+\s*장을?)/.test(followingText)) return true;
+            if (keyword === '경계' && /^(?:를 베는 검|\s+너머의 (?:목소리|소리)|\s*\d+\s*장을?)/.test(followingText)) return true;
             if (keyword === '의식' && /풍요의\s*$/.test(precedingText)) return true;
-            if (keyword === '준비' && /출전\s*$/.test(precedingText) && /^\s*완료/.test(followingText)) return true;
+            if (keyword === '준비' && /출[전격]\s*$/.test(precedingText) && /^\s*완료/.test(followingText)) return true;
             if (keyword === '허무' && /^의 종언/.test(followingText)) return true;
             if (keyword === '소멸' && /마땅한 고통의\s*$/.test(precedingText)) return true;
             if (keyword === '회귀' && (/고대 근원으로의\s*$/.test(precedingText) || /^\s*·\s*라모나/.test(followingText))) return true;
-            if (keyword === '힘' && (/(?:해연의|동료의|보호의)\s*$/.test(precedingText) || /^이 곧 정의/.test(followingText))) return true;
+            if (keyword === '힘' && (/(?:해연의|동료의|친구의|보호의)\s*$/.test(precedingText) || /^이 곧 정의/.test(followingText))) return true;
             if (keyword === '반격' && /깊은 잠의\s*$/.test(precedingText)) return true;
             if (keyword === '장벽' && /부정형\s*$/.test(precedingText)) return true;
             if (keyword === '잔해' && /부패된\s*$/.test(precedingText)) return true;
@@ -339,12 +339,15 @@
 
         const result = variants.reduce((current, variant) => {
             const nextEffect = variant.effect || current.effect;
-            const mergedLevels = variant.levels
+            // A replacement template defines its own positional argument order.
+            // Appended effects and named updates still inherit unchanged fields.
+            const replacesArguments = variant.effect && /(?:\b[lmn]\b|\*n)/.test(variant.effect);
+            const mergedLevels = variant.levels && !replacesArguments
                 ? variant.levels.map((level, index) => ({
                     ...(current.levels?.find(currentLevel => String(currentLevel.level) === String(level.level)) || current.levels?.[index] || {}),
                     ...level
                 }))
-                : current.levels;
+                : variant.levels || current.levels;
             return {
                 ...current,
                 ...variant,
@@ -421,6 +424,79 @@
         return values;
     }
 
+    // Use the selected ascension and potency bonuses only. Equipment and battle
+    // states are not part of the character panel. Recompute from the base text.
+    function growthAttributes({entry, level, potency}) {
+        const attributes = {...entry.configuredNonLevelAttributes};
+        const ranks = (entry.ascensions || []).filter(step => level > step.fromMaxLevel);
+        for (const step of [...ranks, ...(entry.potencySteps || []).slice(0, potency)]) {
+            for (const {attribute, quantity} of step.attributeBonuses || []) {
+                attributes[attribute] = Number(((attributes[attribute] || 0) + quantity).toFixed(6));
+            }
+        }
+        return attributes;
+    }
+
+    function applyGrowthFormula(text, sourceId, potency, attributes) {
+        const {death_resist: resist = 0, blackcoin_upgrade_per: seals = 0,
+            ulti_energy_plus_3: energy = 0, crit_damage: criticalDamage = 0} = attributes;
+        const scale = (stat, multiplier, all = false) => {
+            const pattern = new RegExp('(' + stat + '(?:의)?\\s*)(\\d+(?:\\.\\d+)?)%', all ? 'g' : '');
+            text = text.replace(pattern, (_, label, value) =>
+                label + Number((Number(value) * multiplier).toFixed(8)) + '%');
+        };
+        switch (sourceId) {
+            case 4361:
+                text = text.replace(/(DeathResistanceIconKeywords:죽음 저항>이 )(\d+)%/,
+                    (_, label, value) => label + (Number(value) + Math.ceil(resist) * 2) + '%');
+                scale('공격력', 1 + Math.ceil(resist) * 0.002);
+                break;
+            case 4615: // Only the counterattack scales, not the subsequent strength steal.
+                scale('공격력', 1 + Math.ceil(resist) * 0.002);
+                break;
+            case 4438: case 4703:
+                scale('방어력', 1 + resist * 0.0025);
+                break;
+            case 3971: case 4808:
+                scale('공격력', 1 + resist * 0.005);
+                break;
+            case 83782: case 83784:
+                scale('공격력', 1 + resist * 0.002);
+                break;
+            case 83781: case 83779: case 83780:
+                scale('방어력', 1 + resist * 0.0005);
+                break;
+            case 4365: case 4277:
+                scale('체력', 1 + energy * 0.005, true);
+                break;
+            case 21615:
+                scale('공격력', 1 + seals * 0.03);
+                break;
+            case 4667: {
+                // The devour bonus precedes the main shield and poison.
+                const end = Math.max(text.indexOf('】'), text.indexOf(']')) + 1;
+                const prefix = text.slice(0, end);
+                text = text.slice(end);
+                scale('방어력', 1 + seals * 0.005);
+                scale('공격력', 1 + seals * 0.01);
+                text = prefix + text;
+                break;
+            }
+            // The level rows already include the unconditional potency multiplier.
+            case 142695:
+                if (potency >= 1) scale('방어력', (1.05 + criticalDamage * 0.001) / 1.05);
+                break;
+            case 131858:
+                if (potency >= 1) scale('방어력', (1.05 + seals * 0.0025) / 1.05);
+                break;
+            case 138810:
+                if (potency >= 1) scale('공격력', (1.1 + seals * 0.005) / 1.1);
+                break;
+            default: return null;
+        }
+        return text;
+    }
+
     function updateStatScaling(container, context = statContexts.get(container)) {
         if (!context?.entry) return;
         const starlight = context.starlight && updateStarlight(container, context);
@@ -446,6 +522,18 @@
                 text = text.replace(`[Talent_Attr_Lv_${key}]`, to - from);
             }
             scope.querySelector('.character-effect-description').innerHTML = renderRichText(text);
+        });
+        const attributes = growthAttributes(context);
+        container.querySelectorAll('.character-effect-card[data-effect-definition]').forEach(scope => {
+            const card = JSON.parse(scope.dataset.effectDefinition);
+            if (!card.sourceId || card.variants?.length) return;
+            const active = getBreakthroughVariant(card, context.potency);
+            const level = scope.querySelector('.character-effect-level-select')?.value || getDefaultLevel(active.levels);
+            const base = interpolateEffect(active.effect, active.levels, level);
+            const adjusted = applyGrowthFormula(base, card.sourceId, context.potency, attributes);
+            if (adjusted === null) return;
+            const body = scope.querySelector('.character-effect-description');
+            if (body) body.innerHTML = renderRichText(sanitizeDisplayedEffect(adjusted), {plainKeywords: active.plainKeywords});
         });
         const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
         const nodes = [];
@@ -1447,6 +1535,8 @@
         interpolateEffect,
         baseStatGrowth,
         statScaledParts,
+        growthAttributes,
+        applyGrowthFormula,
         starlightStats,
         tinctCombatStats,
         sanitizeDisplayedEffect,
