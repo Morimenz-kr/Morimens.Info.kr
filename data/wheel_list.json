@@ -883,10 +883,10 @@
     "description": "팀 유일: 장비자의 명령 카드를 사용한 후, 30/40/50/60%의 확률로 버림 패에서 손패로 다시 가져온다. 이 효과는 한 턴에 1회만 발동된다.",
     "image_path": "images/client_art/wheel/wheel_backward_clock-1cb8ef1bf3.webp",
     "recommended_character_ids": [
-      "ramona_timeworn"
+      "ramona"
     ],
     "owner_character_ids": [
-      "ramona_timeworn"
+      "ramona"
     ],
     "clientItemId": 9817,
     "clientStateId": 2614,
@@ -1625,14 +1625,16 @@
     "grade": "SSR",
     "korean_name": "인도하는 돛",
     "english_name": "wheel_sail_that_guides",
-    "optimized_for": [
-      "실레스트"
-    ],
+    "optimized_for": [],
     "main_stat": "영역 숙련 36",
     "description": "팀 유일: 장비자의 HP 회복이 4/6/8/10% 증가한다. 광기 폭발 사용 후, 다음 턴 시작 시 잃은 HP의 4/6/8/10%를 회복한다.",
     "image_path": "images/client_art/wheel/wheel_sail_that_guides-575812cda5.webp",
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "celeste"
+    ],
+    "owner_character_ids": [
+      "celeste"
+    ],
     "clientItemId": 9530,
     "clientStateId": 3827,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_O09.png",
@@ -1662,14 +1664,16 @@
     "grade": "SSR",
     "korean_name": "바다의 꿈",
     "english_name": "wheel_dream_of_ocean",
-    "optimized_for": [
-      "오리타"
-    ],
+    "optimized_for": [],
     "main_stat": "크리티컬 확률 14.4%",
     "description": "팀 유일: 장착자가 카드를 사용하면, 장착자가 광기 1을 획득한다. 턴 시작 시 장착자의 공격력 6/7/8/9%만큼의 힘을 획득한다. 현재 영역이 「심해」일 경우, 추가로 같은 양의 촉수 피해를 획득한다.",
     "image_path": "images/client_art/wheel/wheel_dream_of_ocean-dd161e8039.webp",
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "aurita"
+    ],
+    "owner_character_ids": [
+      "aurita"
+    ],
     "clientItemId": 9876,
     "clientStateId": 2785,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_O05.png",
@@ -2963,14 +2967,16 @@
     "grade": "SSR",
     "korean_name": "속박된 노래",
     "english_name": "wheel_bound_song",
-    "optimized_for": [
-      "팅커트"
-    ],
+    "optimized_for": [],
     "main_stat": "검은 인장 드롭율 10.8%",
     "description": "팀 유일: 탐색 시작 시 '영감' 1장과 장비자의 '타격'을 덱에 추가한다. 장비자의 '타격' 기본 피해가 15/20/25/30% 증가하며, 사용 후 55/70/85/100% 확률로 카드 1장을 뽑는다. 이 효과는 턴당 최대 1회 발동한다. 현재 영역이 \"초차원\"이고 현재 턴이 초차원 턴일 경우, '타격'은 '영감' 1장을 손패에 추가한다. 해당 턴에 최대 1회 발동한다.",
     "image_path": "images/client_art/wheel/wheel_bound_song-4a265f3b6b.webp",
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "tinct"
+    ],
+    "owner_character_ids": [
+      "tinct"
+    ],
     "clientItemId": 9789,
     "clientStateId": 2910,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_D03.png",
@@ -3883,8 +3889,12 @@
     "description": "팀 유일: 장착자가 매 턴 사용하는 첫 번째 명령 카드가 주는 기본 피해가 30/40/50/60% 증가한다. 해당 카드가 초차원 공간에 진입했다면, 장착자가 5/6/7/8의 광기를 획득한다. 장착자가 「다포딜」이라면, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「비 마을의 유령 그림자」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_hat_of_witch-8c0bcf0983.webp",
     "optimized_for": [],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "dafoodil"
+    ],
+    "owner_character_ids": [
+      "dafoodil"
+    ],
     "clientItemId": 68683,
     "clientStateId": 74847,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR34.png",
@@ -3918,8 +3928,12 @@
     "description": "팀 유일: 장비자가 입히는 피해가 장비자의 공격력 6/8/10/12% 증가한다. 팀에 혈육 각성체가 있을 경우, 포식할 때마다 장비자의 공격력 0.03%(소수점 올림)만큼 피해가 추가로 증가한다. 이 추가 효과는 전투 종료 시 제거된다. 장착자가 「소렐」일 경우, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「장미와 책」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_million_eyes-e55ad9b269.webp",
     "optimized_for": [],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "sorel"
+    ],
+    "owner_character_ids": [
+      "sorel"
+    ],
     "clientItemId": 53767,
     "clientStateId": 54561,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR25.png",
@@ -4026,8 +4040,12 @@
     "main_stat": "은열쇠 충전 10.8",
     "description": "팀 유일: 장착자가 주는 방어막이 4/6/8/10% 증가한다. 열쇠 지령 발동 후 모든 각성체가 4/6/8/10%의 임시 크리티컬 확률과 크리티컬 피해를 획득하지만, 최대 HP의 3%만큼 헌신의 제사를 부여한다. 현재 영역이 「심해」일 경우, 열쇠 지령 발동 후 촉수 피해가 장착자 공격력의 1.5/2/2.5/3%만큼 증가한다. 장착자가 「머피」일 경우, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「별무리 제자리」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_sleep_under_iceburg-2a88ba190b.webp",
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "murphy"
+    ],
+    "owner_character_ids": [
+      "murphy"
+    ],
     "optimized_for": [],
     "clientItemId": 56641,
     "clientStateId": 57751,
@@ -4177,8 +4195,12 @@
     "oprimized_for": [
       ""
     ],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "thais"
+    ],
+    "owner_character_ids": [
+      "thais"
+    ],
     "optimized_for": [],
     "clientItemId": 47521,
     "clientStateId": 50021,
@@ -4213,8 +4235,12 @@
     "description": "팀 유일: 전투 시작 후, 장착자 공격력의 5/6/7/8%만큼의 힘을 획득한다. 현재 영역이 「심해」일 경우, 장착자 공격력의 5/6/7/8%만큼 촉수 피해가 추가로 증가한다. 장착자가 「미리암」일 경우, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「심연의 제물」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_call_of_abyss-1530e45212.webp",
     "optimized_for": [],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "miryam"
+    ],
+    "owner_character_ids": [
+      "miryam"
+    ],
     "clientItemId": 47519,
     "clientStateId": 49542,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR22.png",
@@ -4407,8 +4433,12 @@
     "description": "팀 유일: 장착자가 주는 기본 피해가 9/11/13/15% 증가한다. 전투 시작 시, 장착자가 「눈」 25스택을 획득한다. 장착자가 카드를 사용하면 광기 2를 획득하고 1스택을 제거한다. 「눈」이 모두 제거된 후, 장착자가 11/14/17/20%의 크리티컬 확률을 획득한다. 장착자가 「혈쇄·히로」라면, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「설산이 녹아내릴 때」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_until_snowmt_melt-6d03721333.webp",
     "optimized_for": [],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "helot_catena"
+    ],
+    "owner_character_ids": [
+      "helot_catena"
+    ],
     "clientItemId": 56635,
     "clientStateId": 65360,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR21.png",
@@ -4442,8 +4472,12 @@
     "description": "팀 유일: 전투 시작 후, 장착자의 200/300/400/500% 은열쇠 충전량에 해당하는 은열쇠 에너지를 획득한다. 매 전투 최초로 열쇠 지령을 발동한 후, 이 효과를 한 번 더 반복한다. 장착자가 「타비」일 경우, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「만상 게이트웨이」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_door_of_truth-4224292acf.webp",
     "optimized_for": [],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "tawil"
+    ],
+    "owner_character_ids": [
+      "tawil"
+    ],
     "clientItemId": 56642,
     "clientStateId": 66893,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR28.png",
@@ -4477,8 +4511,12 @@
     "description": "팀 유일: 전투 시작 시, 장착자가 장착자 광기 충전량의 70/80/90/100%에 해당하는 광기를 획득한다. 장착자가 매 전투 최초로 광기 폭발을 발동한 후, 이 효과를 한 번 더 반복한다. 장착자가 「융해·돌」이라면, 조사로 획득하는 동조율이 10/15/20/25% 증가한다. 「반 걸음의 거리」 이벤트 기간에는 해당 동조율 보너스 효과가 두 배가 된다.",
     "image_path": "images/client_art/wheel/wheel_stick_of_shepered-35a31eb867.webp",
     "optimized_for": [],
-    "recommended_character_ids": [],
-    "owner_character_ids": [],
+    "recommended_character_ids": [
+      "doll_inferno"
+    ],
+    "owner_character_ids": [
+      "doll_inferno"
+    ],
     "clientItemId": 56637,
     "clientStateId": 70832,
     "sourceIcon": "Icon/Weapon_Full/Weapon_Full_SR30.png",

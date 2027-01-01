@@ -231,7 +231,9 @@
         "3,PlayerGrowth*0.01*chaostype2_ks_atk_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "aurita"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -260,7 +262,9 @@
         "math.floor(PlayerRole.hp*0.1),20*chaostype2_ks_def_per,PlayerGrowth*0.02*chaostype2_ks_atk_per,40*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "uvhash"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -289,7 +293,9 @@
         "25*chaostype2_ks_def_per,PlayerGrowth*0.06*chaostype2_ks_atk_per,1,PlayerGrowth*0.8,1,50"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "ogier"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -320,7 +326,9 @@
         "1,PlayerGrowth*0.02*chaostype2_ks_atk_per,PlayerGrowth*0.005,1"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "erica"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -348,7 +356,9 @@
         "1,PlayerGrowth*0.1,1,PlayerGrowth*0.1*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "sanga"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -376,7 +386,9 @@
         "PlayerGrowth*0.06,InsightResearchDepth*0.14*chaostype2_ks_atk_per,50"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "agrippa"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -403,7 +415,9 @@
         "1,1"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "ramona_timeworn"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -432,7 +446,9 @@
         "InsightResearchDepth*0.06*chaostype2_ks_atk_per,PlayerGrowth*0.03*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "wanda"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -460,7 +476,9 @@
         "PlayerGrowth*0.02*chaostype2_ks_atk_per,10"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "salvador"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -490,7 +508,9 @@
         "PlayerGrowth*0.015*chaostype2_ks_atk_per,15*chaostype2_ks_def_per,30*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "goliath"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -517,7 +537,9 @@
         "24*chaostype2_ks_def_per,24*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "24"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -545,7 +567,9 @@
         "PlayerGrowth*0.05*chaostype2_ks_atk_per,PlayerGrowth*0.025*chaostype2_ks_atk_per,math.floor(PlayerRole.hp*0.1)"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "sorel"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -573,7 +597,9 @@
         "PlayerGrowth*0.015*chaostype2_ks_atk_per,1,2,100"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "dafoodil"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -602,7 +628,9 @@
         "20*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "lily"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },
@@ -634,8 +662,12 @@
         "30*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "horla"
+    ],
+    "owner_character_ids": [
+      "horla"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -697,8 +729,12 @@
         "InsightResearchDepth*0.08*chaostype2_ks_atk_per,PlayerRole.max_hp*0.05"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "miryam"
+    ],
+    "owner_character_ids": [
+      "miryam"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -724,8 +760,12 @@
         "25*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "ryker"
+    ],
+    "owner_character_ids": [
+      "ryker"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -750,8 +790,12 @@
         "35"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "helot_catena"
+    ],
+    "owner_character_ids": [
+      "helot_catena"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -805,8 +849,12 @@
         "200*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "tawil"
+    ],
+    "owner_character_ids": [
+      "tawil"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -833,8 +881,12 @@
         "math.min(PlayerRole.GetStateLayer(60591),4)"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "hameln"
+    ],
+    "owner_character_ids": [
+      "hameln"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -861,8 +913,12 @@
         "20*chaostype2_ks_def_per,InsightResearchDepth*0.045*chaostype2_ks_atk_per,50*chaostype2_ks_def_per"
       ]
     },
-    "related_character_ids": [],
-    "owner_character_ids": [],
+    "related_character_ids": [
+      "doll_inferno"
+    ],
+    "owner_character_ids": [
+      "doll_inferno"
+    ],
     "sourceResourceVersion": 29
   },
   {
@@ -1048,7 +1104,9 @@
       "vitalIndirect": false,
       "formulas": []
     },
-    "related_character_ids": [],
+    "related_character_ids": [
+      "uvhash"
+    ],
     "owner_character_ids": [],
     "sourceResourceVersion": 29
   },

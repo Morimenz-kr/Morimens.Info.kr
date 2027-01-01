@@ -1,3 +1,4 @@
+import { validateDedicatedEquipment } from './dedicated-equipment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -34,14 +35,6 @@ function asArray(value) {
   return [value];
 }
 
-function normalize(value) {
-  return String(value ?? '')
-    .normalize('NFKC')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, '');
-}
-
 function relPath(filePath) {
   return path.relative(ROOT, filePath).replace(/\\/g, '/');
 }
@@ -64,26 +57,6 @@ function addMissingDataIssue(character, errors, warnings, pendingKey, code, mess
 
 function buildIdSet(items, field = 'english_name') {
   return new Set(items.map((item) => item?.[field]).filter(Boolean));
-}
-
-function hasTarget(values, targets) {
-  return asArray(values).some((value) => targets.has(normalize(value)));
-}
-
-function itemMatchesCharacter(item, character, fields) {
-  const targets = new Set([normalize(character.id), normalize(character.name)]);
-
-  if (hasTarget(item.owner_character_ids, targets)) return { matched: true, via: 'owner_character_ids' };
-
-  for (const field of fields) {
-    if (hasTarget(item[field], targets)) return { matched: true, via: field };
-  }
-
-  const itemId = normalize(item.english_name);
-  const charId = normalize(character.id);
-  if (charId && itemId.includes(charId)) return { matched: true, via: 'english_name' };
-
-  return { matched: false, via: null };
 }
 
 function collectSettingIds(settingsList, fieldName) {
@@ -191,39 +164,10 @@ function validateCharacter(character, db) {
     addIssue(warnings, 'resource_links.empty', `${character.id} has no resource link entries.`);
   }
 
-  for (const grade of ['SSR', 'SR']) {
-    const dedicatedWheels = db.wheels.map((wheel) => {
-      if (String(wheel.grade || '').toUpperCase() !== grade) return false;
-      const match = itemMatchesCharacter(wheel, character, ['optimized_for']);
-      return match.matched ? { wheel, via: match.via } : false;
-    }).filter(Boolean);
-
-    if (dedicatedWheels.length === 0) {
-      addIssue(warnings, `dedicated_wheel.${grade}.missing`, `${character.id} has no detected dedicated ${grade} wheel.`);
-    } else {
-      for (const { wheel, via } of dedicatedWheels) {
-        details.push(`${grade} wheel ${wheel.english_name} matched via ${via}.`);
-        if (wheel.image_path && !existsRelative(wheel.image_path)) {
-          addIssue(errors, `dedicated_wheel.${grade}.image_missing`, `${wheel.english_name} image does not exist: ${wheel.image_path}`);
-        }
-      }
-    }
-  }
-
-  const dedicatedKeys = db.silverkeys.map((key) => {
-    const match = itemMatchesCharacter(key, character, ['tags']);
-    return match.matched ? { key, via: match.via } : false;
-  }).filter(Boolean);
-  if (dedicatedKeys.length === 0) {
-    addIssue(warnings, 'dedicated_key.missing', `${character.id} has no detected dedicated silverkey.`);
-  } else {
-    for (const { key, via } of dedicatedKeys) {
-      details.push(`silverkey ${key.english_name} matched via ${via}.`);
-      if (key.image_path && !existsRelative(key.image_path)) {
-        addIssue(errors, 'dedicated_key.image_missing', `${key.english_name} image does not exist: ${key.image_path}`);
-      }
-    }
-  }
+  const equipment = validateDedicatedEquipment(character.id, db, existsRelative);
+  errors.push(...equipment.errors);
+  warnings.push(...equipment.warnings);
+  details.push(...equipment.details);
 
   return { character, errors, warnings, details };
 }

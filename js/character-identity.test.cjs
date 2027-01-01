@@ -93,3 +93,36 @@ test('융재 편성 기록은 원문의 이름·이미지와 무관하게 클라
     assert.ok(html.includes('id=alva'));
     assert.ok(!html.includes('알 수 없는 원문명'));
 });
+
+test('검증기는 기본형과 이격을 구분하고 이름과 태그로 전용 장비를 추측하지 않는다', async () => {
+    const { validateDedicatedEquipment } = await import('../tools/dedicated-equipment.mjs');
+    const wheels = read('wheel_list'), silverkeys = read('silverkey_list');
+    const check = id => validateDedicatedEquipment(id, { wheels, silverkeys }, () => true);
+    for (const { id } of manifest) {
+        assert.deepEqual(check(id).errors, [], id);
+        assert.deepEqual(check(id).warnings, [], id);
+    }
+    assert.equal(check('future').warnings[0].code, 'dedicated_equipment.unreviewed');
+    const song = wheels.find(item => item.clientItemId === 9789);
+    song.owner_character_ids = [];
+    song.optimized_for = ['틴커트'];
+    assert.equal(check('tinct').errors[0].code, 'dedicated_wheel.SSR.missing');
+    const wrong = wheels.find(item => item.clientItemId === 147238);
+    wrong.owner_character_ids = ['tinct'];
+    assert.ok(check('tinct').errors.some(issue => issue.code.endsWith('.unexpected')));
+    assert.ok(check('tinct_genesis').errors.some(issue => issue.code.endsWith('.missing')));
+    const key = silverkeys.find(item => item.clientItemId === 45300);
+    key.owner_character_ids = [];
+    key.tags = ['미리암'];
+    assert.equal(check('miryam').errors[0].code, 'dedicated_key.missing');
+});
+
+test('에피소드 은열쇠는 관련 캐릭터로 검색되며 자동 장착되지 않는다', () => {
+    const identity = create(manifest);
+    const keys = identity.hydrate(read('silverkey_list'));
+    for (const [itemId, id] of [[36801, 'aurita'], [36814, 'ogier'], [36849, 'ramona_timeworn'], [94559, 'uvhash']]) {
+        const key = keys.find(item => item.clientItemId === itemId);
+        assert.ok(key.tags.includes(identity.name(id)));
+        assert.equal(identity.isOwner(key, id), false);
+    }
+});

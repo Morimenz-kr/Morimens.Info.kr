@@ -41,6 +41,7 @@ ui-debug.log
 !/tools/roster-pages-worker.mjs
 !/tools/roster-pages-worker.test.cjs
 !/tools/validate-character.mjs
+!/tools/dedicated-equipment.mjs
 !/tools/migrate-character-identity.mjs
 !/tools/validate-character-identity.mjs
 !/tools/validate-character-usage.mjs

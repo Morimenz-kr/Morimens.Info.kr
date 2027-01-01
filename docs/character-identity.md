@@ -17,3 +17,9 @@
 `node tools/migrate-character-identity.mjs`는 기존 관계를 점검한다. `--write`를 붙이면 과거 이름으로 저장된 관계를 ID 배열로 이관한다. 데이터 재생성 후에도 현재 manifest와 기존 ID를 보존하고, 이 명령으로 관계를 정규화해야 한다.
 
 `node tools/validate-character-identity.mjs`는 별칭 충돌, 잘못된 클라이언트 ID, 관계 ID 누락, 이름 태그로 되돌아간 관계를 검사한다. 이 검사는 `npm run data:validate`에도 포함된다. 이름 변경 회귀 검사는 `js/character-identity.test.cjs`에서 전체 전용 장비 장착·저장, 설명과 별칭, 원문 보존을 확인한다.
+
+## 전용 장비 검증
+
+파티 빌더와 검증기는 모두 정확한 `owner_character_ids`로 장비를 찾는다. 추천 명륜과 에피소드 관련 은열쇠는 각각 `recommended_character_ids`, `related_character_ids`로 연결한다. 마이그레이션은 이 관계를 전용 장비로 승격하지 않는다.
+
+`tools/dedicated-equipment.mjs`의 각 행은 SSR 명륜, SR 명륜, 은열쇠 순서로 검토한 `clientItemId`를 기록한다. 해당 버전에서 전용 장비가 확인되지 않은 칸은 `null`이다. 각성체나 장비가 추가되면 원본을 대조한 뒤 해당 행을 갱신한다. 미검토 각성체는 경고로, 확인한 장비의 누락·오연결·중복은 오류로 보고한다.

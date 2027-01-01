@@ -19,7 +19,8 @@ for (const file of ['wheel_list', 'silverkey_list']) {
         const relation = file === 'wheel_list' ? 'recommended_character_ids' : 'related_character_ids';
         const targets = [...new Set([...(record[relation] || []), ...(record[field] || []).map(identity.resolveId).filter(Boolean)])];
         record[relation] = targets;
-        record.owner_character_ids = [...new Set([...(record.owner_character_ids || []), ...targets])];
+        // Preserve explicit ownership, including an empty list on story-related items.
+        record.owner_character_ids ??= [];
         record[field] = (record[field] || []).filter(value => value && !identity.resolveId(value));
         if (record.owner_character_ids.length) report[file === 'wheel_list' ? 'wheels' : 'keys']++;
         for (const id of [...targets, ...record.owner_character_ids]) if (!identity.byId.has(id)) report.unresolved.push({ file, item: record.english_name, id });
