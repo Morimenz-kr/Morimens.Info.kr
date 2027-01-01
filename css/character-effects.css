@@ -820,3 +820,4 @@
     text-align: center;
 }
 .starlight-stats output { color: #ffda74; }
+.starlight-stats [data-trait-summary] { color: #dddde3; white-space: pre-line; }

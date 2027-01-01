@@ -337,7 +337,7 @@
             .filter(variant => Number(variant.stage) <= Number(selectedBreakthrough))
             .sort((left, right) => Number(left.stage) - Number(right.stage));
 
-        return variants.reduce((current, variant) => {
+        const result = variants.reduce((current, variant) => {
             const nextEffect = variant.effect || current.effect;
             const mergedLevels = variant.levels
                 ? variant.levels.map((level, index) => ({
@@ -352,6 +352,7 @@
                 levels: mergedLevels
             };
         }, effect);
+        return result.cardSuffix ? {...result, effect: `${result.effect} ${result.cardSuffix}`} : result;
     }
 
     function statScaledParts(text, stats, explicitSelfParameters = false, precedingText = '') {
@@ -383,11 +384,28 @@
         return { maxLevel, rank, crit, charge, bonus, multiplier: Number((1 + bonus / 100).toFixed(7)) };
     }
 
+    function tinctCombatStats(base, level, extraLevels, soulPercent) {
+        const result = {};
+        for (const key of ['physique', 'attack', 'defense']) {
+            const attribute = Math.ceil(base[key] * (20 + level + extraLevels) / 20);
+            result[key] = Math.ceil(attribute * (100 + soulPercent) / 100);
+        }
+        return result;
+    }
+
     function updateStarlight(container, context) {
         const equipment = container.querySelector('[data-crit-equipment]');
         const values = starlightStats(context.starlight, context.level, context.potency,
             equipment?.validity.valid ? equipment.valueAsNumber || 0 : 0);
         context.level = Math.min(context.level, values.maxLevel);
+        const soul = Number(container.querySelector('[data-scaling-trait="soul"] select')?.value ?? context.soul ?? 0);
+        const spirit = Number(container.querySelector('[data-scaling-trait="spirit"] select')?.value ?? context.spirit ?? 0);
+        context.soul = soul;
+        context.spirit = spirit;
+        const extra = context.spiritDeltas[spirit] ?? 0;
+        values.soul = soul;
+        values.stats = tinctCombatStats(context.baseAttributes, context.level, extra,
+            soul * context.starlight.attributePercentPerSoulLevel);
         const slider = container.querySelector('.character-stat-level');
         if (slider) {
             slider.max = values.maxLevel;
@@ -396,6 +414,9 @@
             const line = container.querySelector('[data-starlight-summary]');
             line.textContent = `${values.rank}승급 · 레벨 상한 ${values.maxLevel} · 치명타 피해 ${values.crit}% · 은열쇠 충전 등급 ${values.charge}`;
             if (values.bonus) line.textContent += ` · 명령 카드 치명타율 +${values.bonus}%p · 환광의 장막·프리즘 환상 방어막 ×${values.multiplier}`;
+            const trait = level => level ? `Lv.${level}` : '미적용';
+            container.querySelector('[data-trait-summary]').textContent =
+                `영혼 적성${soul ? '(성신편)' : ''} ${trait(soul)} · 내재 영격 ${trait(spirit)}\n체력 ${values.stats.physique} · 공격 ${values.stats.attack} · 방어 ${values.stats.defense}`;
         }
         return values;
     }
@@ -405,7 +426,7 @@
         const starlight = context.starlight && updateStarlight(container, context);
         container.querySelectorAll('.character-stat-amount').forEach(node => node.replaceWith(document.createTextNode(node.dataset.statFormula)));
         container.normalize();
-        const stats = context.entry.levels.find(row => row.level === context.level);
+        const stats = starlight?.stats ?? context.entry.levels.find(row => row.level === context.level);
         if (!stats) return;
         const output = container.querySelector('.character-stat-selected-level');
         if (output) output.value = context.level;
@@ -416,11 +437,12 @@
             const growth = effect.talentAttributeGrowth;
             if (!growth) return;
             const selected = Number(scope.querySelector('select')?.value || effect.levels.at(-1).level);
+            if (!selected && effect.inactiveText) return;
             const delta = growth.levelDeltas[selected];
             let text = growth.template.replace('{levelDelta}', delta);
             for (const [key, base] of Object.entries(growth.baseStats)) {
-                const from = Math.ceil(base * (1 + context.level / 20));
-                const to = Math.ceil(base * (1 + context.level / 20 + delta * 0.05));
+                const from = Math.ceil(base * (20 + context.level) / 20);
+                const to = Math.ceil(base * (20 + context.level + delta) / 20);
                 text = text.replace(`[Talent_Attr_Lv_${key}]`, to - from);
             }
             scope.querySelector('.character-effect-description').innerHTML = renderRichText(text);
@@ -437,6 +459,9 @@
             let displayStats = stats;
             const scope = node.parentElement.closest('[data-effect-definition]');
             const definition = scope ? JSON.parse(scope.dataset.effectDefinition || '{}') : {};
+            if (starlight?.soul && definition.soulDamagePerLevel) {
+                displayStats = {...stats, attack: stats.attack * (100 + definition.soulDamagePerLevel * starlight.soul) / 100};
+            }
             if (starlight?.bonus && context.starlight.shieldSources.includes(definition.sourceId)) {
                 // Apply the multiplier to the unrounded skill value, including the overburst.
                 displayStats = {...stats, defense: stats.defense * starlight.multiplier};
@@ -629,7 +654,7 @@
         if (!levels?.length) return '';
 
         const options = levels.map(level => `
-            <option value="${level.level}"${String(level.level) === String(selectedLevel) ? ' selected' : ''}>Lv.${level.level}</option>
+            <option value="${level.level}"${String(level.level) === String(selectedLevel) ? ' selected' : ''}>${level.inactive ? '미적용' : 'Lv.' + level.level}</option>
         `).join('');
         const levelsJson = escapeHtml(JSON.stringify(levels));
 
@@ -837,14 +862,14 @@
         return `
             <div class="character-trait-list">
                 ${items.map(item => `
-                    <article class="character-trait-card" data-effect-definition="${escapeHtml(JSON.stringify(item))}">
+                    <article class="character-trait-card" data-effect-definition="${escapeHtml(JSON.stringify(item))}"${item.scalingTrait ? ` data-scaling-trait="${escapeHtml(item.scalingTrait)}"` : ''}>
                         ${!item.levels?.length && item.level_range ? `<span class="character-trait-level">${escapeHtml(item.level_range)}</span>` : ''}
                         <div class="character-trait-heading">
                             <h3>${escapeHtml(item.name)}</h3>
-                            ${renderLevelSelect(item.levels, getDefaultLevel(item.levels), `${item.name} 특성 레벨 선택`)}
+                            ${renderLevelSelect(item.levels, item.inactiveText ? 0 : getDefaultLevel(item.levels), `${item.name} 특성 레벨 선택`)}
                         </div>
                         <div class="character-effect-rich-text character-effect-description" data-effect-template="${escapeHtml(item.effect)}">${renderRichText(sanitizeDisplayedEffect(
-                            interpolateEffect(item.effect, item.levels, getDefaultLevel(item.levels))
+                            interpolateEffect(item.effect, item.levels, item.inactiveText ? 0 : getDefaultLevel(item.levels))
                         ), { plainKeywords: item.plainKeywords })}</div>
 
                     </article>
@@ -895,6 +920,20 @@
         }
         let tooltipPinned = false;
         let tooltipPath = [], tooltipAnchor = null, activeKeyword = null;
+
+        function appendStateText(element, text) {
+            for (const part of text.split(/(공허화|응결)/)) {
+                const color = tooltipDictionary[part]?.color;
+                if (!color) {
+                    element.append(part);
+                    continue;
+                }
+                const name = document.createElement('strong');
+                name.style.color = color;
+                name.textContent = part;
+                element.append(name);
+            }
+        }
 
         function showTooltip(trigger, pinned = false, back = false) {
             const tooltip = tooltipDictionary[trigger.dataset.keyword];
@@ -950,7 +989,7 @@
                 const title = document.createElement('strong');
                 title.className = 'character-effect-tooltip-title';
                 title.textContent = tooltip.name;
-                const displayColor = window.DzoneRichText?.readableColor?.(tooltip.color);
+                const displayColor = window.DzoneRichText?.readableColor?.(tooltip.color) || (/^#[a-f\d]{6}$/i.test(tooltip.color) ? tooltip.color : null);
                 if (displayColor) title.style.color = displayColor;
                 identity.append(category, title);
                 heading.appendChild(identity);
@@ -969,6 +1008,7 @@
                     bodyElement.className = 'character-effect-tooltip-body';
                     if (typeof tooltip.richDescription === 'string' && window.DzoneRichText) bodyElement.innerHTML = window.DzoneRichText.render(tooltip.richDescription, tooltipDictionary);
                     else if (tooltip.clientTag) bodyElement.innerHTML = renderRichText(body);
+                    else if (tooltip.category === '신기루') appendStateText(bodyElement, body);
                     else bodyElement.textContent = body;
                     tooltipBox.appendChild(bodyElement);
                 }
@@ -980,7 +1020,9 @@
                     icon.alt = '';
                     const label = document.createElement('strong');
                     label.textContent = state.name;
-                    row.append(icon, label, ' ', state.description);
+                    if (state.color) label.style.color = state.color;
+                    row.append(icon, label, ' ');
+                    appendStateText(row, state.description);
                     tooltipBox.appendChild(row);
                 }
                 if (tooltip.contextNote) {
@@ -1333,9 +1375,15 @@
 
         const entry = options.growth ?? baseStatGrowth(character.baseAttributes);
         const sharedSkillUpgradeLevel = character.sharedSkillUpgradeLevel;
-        statContexts.set(container, { entry, level: Math.min(60, entry?.maxLevel || 60), potency: 0, sharedSkillUpgradeLevel, starlight: character.starlight });
+        statContexts.set(container, {
+            entry, level: Math.min(60, entry?.maxLevel || 60), potency: 0, sharedSkillUpgradeLevel,
+            starlight: character.starlight, baseAttributes: character.baseAttributes,
+            spiritDeltas: character.traits?.find(t => t.scalingTrait === 'spirit')?.talentAttributeGrowth?.levelDeltas ?? {}
+        });
         const { skills, enlighten, enlightenSkills } = classifyCharacterEffects(character);
-        const traits = character.traits || [];
+        const traits = (character.traits || []).map(item => item.inactiveText
+            ? {...item, levels: [{level: 0, inactive: true, description: item.inactiveText}, ...item.levels]}
+            : item);
         const derivedCards = (character.derivedCards || []).filter(card => !card.automatic);
 
         container.innerHTML = `
@@ -1350,6 +1398,7 @@
                 ${character.starlight ? `<div class="starlight-stats">
                     <label>명륜·비밀계약 추가 치명타 피해 <input data-crit-equipment type="number" min="0" step="any" inputmode="decimal" value="0"> %</label>
                     <output data-starlight-summary></output>
+                    <output data-trait-summary></output>
                 </div>` : ''}
                 ${skills.length ? `
                     <div class="character-effect-list">
@@ -1399,6 +1448,7 @@
         baseStatGrowth,
         statScaledParts,
         starlightStats,
+        tinctCombatStats,
         sanitizeDisplayedEffect,
         renderBreakthroughBadges,
         renderEffectBody,

@@ -20,7 +20,12 @@ test('신기루의 두 상태 설명과 아이콘은 황금시대와 환광에�
     assert.deepEqual(states.map(row => row.name), ['응결', '공허화']);
     assert.match(states[0].description, /10% 증가/);
     assert.match(states[1].description, /10% 감소.*응결/);
-    for (const state of states) assert.ok(fs.existsSync(path.join(__dirname, '..', state.icon)));
+    for (const state of states) {
+        assert.ok(fs.existsSync(path.join(__dirname, '..', state.icon)));
+        assert.match(state.color, /^#[a-f0-9]{6}$/);
+        assert.equal(tips[state.name].color, state.color);
+        assert.ok(api.renderRichText(state.name, tips).includes(state.color));
+    }
 });
 
 test('저무는 별·틴커트 명륜은 초차원 SSR과 SR의 기존 마지막 항목 뒤에 위치한다', () => {
@@ -61,18 +66,23 @@ test('RES55 신기루 공허화, 카드 속성, 메아리 증식 비용과 영�
     const tips = require('../data/db_tooltips.json');
     const {skills: [hit, , song, veil, realm], derivedCards: [light, neon], traits} = data.tinct_genesis;
     assert.match(hit.effect, /전방의 적/);
-    assert.match(song.effect, /보존.*공명 3.*성신편.*예비 1/);
+    assert.match(display(song), /공명 3.*보존.*성신편.*예비 1/);
     assert.equal(traits[0].name, '영혼 적성');
     assert.match(veil.effect, /턴당 유일/);
     assert.doesNotMatch(veil.effect, /보존|소모/);
-    assert.match(display(realm, 0, 1), /보존.*예비 1.*광기 폭발 기본 소모량의 25%/);
+    assert.match(display(realm, 0, 1), /광기 폭발 기본 소모량의 25%.*보존, 예비 1\.$/);
     assert.match(display(realm), /50%인 광기 75/);
     for (const card of [realm, light]) {
         const html = api.renderRichText(card.effect, tips);
         assert.match(html, /data-keyword="공허화"/);
         assert.doesNotMatch(html, /data-keyword="공허"/);
     }
-    assert.match(neon.effect, /소모, 허무.*비파생.*임시 복제본.*2 낮으며 소모와 허무/);
+    assert.match(display(neon), /비파생.*임시 복제본.*2 낮으며 소모와 허무.*소모, 허무\.$/);
+    for (const stage of [0, 1, 3, 15]) {
+        assert.match(display(light, stage), /보존, 소모\.$/);
+        assert.match(display(neon, stage), /소모, 허무\.$/);
+        assert.match(display(realm, stage), /보존, 예비 1\.$/);
+    }
     for (const card of [light, neon]) {
         assert.deepEqual([0, 2, 3, 15, 0].map(stage => api.getBreakthroughVariant(card, stage).cost.value), [1, 1, 0, 0, 1]);
     }

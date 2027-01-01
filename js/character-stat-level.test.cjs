@@ -7,6 +7,19 @@ new Function('window',fs.readFileSync(path.join(__dirname,'character-effects.js'
 const api=window.CharacterEffects;
 const growth=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/character_growth.json'),'utf8'));
 const effects=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/character_effects.json'),'utf8'));
+test('내재 영격의 속성 레벨을 먼저 반영하고 영혼 적성의 비율 보정 후 다시 올림한다', () => {
+    const kit = effects.tinct_genesis;
+    const stats = (soul, spirit) => api.tinctCombatStats(kit.baseAttributes, 60,
+        kit.traits[2].talentAttributeGrowth.levelDeltas[spirit] ?? 0,
+        soul * kit.starlight.attributePercentPerSoulLevel);
+    assert.deepEqual(stats(0, 0), {physique: 104, attack: 128, defense: 76});
+    assert.deepEqual(stats(0, 5), {physique: 117, attack: 144, defense: 86});
+    assert.deepEqual(stats(10, 0), {physique: 136, attack: 167, defense: 99});
+    assert.deepEqual(stats(10, 5), {physique: 153, attack: 188, defense: 112});
+    const song = kit.skills[2];
+    assert.equal(song.soulDamagePerLevel, 10);
+    assert.ok(kit.skills.every(card => card === song || !card.soulDamagePerLevel));
+});
 test('저무는 별·틴커트의 기본치 환산은 같은 속성 원본값의 기존 성장표와 90레벨까지 일치한다', () => {
     const kit = effects.tinct_genesis;
     const {levels} = api.baseStatGrowth(kit.baseAttributes);

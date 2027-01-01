@@ -418,12 +418,14 @@
       {
         "name": "응결",
         "icon": "images/tinct_genesis/condensed.png",
-        "description": "받는 액티브 피해와 촉수 피해가 중첩당 10% 증가한다."
+        "description": "받는 액티브 피해와 촉수 피해가 중첩당 10% 증가한다.",
+        "color": "#b0626c"
       },
       {
         "name": "공허화",
         "icon": "images/tinct_genesis/void.png",
-        "description": "받는 액티브 피해와 촉수 피해가 중첩당 10% 감소한다. 다음 턴 시작 시 응결로 돌아간다."
+        "description": "받는 액티브 피해와 촉수 피해가 중첩당 10% 감소한다. 다음 턴 시작 시 응결로 돌아간다.",
+        "color": "#739eb4"
       }
     ],
     "sourceVersion": 55
@@ -432,6 +434,15 @@
     "name": "공허화",
     "icon": "images/tinct_genesis/void.png",
     "description": "공허화\n\n받는 액티브 피해와 촉수 피해가 중첩당 10% 감소한다. 다음 턴 시작 시 응결로 돌아간다.",
+    "category": "신기루",
+    "sourceVersion": 55,
+    "color": "#739eb4"
+  },
+  "응결": {
+    "name": "응결",
+    "icon": "images/tinct_genesis/condensed.png",
+    "description": "응결\n\n받는 액티브 피해와 촉수 피해가 중첩당 10% 증가한다.",
+    "color": "#b0626c",
     "category": "신기루",
     "sourceVersion": 55
   }
