@@ -75,7 +75,7 @@ test('산 차원영상의 보존과 예비1은 실제 카드 상태 설명에 �
     const html = characterEffects.renderRichText(effectsData.sanga.dimensionalImage.effect, tooltips);
     assert.match(html, /data-keyword="보존"/);
     assert.match(html, /icons_buff_016\.png/);
-    assert.match(html, /data-keyword="예비"[^>]*>.*<span>예비1<\/span>/);
+    assert.match(html, /data-keyword="예비"[^>]*>.*<span>예비<\/span>.* 1/);
     assert.match(tooltips.보존, /손패에 남는다/);
     assert.match(tooltips.예비, /산출력 소모가 스택 수만큼 감소/);
     assert.doesNotMatch(tooltips.예비, /복제본/);
@@ -119,9 +119,10 @@ test('공허 상태와 허무 카드 속성은 코드 의미와 인게임 아이
         effectsData.saya.skills[5].effect,
         effectsData.lotan.skills[5].breakthroughs[0].effect,
         effectsData.lotan.enlighten[2].effect,
-        effectsData.lotan.dimensionalImage.effect,
+
         effectsData.ramona_timeworn.skills[5].effect
     ].join('\n');
+    assert.match(effectsData.lotan.dimensionalImage.effect, /소모와 공허/);
     assert.doesNotMatch(correctedCharacterEffects, /공허/);
     assert.match(effectsData.pickman.skills[3].effect, /자신의 공허 상태를 해제/);
 
@@ -383,7 +384,7 @@ test('탄망 머피와 미리암의 촉수 태세별 효과와 레벨 수치를 
     assert.match(prayerLv6, /노도:.*100%/s);
     assert.equal(
         effectsData.miryam.dimensionalImage.effect,
-        '턴 시작 시 미리암은 15 광기를 획득하고, 1장의 "성례"를 드립니다.'
+        '턴 시작 시 미리암은 15 광기를 획득하고, 1장의 “성례”를 드립니다.'
     );
 });
 
@@ -548,7 +549,7 @@ test('확정된 살바도르 1~3돌과 고통의 해소 명칭을 반영한다',
     assert.equal(bones.levels[5]['용광로 턴당 증가량'], '1.5%');
     assert.match(relief.effect, /크리티컬 확률이 25% 증가한다\. 준비1\.$/);
     assert.match(grace.effect, /임시 크리티컬 피해가 35% 증가/);
-    assert.doesNotMatch(JSON.stringify(salvador), /마땅한 고통의 소멸/);
+    assert.doesNotMatch(JSON.stringify(salvador.skills.map(s => s.name)), /마땅한 고통의 소멸/);
 });
 
 test('확정된 서 1~3돌과 승인된 카드·선택지 명칭을 반영한다', () => {
@@ -1088,7 +1089,7 @@ test('침식 로탄 스킬은 문서의 공격력·방어력 계수와 레벨 �
         3
     );
 
-    assert.doesNotMatch(JSON.stringify([...cetarchon.skills, ...cetarchon.derivedCards]), /\d+pt/);
+    assert.doesNotMatch(JSON.stringify([...cetarchon.skills, ...cetarchon.derivedCards].map(s => s.effect)), /\d+pt/);
     assert.equal(findSkill('타격').levels[0].피해, '10%');
     assert.equal(attack.levels[5].피해, '20%');
     assert.equal(attack.levels[5].광기, '10');

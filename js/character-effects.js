@@ -152,7 +152,7 @@
     }
 
     function renderRichText(value, options = {}) {
-        const text = options.preservePointUnit ? String(value ?? '') : String(value ?? '').replace(
+        const text = options.preservePointUnit !== false ? String(value ?? '') : String(value ?? '').replace(
             /(<[A-Za-z][A-Za-z0-9_]*:[^<>]+>|[\d%])[^\S\r\n]*(?:포인트|점)(?=$|[^가-힣A-Za-z0-9]|의|을|이|가|은|과|과의|와|씩|당|마다|부터|까지|으로|로|에|만큼|보다|만)/g,
             '$1pt'
         );
@@ -398,6 +398,7 @@
 
     function updateStarlight(container, context) {
         const values = starlightStats(context.starlight, context.level, context.potency);
+        values.maxLevel += context.entry?.limitIncreases?.at(-1)?.additionalMaxLevel ?? 0;
         context.level = Math.min(context.level, values.maxLevel);
         const soul = Number(container.querySelector('[data-scaling-trait="soul"] select')?.value ?? context.soul ?? 0);
         const spirit = Number(container.querySelector('[data-scaling-trait="spirit"] select')?.value ?? context.spirit ?? 0);
@@ -443,7 +444,12 @@
                     (_, label, value) => label + (Number(value) + Math.ceil(resist) * 2) + '%');
                 scale('공격력', 1 + Math.ceil(resist) * 0.002);
                 break;
-            case 4615: // Only the counterattack scales, not the subsequent strength steal.
+            case 4615: // At potency 15 the permanent steal comes before counterattack.
+                if (text.includes('%스택의 <RetaliateIconKeywords:')) {
+                    text = text.replace(/(공격력의 )([\d.]+)%(?=스택의 <RetaliateIconKeywords:)/,
+                        (_, label, rate) => label + Number((rate * (1 + Math.ceil(resist) * 0.002)).toFixed(8)) + '%');
+                    break;
+                }
                 scale('공격력', 1 + Math.ceil(resist) * 0.002);
                 break;
             case 4438: case 4703:
@@ -1440,6 +1446,50 @@
         return { maxLevel, levels };
     }
 
+    // Keep the client string intact. Only bind its numbered arguments for the selected row.
+    function originalDescription(record, index = 0) {
+        const at = value => Array.isArray(value) ? value[index] : value;
+        const args = at(record.args);
+        return at(record.text).replace(/\[(?:\w+:)?(?:State)?Arg(\d+)\]/g, (_, n) => args[n]);
+    }
+
+    function localizeCharacter(character) {
+        const potency = new Map([1, 2, 3, 7, 15].map((stage, i) =>
+            [stage, character.enlighten?.[i]?.originalKo?.[0]]));
+        function project(item) {
+            if (item.variants) return {...item, variants: item.variants.map(project)};
+            if (!item.originalKo) return item;
+            const { originalKo, ...card } = item;
+            const suffix = card.sourceId === 160031 ? '보존' : card.cardSuffix;
+            delete card.cardSuffix;
+            if (card.inactiveText) card.inactiveText = '미적용';
+            const extras = [];
+            function fields(stage, rows) {
+                const record = originalKo[stage];
+                const describe = i => [originalDescription(record, i), suffix, ...extras].filter(Boolean).join('\n');
+                const levels = rows?.map((row, i) => ({...row, description: describe(i)}));
+                return {effect: levels?.at(-1)?.description ?? describe(0), ...(levels ? {levels} : {})};
+            }
+            let previous = originalKo[0];
+            const base = fields(0, item.levels);
+            if (item.breakthroughs) card.breakthroughs = item.breakthroughs.map(({append, stage, ...variant}) => {
+                const record = originalKo[stage];
+                if (!record) return {stage, ...variant};
+                if (append && previous.key === record.key && potency.get(stage) && stage !== 7) {
+                    extras.push(originalDescription(potency.get(stage)));
+                }
+                previous = record;
+                return {stage, ...variant, ...fields(stage, getBreakthroughVariant(item, stage).levels)};
+            });
+            return {...card, ...base};
+        }
+        const result = {...character};
+        for (const section of ['skills', 'derivedCards', 'enlighten', 'traits']) {
+            if (character[section]) result[section] = character[section].map(project);
+        }
+        return result;
+    }
+
     function render(container, character, characterName, tooltips = {}, options = {}) {
         if (!container) return;
         window.TuluStarChase?.reset(container);
@@ -1449,6 +1499,7 @@
             return;
         }
 
+        character = localizeCharacter(character);
         const entry = options.growth ?? baseStatGrowth(character.baseAttributes);
         const sharedSkillUpgradeLevel = character.sharedSkillUpgradeLevel;
         statContexts.set(container, {
@@ -1503,16 +1554,21 @@
         if (character.starChase) window.TuluStarChase?.mount(container, statContexts.get(container), character.starChase, renderRichText);
     }
 
+    if (typeof window === "undefined") {
+        module.exports = {localizeCharacter};
+        return;
+    }
     window.CharacterEffects = {
         configureTooltips(tooltips = {}) {
             tooltipDictionary = tooltips;
         },
         renderRichText(value, tooltips, options = {}) {
             if (tooltips) tooltipDictionary = tooltips;
-            return renderRichText(value, options);
+            return renderRichText(value, {preservePointUnit: false, ...options});
         },
         renderKeyword: renderKeywordTrigger,
         setupTooltips,
+        localizeCharacter,
         classifyCharacterEffects,
         getBreakthroughVariant,
         interpolateEffect,

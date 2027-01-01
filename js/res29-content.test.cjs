@@ -7,7 +7,7 @@ const characters = read('character_effects');
 
 test('res29 신규 SSR은 안정 ID와 네 장의 실제 원본 이미지로 연결된다', () => {
     const wheels = read('wheel_list');
-    for (const [id, name] of [[155077, '다음 비 오는 날'], [156744, '미답의 땅']]) {
+    for (const [id, name] of [[155077, '다음 비 오는 날'], [156744, '다다르지 못한 땅']]) {
         const row = wheels.find(row => row.clientItemId === id);
         assert.equal(row.korean_name, name);
         assert.equal(row.grade, 'SSR');

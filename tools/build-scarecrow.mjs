@@ -1,3 +1,4 @@
+import effectsRenderer from '../js/character-effects.js';
 import { readFile, writeFile, cp, mkdir, rm, readdir, stat, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,7 +58,8 @@ const nativeDescriptions = await json('data/scarecrow_card_descriptions.json');
 const coreCommandSlots = ['Slot_Strike','Slot_Defend','Slot_Skill1','Slot_Skill2'];
 for (const person of live.people) {
     const identity = catalog.characters.find(c => c.id === person.id);
-    const effects = characterEffects[identity?.manifestId];
+    const record = characterEffects[identity?.manifestId];
+    const effects = record && effectsRenderer.localizeCharacter(record);
     const skills = effects?.skills || [];
     const commands = skills.filter(s => s.type === '명령');
     for (const card of [...person.cards, ...person.generated]) {
@@ -68,7 +70,10 @@ for (const person of live.people) {
             card.name = native.name;
         }
         const slot = catalog.skills[card.id]?.slot;
-        const candidates = [...skills, ...(effects?.derivedCards || [])].filter(s => s.name === card.name);
+        const pool = [...skills, ...(effects?.derivedCards || [])];
+        const bound = pool.filter(s => s.sourceId === card.id);
+        const candidates = bound.length ? bound : pool.filter(s => s.name === card.name);
+        if (bound.length === 1 && !native) card.name = bound[0].name;
         card.effectRecord = candidates.length === 1 ? candidates[0]
             : slot === 'Slot_Super' ? skills.find(s => s.type === '광기 폭발')
             : slot === 'Slot_Awake' ? skills.find(s => s.type === '영지 각성')
@@ -93,8 +98,14 @@ for (const c of data.character_manifest) {
 for (const w of data.wheel_list) {
     const match = catalog.weapons.find(v => v.id === w.clientItemId);
     if (!match) unsupported.wheels.push(w.english_name);
-    else { match.name = w.korean_name; match.effect = w.description; }
+    else {
+        match.name = w.korean_name;
+        match.effect = w.description;
+    }
 }
+// Slot 0 represents unequipped. Keep the runtime's stored equipment indices.
+if (live.gearNames.length !== catalog.weapons.length + 1) throw Error('Unexpected gear slot count');
+live.gearNames = [live.gearNames[0], ...catalog.weapons.map(weapon => weapon.name)];
 for (const k of data.silverkey_list) {
     const match = catalog.keepers.find(v => v.id === k.clientItemId);
     if (!match) unsupported.keys.push(k.english_name);

@@ -849,6 +849,14 @@
       "sortOrder": 322,
       "quality": "UR",
       "groupOrder": 322
+    },
+    "147229": {
+      "id": 147229,
+      "name": "파편·저무는 별·틴커트",
+      "icon": "images/growth/items/9538.png",
+      "sortOrder": 356,
+      "quality": "UR",
+      "groupOrder": 356
     }
   },
   "experienceItems": [

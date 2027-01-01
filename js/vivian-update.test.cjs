@@ -24,7 +24,7 @@ test('비비안 공개 카드와 전용 장비는 안정 ID로 연결되며 이�
         assert.ok(fs.existsSync(path.join(root, matches[0].image_path)));
     }
     const key = read('silverkey_list').find(row => row.owner_character_ids?.includes('vivian'));
-    assert.equal(key.korean_name, '밤에서 태어난 알');
+    assert.equal(key.korean_name, '밤에서 태어난 악');
     assert.match(key.description, /65점.*20점/);
     assert.match(key.description, /카운트다운이 1 감소/);
     assert.ok(fs.existsSync(path.join(root, key.image_path)));

@@ -99,7 +99,7 @@ test('광기의 징조와 영혼 단련은 다음 단계의 재료를 누적한�
 });
 
 test('내재영격은 기본 활성화 대상을 제외하고 5단계 비용을 합산한다',()=>{
-    assert.equal(Object.values(growth.characters).filter(c=>c.talentUpgrades.some(t=>t.type===3)).length,28);
+    assert.equal(Object.values(growth.characters).filter(c=>c.talentUpgrades.some(t=>t.type===3)).length,29);
     assert.ok(!growth.characters.GOgier.talentUpgrades.some(t=>t.type===3));
     assert.deepEqual(api.quoteTalentUpgrades(growth,'celeste',[{type:3,fromLevel:0,toLevel:5}]),[{itemId:9719,quantity:300}]);
     assert.deepEqual(api.quoteTalentUpgrades(growth,'celeste',[{type:3,fromLevel:2,toLevel:5}]),[{itemId:9719,quantity:240}]);
@@ -109,4 +109,19 @@ test('회귀 라모나의 승급·잠재력 보너스는 누적하고 은열쇠 
     assert.deepEqual(api.growthAttributes(growth,'ramona_timeworn',0,0),{occupation_master:2,keeper_energy_eff_2:17.4,crit:5,crit_damage:50});
     const rank=api.growthAttributes(growth,'ramona_timeworn',5,0);assert.equal(rank.occupation_master,12);assert.equal(rank.keeper_energy_eff_2,29.4);
     const full=api.growthAttributes(growth,'ramona_timeworn',5,15);assert.equal(full.occupation_master,36);assert.equal(full.keeper_energy_eff_2,58.2);
+});
+
+test('저무는 별·틴커트는 전용 파편을 사용하며 확장과 돌파로 90레벨에 도달한다', () => {
+    const entry = growth.characters.tinct_genesis;
+    assert.equal(entry.sourceId, 147397);
+    assert.deepEqual([1,60,90].map(level => {
+        const {physique,attack,defense} = entry.levels[level-1];
+        return [physique,attack,defense];
+    }), [[28,34,20],[104,128,76],[143,176,105]]);
+    const plan = api.quoteGrowthPlan(growth, 'tinct_genesis', 90);
+    assert.equal(plan.needLimit, 10);
+    assert.equal(plan.needPotency, 15);
+    assert.deepEqual(plan.potencyResources, [{itemId:147229, quantity:15}]);
+    assert.equal(entry.skillUpgrades.length, 6);
+    assert.equal(entry.talentUpgrades.length, 3);
 });

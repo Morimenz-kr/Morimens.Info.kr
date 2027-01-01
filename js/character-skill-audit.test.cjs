@@ -46,7 +46,7 @@ test('RES55 저무는 별·틴커트의 파생 카드, 특성, 차원 영상과 
     assert.deepEqual(kit.traits.map(row => row.levels?.length ?? 1), [10, 12, 5, 1]);
     assert.match(kit.traits[0].levels[9].description, /500점/);
     assert.match(kit.traits.find(row => row.name === '역방향 붕괴').effect, /저무는 별·틴커트가 파티에 있을 때/);
-    assert.match(kit.dimensionalImage.effect, /저무는 별·틴커트가 광기 15/);
+    assert.match(kit.dimensionalImage.effect, /저무는 별·틴커트가 15점의 광기/);
     assert.match(require('../data/silverkey_list.json').find(row => row.clientItemId === 147549).description,
         /저무는 별·틴커트가 있으면.*저무는 별·틴커트의 명령 카드/);
     assert.equal(kit.dimensionalImage.clientRelicId, 147547);
@@ -239,7 +239,7 @@ test('신왕 툴루의 직접 사용 카드와 자동 발동 효과를 원본 ID
     const last = cards.find(card => card.sourceId === 154069);
     assert.match(display(last,3,6), /24000%.*기절/s);
     assert.match(cards.find(card => card.sourceId === 156440).effect, /3~9회 입힌다/);
-    assert.doesNotMatch(JSON.stringify(data.tulu_godking), /툴루\s*:\s*현신/);
+    assert.doesNotMatch(JSON.stringify(cards.map(s => s.name)), /툴루\s*:\s*현신/);
 });
 
 test('확정 계수 수정은 중간 레벨과 최종 레벨에 함께 반영된다', () => {
@@ -294,7 +294,7 @@ test('파인트 폭발은 최신 일반·초월 문구와 스킬별 계수를 �
         }
     }
     assert.equal(data.tulu_godking.dimensionalImage.clientRelicId, 153931);
-    assert.match(data.tulu_godking.dimensionalImage.effect, /현신 상태.*퇴장할 때/);
+    assert.match(data.tulu_godking.dimensionalImage.effect, /강림·툴루가 퇴장할 때/);
 });
 
 test('돌파 전문은 새 수치 순서를 따르고 추가 효과만 기본 수치를 상속한다', () => {
@@ -367,4 +367,49 @@ test('혈쇄·히로 초월 폭발의 출혈과 피해는 기본 폭발과 같�
         assert.equal(text.includes('방어막을 파괴'), stage >= 3);
         assert.match(text, /「원한 발산」 1장과 「선혈의 사슬」 1장/);
     }
+});
+
+test('RES55 한국어 원문은 모든 레벨과 돌파 단계에서 인자를 남기지 않는다', () => {
+    let count = 0;
+    for (const [id, raw] of Object.entries(data)) {
+        const kit = api.localizeCharacter(raw);
+        for (const section of ['skills', 'derivedCards', 'traits', 'enlighten']) {
+            for (const [index, item] of (kit[section] || []).entries()) {
+                count++;
+                const original = raw[section][index];
+                for (const [j, card] of (item.variants || [item]).entries()) {
+                    const records = (original.variants?.[j] ?? original).originalKo;
+                    for (const stage of [0, ...(card.breakthroughs || []).map(v => v.stage)]) {
+                        const label = [id, section, index, j, stage].join('/');
+                        assert.ok(records[stage]?.key, label);
+                        const active = api.getBreakthroughVariant(card, stage);
+                        const base = api.getBreakthroughVariant(original.variants?.[j] ?? original, stage);
+                        assert.deepEqual(active.levels?.map(r => r.level), base.levels?.map(r => r.level), label);
+                        for (const row of active.levels || [{}]) {
+                            const text = api.interpolateEffect(active.effect, active.levels, row.level);
+                            assert.ok(text, label);
+                            assert.doesNotMatch(text, /undefined|NaN|\[(?:\w+:)?(?:State)?Arg\d+\]|\{\w+\}/, label);
+                        }
+                    }
+                }
+            }
+        }
+        assert.ok(kit.dimensionalImage.originalKo[0].key);
+        count++;
+    }
+    assert.ok(count >= 1030);
+});
+
+test('장송곡 원문과 반격, 초월 폭발의 성장 계수를 유지한다', () => {
+    const kit = api.localizeCharacter(data.tinct_genesis);
+    const song = kit.skills[2];
+    assert.match(song.effect, /공명 3>: 추가로 피해를 2회 준다\./);
+    assert.match(song.levels[0].description, /공격력의 40%/);
+    assert.match(song.levels[5].description, /공격력의 80%/);
+    assert.match(api.getBreakthroughVariant(song, 1).levels[5].description, /치명타율 보너스를 추가로 10%/);
+    assert.match(kit.derivedCards[0].effect, /확산시킵니다.*\n보존, 소모\./);
+    const faint = api.localizeCharacter(data.faint);
+    const text = api.getBreakthroughVariant(faint.skills.find(s => s.sourceId === 4615),15).effect;
+    assert.match(api.applyGrowthFormula(text,4615,15,{death_resist:96}), /25%pt.*143\.04%스택.*10%pt/);
+    assert.match(api.localizeCharacter(data.GOgier).enlighten[3].effect, /공격력의 30%/);
 });

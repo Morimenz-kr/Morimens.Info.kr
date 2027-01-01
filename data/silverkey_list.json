@@ -635,7 +635,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "봄의 현시",
+    "korean_name": "봄의 헌시",
     "english_name": "key_spring",
     "description": "4개의 시편 중 하나를 선택하고, 선택한 시편을 선택지에서 제거한다. 모든 시편을 선택하면 초기화된다.\n- 비의 찬가: HP를 129점 회복한다.\n- 바람의 찬가: 힘을 38점 획득한다.\n- 꽃의 찬가: 모든 각성체가 광기를 10점 획득한다.\n- 달의 찬가: 임시 크리티컬 확률이 30% 증가한다. 「오를라」: 현재 감정에 따라 지정된 시편 효과를 추가로 1회 발동한다. 달의 찬양가-분노; 비의 예찬가-슬픔; 꽃의 찬미가-기쁨; 바람의 송가-두려움.",
     "image_path": "images/client_art/key/key_spring-868bc73934.webp",
@@ -858,7 +858,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "네 번째 악장",
+    "korean_name": "네번째 악장",
     "english_name": "key_4th_music",
     "description": "이번 턴에 다음으로 사용하는 카드의 행동력 소모가 3 이상일 경우 행동력 2점을 획득하고, 그렇지 않을 경우 카드를 2장 드로우한다. 이번 전투에서 4번째로 효과가 발동할 경우, 대신 「영감」 4장을 획득한다. 「하멜른」: 「협주의 교향곡」을 1회 발동한다.",
     "image_path": "images/client_art/key/key_4th_music-130e09b244.webp",
@@ -1324,7 +1324,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "소원을 다시 만나다",
+    "korean_name": "재회의 소원",
     "english_name": "key_wish_again",
     "description": "버린 카드 더미에서 명령 카드 1장을 선택하여 손으로 되돌리고, 해당 카드가 10스택의 임시 강화를 획득하게 한다. 「라모나」가 팀에 있을 경우, 이번 턴에 사용하는 다음 명령 카드가 2회 발동하게 한다.",
     "image_path": "images/client_art/key/key_wish_again-c645121564.webp",
@@ -1355,7 +1355,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "안개 경계에서 온",
+    "korean_name": "안개 속에서",
     "english_name": "key_from_fog",
     "description": "「타격」 2장을 드로우한다. 「무셰트」가 파티에 편성되어 있다면, 그 카드들의 행동력 소비를 1 감소시킨다.",
     "image_path": "images/client_art/key/key_from_fog-b8e4675194.webp",
@@ -1384,7 +1384,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "운명의 궤도",
+    "korean_name": "그물 얽힌 물레",
     "english_name": "key_arachne",
     "description": "86점의 방어막을 획득하고, 50%의 임시 피해 증폭을 획득한다. 「아라크네」가 파티에 있을 경우, 「영원한 직조」 1장을 드로우해 그 카드의 행동력 소비를 1 감소시킨다.",
     "image_path": "images/client_art/key/key_arachne-1498847c3f.webp",
@@ -1417,7 +1417,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "심집순이의 옛이야기",
+    "korean_name": "저택의 옛일",
     "english_name": "key_homegirl_story",
     "description": "행동력을 1점 획득하고, 모든 적의 힘을 임시로 45점 감소시킨다. 「서」가 파티에 있을 경우, 모든 적에게 도취 1스택을 부여한다.",
     "image_path": "images/client_art/key/key_homegirl_story-05bb18c0b5.webp",
@@ -1449,7 +1449,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "세말 불꽃놀이",
+    "korean_name": "연말 불꽃",
     "english_name": "key_fireworks",
     "description": "임시 크리티컬 확률 +15%, 행동력 2점을 획득한다. 이번 전투에서 처음 발동 시, 모든 적에게 2064점의 옛날 잔재 피해를 준다.",
     "image_path": "images/client_art/key/key_fireworks-a3785a94e1.webp",
@@ -1477,7 +1477,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "신세계를 위하여",
+    "korean_name": "새로운 세계에 바치다",
     "english_name": "key_saya",
     "description": "65점의 방어막을 획득하고, 「스킬」 카드 2장을 드로우해 인지 착란을 부여한다. 「사야」가 파티에 있을 경우, 깃종 1스택을 획득한다.",
     "image_path": "images/client_art/key/key_saya-0e8cb3f2c6.webp",
@@ -1669,7 +1669,7 @@
     "sourceResourceVersion": 29
   },
   {
-    "korean_name": "밤에서 태어난 알",
+    "korean_name": "밤에서 태어난 악",
     "english_name": "key_vivian",
     "description": "HP를 65점 회복하고, 각성체 1명을 선택하여 광기를 20점 획득시킨다. 비비안이 파티에 편성될 경우, 「가마술」의 카운트다운이 1 감소한다.",
     "image_path": "images/client_art/key/key_vivian-4c6ad7ac26.webp",
