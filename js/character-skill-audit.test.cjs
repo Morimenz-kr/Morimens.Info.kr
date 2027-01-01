@@ -57,6 +57,30 @@ const display = (row, stage = 0, level = 6) => {
     return api.interpolateEffect(variant.effect, variant.levels, level);
 };
 
+test('RES55 신기루 공허화, 카드 속성, 메아리 증식 비용과 영혼 적성 부활 조건을 구분한다', () => {
+    const tips = require('../data/db_tooltips.json');
+    const {skills: [hit, , song, veil, realm], derivedCards: [light, neon], traits} = data.tinct_genesis;
+    assert.match(hit.effect, /전방의 적/);
+    assert.match(song.effect, /보존.*공명 3.*성신편.*예비 1/);
+    assert.match(veil.effect, /턴당 유일/);
+    assert.doesNotMatch(veil.effect, /보존|소모/);
+    assert.match(realm.effect, /보존.*예비 1.*광기 폭발 기본 소모량의 25%/);
+    for (const card of [realm, light]) {
+        const html = api.renderRichText(card.effect, tips);
+        assert.match(html, /data-keyword="공허화"/);
+        assert.doesNotMatch(html, /data-keyword="공허"/);
+    }
+    assert.match(neon.effect, /소모, 허무.*비파생.*임시 복제본.*2 낮으며 소모와 허무/);
+    for (const card of [light, neon]) {
+        assert.deepEqual([0, 2, 3, 15, 0].map(stage => api.getBreakthroughVariant(card, stage).cost.value), [1, 1, 0, 0, 1]);
+    }
+    assert.match(display(light, 15), /소멸 충전 후 다음 환광.*고정 광기 15/);
+    for (const row of traits[0].levels) {
+        assert.match(row.description, /탐색당 1회.*부활 직후 HP.*올리며 최소 1/);
+        assert.ok(row.description.includes(`턴 시작 시 HP의 ${row.level * 10}%`));
+    }
+});
+
 test('환광은 비용과 광기 효과가 바뀌어도 보존·소모 툴팁을 유지한다', () => {
     const tips = require('../data/db_tooltips.json');
     const light = data.tinct_genesis.derivedCards.find(card => card.name === '환광');

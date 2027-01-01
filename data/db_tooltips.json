@@ -427,5 +427,12 @@
       }
     ],
     "sourceVersion": 55
+  },
+  "공허화": {
+    "name": "공허화",
+    "icon": "images/tinct_genesis/void.png",
+    "description": "공허화\n\n받는 액티브 피해와 촉수 피해가 중첩당 10% 감소한다. 다음 턴 시작 시 응결로 돌아간다.",
+    "category": "신기루",
+    "sourceVersion": 55
   }
 }
